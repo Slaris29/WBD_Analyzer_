@@ -34687,6 +34687,57 @@ window.addEventListener('load',()=>{
 });
 window.addEventListener('hashchange',()=>{ if(location.hash==='#scoutlab' && typeof showPage==='function')showPage('scoutlab'); });
 
+// ─── 🔗 팀 운영 센터(Team Manager) 딥링크: #tm=<base64 JSON> ───
+// {player:'이름', type:'batter'|'pitcher', groups:['league/26_Summer', ...]}
+//  · groups 가 있으면 서버 경기 자동 로드가 끝난 뒤 그 그룹(기간) 경기만 활성화
+//  · player 가 있으면 해당 선수의 타자/투수 페이지를 바로 연다
+// 활성 경기 선택은 저장되지 않으므로 새로고침하면 원래(전체) 상태로 돌아간다.
+function _tmNorm(v){return String(v||'').toLowerCase().normalize('NFKC').replace(/[\s_\-~.·・、,。ʚɞ˗ˋˏˎˊ「」『』()（）]/g,'');}
+function applyTeamManagerLink(){
+  if(!location.hash.startsWith('#tm='))return false;
+  const st=decodeState(location.hash.slice(4));
+  if(!st)return false;
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+  const t0=Date.now();
+  const run=()=>{
+    const lib=window.SERVER_LIBRARY||{};
+    const loaded=GAMES.length>0 && !window._serverLoading && !lib.autoLoading;
+    if(!loaded && Date.now()-t0<120000){setTimeout(run,400);return;}
+    if(!GAMES.length)return;
+    try{
+      if(Array.isArray(st.groups)&&st.groups.length){
+        const ids=GAMES.filter(g=>st.groups.includes(g.groupId)).map(g=>g.id);
+        if(ids.length){
+          activeGameIds=new Set(ids);
+          rebuildG();updateNavInfo();renderGamesList();populateSelects();
+        }
+      }
+      if(st.player){
+        const isP=st.type==='pitcher';
+        const sel=document.getElementById(isP?'pitcher-sel':'batter-sel');
+        const want=_tmNorm(st.player);
+        let name=null;
+        if(sel){
+          const opts=[...sel.options].map(o=>o.value).filter(Boolean);
+          name=opts.find(v=>v===st.player)||opts.find(v=>_tmNorm(v)===want)||null;
+        }
+        if(name){
+          if(isP)currentPitcher=name;else currentBatter=name;
+          sel.value=name;
+          showPage(isP?'pitcher':'batter');
+        }else{
+          console.warn('[tm link] 선수를 찾지 못함:',st.player);
+          if(typeof openGlobalSearch==='function')openGlobalSearch();
+        }
+      }
+    }catch(e){console.warn('[tm link]',e);}
+  };
+  setTimeout(run,600);
+  return true;
+}
+window.addEventListener('load',()=>{applyTeamManagerLink();});
+window.addEventListener('hashchange',()=>{applyTeamManagerLink();});
+
 // 브라우저 뒤로가기/앞으로가기 처리
 // 외부 클릭 시 도구 메뉴 자동 닫기
 document.addEventListener('click',(e)=>{
