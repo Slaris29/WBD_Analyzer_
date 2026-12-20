@@ -2614,6 +2614,20 @@ function _normalizeZone(rows,sysKey){
 //   BH+와 BH−가 같이 있거나(되돌림) 인플레이가 아닌 행의 BH±, 타수(BA±) 조정은 대상이 불명확해 적용하지 않음.
 //   분석기 전체가 1BSafe로 안타를 보므로 1BSafe 자체를 교정하고 원본은 _raw1BSafe에 보존.
 //   반환: 수비 실책 목록 [{inn,half,pos,delta,name,bName}]
+// 스윙 판정 변경(B>S / S>B)이 최종 판정으로 남았는지 다음 줄의 볼카운트로 확인.
+//   같은 타석이 이어지면: 스윙 쪽 = 스트라이크 +1·볼 그대로, 볼 쪽 = 볼 +1·스트라이크 그대로.
+//   타석이 끝났으면: 2스트라이크에서 스윙 = 삼진, 3볼에서 볼 = 볼넷. 풀카운트는 아웃이 늘었는지로 구분.
+function _callFixHeld(rows,i,toSwing){
+  const d=rows[i], nx=rows[i+1], b=+d.ball||0, s=+d.strk||0;
+  const sameHalf=!!nx && nx.inn===d.inn && nx.half===d.half;
+  if(sameHalf && nx.bName===d.bName){
+    const nb=+nx.ball||0, ns=+nx.strk||0;
+    return toSwing ? (ns===s+1 && nb===b) : (nb===b+1 && ns===s);
+  }
+  const outUp=!sameHalf || (+nx.out||0)>(+d.out||0);
+  if(toSwing) return s===2 ? (b===3 ? outUp : true) : b<3;
+  return b===3 ? (s===2 ? !outUp : true) : s<2;
+}
 const _POS_NAME_KEYS=['PName','CName','1BName','2BName','3BName','SSName','LFName','CFName','RFName'];
 const _POS_KR=['투수','포수','1루수','2루수','3루수','유격수','좌익수','중견수','우익수'];
 function _applyScorerFixes(rows){
@@ -2634,12 +2648,14 @@ function _applyScorerFixes(rows){
           d._raw1BSafe=+d['1BSafe']||0; d['1BSafe']=1; d._scHit=true;
         }
       }
-      // V12.5 (스키마 75~): 판정 변경 "B>S"(볼 → 스트라이크), "S>B"(스트라이크 → 볼). 타구가 아닌 공에만 적용.
-      //   다음 줄의 볼카운트에는 이미 반영돼 있으므로 이 공의 call만 맞춘다. 존 경계 점검에서는 제외(_scCall).
+      // V12.5: 스윙 판정 변경 "B>S"(볼 → 스윙), "S>B"(스윙 → 볼). WBD CSV 레퍼런스: "볼·스윙 판정 전환".
+      //   체크 스윙을 기록원이 뒤집은 것이라 B>S는 헛스윙(call 4, bSwing 1), S>B는 볼(call 1, bSwing 0)로 맞춘다.
+      //   실측(서버 641경기 42건): B>S 35건은 원래 전부 볼이고 존 밖, S>B 7건은 원래 전부 헛스윙.
+      //   manual은 "한 번 이상 눌렸다"만 남기므로 눌렀다 되돌린 경우는 _callFixHeld로 걸러냄. 존 경계 점검에서는 제외(_scCall).
       if(!(+d.ev>0)){
         const c=+d.call;
-        if(has('B>S') && c===1){ d._rawCall=c; d.call=0; d._scCall='B>S'; }
-        else if(has('S>B') && (c===0||c===4)){ d._rawCall=c; d.call=1; d._scCall='S>B'; if(c===4){ d._rawSwing=d.bSwing; d.bSwing=0; } }
+        if(has('B>S') && c===1 && _callFixHeld(rows,i,true)){ d._rawCall=c; d._rawSwing=d.bSwing; d.call=4; d.bSwing=1; d._scCall='B>S'; }
+        else if(has('S>B') && c===4 && _callFixHeld(rows,i,false)){ d._rawCall=c; d._rawSwing=d.bSwing; d.call=1; d.bSwing=0; d._scCall='S>B'; }
       }
     }
     // V12.5 (스키마 75~): 기록원 정정이 manual 코드(BH−/BE+) 대신 타석 결과 열로 기록됨.
@@ -15445,14 +15461,14 @@ const CHANGELOG = [
   {
     version: 'V12.5',
     date: '2026-12',
-    title: '📥 WBD CSV 스키마 75 대응 (이름 "=" 압축 · 기록원 정정 새 방식 · 판정 변경 반영)',
+    title: '📥 WBD CSV 스키마 75 대응 (이름 "=" 압축 · 기록원 정정 새 방식 · 스윙 판정 변경 반영)',
     badge: '#4da6ff',
     changes: [
       {icon:'📥', text:'⭐⭐⭐ <b>이름 "=" 압축 확대 대응</b> — WBD가 "앞 줄과 같은 값"을 <code>=</code>로 줄여 쓰는 범위를 타순 이름에서 <b>투수·타자·야수 9명·포구자 이름</b>까지 넓힘(스키마 75, 2026-12-20 경기부터 확인). V12.4로 읽으면 "="라는 투수가 177구, "="라는 타자가 125구를 가져감(한 경기 194구 중). 불러올 때 전부 풀어줌(<code>_expandSameMarks</code>). 예전 형식 경기는 결과 동일.'},
       {icon:'✍️', text:'⭐⭐⭐ <b>기록원 정정의 새 기록 방식</b> — 예전 <code>BH−</code>/<code>BE+</code> 코드 대신 타석 결과 열에 기록됨: <code>paAutoResult</code>(자동 판정) → <code>paResult</code>(최종), <code>paFlags</code>에 <b>M</b> = 기록원이 직접 고침. <b>M이 붙은 것만 따름</b>(사용자 결정): 안타 → 실책 출루/취소, 아웃 → 안타, 루타 수 정정. 실책 야수는 선수 번호(<code>paErrorKey</code>)에서 이름을 찾아 실책 목록에 넣음. 12/20 SR vs ZW: 3회초 coder_ 1루타 → 실책 출루(3루수 kneesohime).'},
       {icon:'⚖️', text:'⭐⭐ <b>WBD 자동 판정과 분석기 규칙이 다른 타석은 분석기 규칙 유지</b> — 12/20 경기 69타석 중 66개 일치, 1개는 위 기록원 정정, 나머지 2개가 규칙 해석 차이: ① 헛스윙 삼진 뒤 공이 바닥에 닿아 1루에서 아웃 → WBD "아웃", 분석기 "삼진"(아웃코드 147 = 1루 포스아웃) ② 타자는 살고 1루 주자가 2루에서 포스아웃 → WBD "1루타", 분석기 "야수선택"(아웃코드 166 = 2루 포스아웃). 경기 정보 카드에 "WBD 자동 판정과 다르게 집계한 타석" 목록으로 표시.'},
-      {icon:'🔁', text:'⭐⭐ <b>기록원 판정 변경(<code>B&gt;S</code>, <code>S&gt;B</code>) 반영</b> — 볼을 스트라이크로, 헛스윙을 볼로 바꾼 기록. <b>2026-08 경기부터 42건이 있었는데 그동안 무시되고 있었음.</b> 검증: 바꾼 뒤 같은 타석의 다음 공 볼카운트가 37건 전부 변경 내용과 일치, 나머지 5건은 2스트라이크에서 볼 → 스트라이크라 타석 종료(= 놓치고 있던 삼진). 반대로 2스트라이크 헛스윙을 볼로 바꾼 3건은 삼진으로 잘못 세고 있었음. 서버 630경기 영향: 삼진 8,169 → 8,171, 타수 +2. 카드는 투수 8명(-Alta-·TaeGeuk_·_AKASATA_ 탈삼진 +1, Yes_Man_ 탈삼진 −2·구위 −1·구변 −1, pododang 탈삼진 −1, Roscosmos·encounter v·카피 구위 −1), 타자 1명(にゃんこ65K 선구 −1)만 변동. 산식은 그대로.'},
-      {icon:'🧾', text:'⭐ <b>경기 정보 카드 보강</b> — ① <b>월드 설정</b>(스키마 75~): 프리셋·구속 상한·물리 배트 상한·일반 배트 보너스·타구속도 곡선 버전·축소 스트존·피치클락, 경기 중 바뀐 설정 수 ② <b>존 판정 일치</b>(안 휘두른 공의 존 안/밖 vs 심판 콜). 30구 이상인데 95% 미만이면 경고 — 스트존 크기 설정이 바뀐 경기를 바로 알아챌 수 있게. 서버 630경기(30구 이상 624경기)에서는 경고 0건, 전체 99.68% ③ 기록원 판정 변경 목록.'},
+      {icon:'🔁', text:'⭐⭐ <b>기록원 스윙 판정 변경(<code>B&gt;S</code>, <code>S&gt;B</code>) 반영</b> — 체크 스윙을 기록원이 뒤집은 기록. <code>B&gt;S</code> = 볼 → 스윙(헛스윙), <code>S&gt;B</code> = 스윙 → 볼 (WBD CSV 레퍼런스의 "볼·스윙 판정 전환"). <b>2026-08 경기부터 서버에 41건이 있었는데 그동안 무시되고 있었음.</b> 실측: B&gt;S는 원래 전부 "볼"이고 전부 존 밖 공, S&gt;B는 원래 전부 "헛스윙". 기록에는 "한 번 이상 눌렀다"만 남아서, 눌렀다 되돌린 경우를 거르려고 다음 공의 볼카운트로 확인(<code>_callFixHeld</code>) → 40건 적용, 1건 제외. 서버 630경기 영향: 삼진 8,169 → 8,171(2스트라이크에서 볼 → 스윙 5건은 놓친 삼진, 2스트라이크 헛스윙 → 볼 3건은 잘못 센 삼진), 타수 +2, 체이스율 58.60 → 58.64%, 헛스윙률 33.47 → 33.49%. 카드는 투수 11명·타자 9명이 1~2 변동(26 Summer 76경기만 보면 투수 14명·타자 8명, 대부분 1~2, 최대 4). 산식은 그대로이고 입력 기록만 바로잡힘.'},
+      {icon:'🧾', text:'⭐ <b>경기 정보 카드 보강</b> — ① <b>월드 설정</b>(스키마 75~): 프리셋·구속 상한·물리 배트 상한·일반 배트 보너스·타구속도 곡선 버전·축소 스트존·피치클락, 경기 중 바뀐 설정 수 ② <b>존 판정 일치</b>(안 휘두른 공의 존 안/밖 vs 심판 콜). 30구 이상인데 95% 미만이면 경고 — 스트존 크기 설정이 바뀐 경기를 바로 알아챌 수 있게. 서버 630경기(30구 이상 624경기)에서는 경고 0건, 전체 99.68% ③ 기록원 스윙 판정 변경 목록.'},
       {icon:'🔧', text:'⭐ <b>경기 정보 카드의 초/말 표기 버그 수정</b> — 이 카드에서만 초와 말이 반대로 표시되고 있었음(V12.1~V12.4). CSV는 half=1이 초, half=0이 말. 다른 화면(투구 로그·경기 리포트·박스스코어)은 원래 정상.'},
       {icon:'📦', text:'<b>내보내기 schema v24</b> — 스키마 75 대응 명시, 전체 백업 games[]에 <code>callFixes</code>·<code>options</code>·<code>optionChanges</code>·<code>zoneCheck</code> 추가.'},
       {icon:'📌', text:'<b>아직 안 쓰는 새 정보</b>(시기별 환경 구분 작업 때 사용 예정) — END 행 <code>matchEvents</code>(득점·자책·책임 투수·타점 타석·주루 아웃), 타자별 배트 사용 설정, 홈런 비거리 공식값(<code>hrDistanceM</code>). 삭제된 141개 열(릴리스 손 방향·방향 페널티 시험값 등)은 분석기가 쓰던 것이 없음.'},
@@ -26077,10 +26093,10 @@ function _lgZoneDist(){
 }
 // 분포 key의 p 분위값(0~1). 분포가 10개 미만이면 fb.
 const _LZ_FB={   // 서버 641경기(2025-10~2026-11) 기준 — 활성 경기 표본이 부족할 때만 사용
-  batChase:{.1:45.7,.2:49.9,.25:51.2,.4:55.3,.5:59.5,.8:67,.9:70.6},
+  batChase:{.1:45.7,.2:50,.25:51.2,.4:55.1,.5:59.5,.8:67.2,.9:70.6},   // V12.5: 스윙 판정 변경 반영 후 다시 뽑음
   pMist:{.1:14.3,.25:16.9,.4:18.2,.5:19.2,.75:22.8,.9:27.4}, pSlt:{.5:22.7,.9:26.5}, pBad:{.5:42.6,.9:50.9},   // V12.4: 존 안 = ±1 기준으로 다시 뽑음
   pBrd:{.1:17.7,.5:22.4,.75:24.5,.9:26.7}, pSafe:{.1:49.1,.5:57.4,.75:61.9,.9:66.7},
-  pEdge:{.2:16.2,.5:18.7,.8:21}, pNearChase:{.5:67.4},
+  pEdge:{.2:16.2,.5:18.7,.8:21}, pNearChase:{.5:67.5},
   pCenter:{.1:3.6,.2:4.6,.25:4.9,.5:6.1,.75:7.6,.9:9.7},
   gInZ:{.25:33.7,.6:47.6,.75:53.3,.85:57.4,.9:60.5}, gChase:{.5:57.9,.75:64.8}, gMid:{.25:2.6,.85:10.3,.9:11.9,.95:14.6},
   batOzCon:{.4:57.4}, pBadZone:{.01:8.3,.06:10,.34:14,.73:17.7,.96:21.5,.995:24.7}, gMist:{.5:8,.9:15.9} };
@@ -26397,7 +26413,7 @@ function _renderGameCsvInfoCard(game){
   const sc=game.pitches.filter(d=>d._scNoHit||d._scHit||d._scOther||(d._scBase&&d._paFix));
   const scCall=game.pitches.filter(d=>d._scCall);   // V12.5
   const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  const halfKr=h=>+h===1?'초':'말';   // V12.5 수정: CSV는 half=1이 초, half=0이 말 (V12.1~12.4는 이 카드에서만 반대로 표시됐음)
+  const halfKr=h=>+h===1?'초':'말';   // V12.5 수정: CSV는 half=1이 초, half=0이 말 (V12.1~12.4는 이 카드에서만 반대로 표시됐음). WBD CSV 레퍼런스(스키마 34)에는 0=초로 적혀 있지만 실제 파일은 반대 — 서버 640경기 중 633경기가 half=1로 시작
   const chips=[];
   if(m.schemaVersion!=null) chips.push('CSV 스키마 '+m.schemaVersion);
   chips.push('존 좌표: '+((ZONE_SYS[game.zoneSys]||{}).label||game.zoneSys||'-'));
@@ -26442,8 +26458,8 @@ function _renderGameCsvInfoCard(game){
       h+=line(`${d.inn}회${halfKr(d.half)} · ${esc(d.bName)} (투수 ${esc(d.pName)})`, d._scHit?'아웃 → 안타 인정': d._scNoHit?(d._roe?'안타 → 실책 출루':'안타 취소'): pf?(paKr(pf[0])+' → '+paKr(pf[1])):'정정', d._scHit?'#39ff8a':'#ffb347'); });
   }
   if(scCall.length){
-    h+=`<div style="font-size:11px;font-weight:700;margin:10px 0 2px">기록원 판정 변경 ${scCall.length}건</div>`;
-    scCall.forEach(d=>{ h+=line(`${d.inn}회${halfKr(d.half)} · ${esc(d.bName)} (투수 ${esc(d.pName)}) · ${(+d.ball||0)}-${(+d.strk||0)}에서`, d._scCall==='B>S'?'볼 → 스트라이크':'스트라이크 → 볼', '#ffb347'); });
+    h+=`<div style="font-size:11px;font-weight:700;margin:10px 0 2px">기록원 스윙 판정 변경 ${scCall.length}건</div>`;
+    scCall.forEach(d=>{ h+=line(`${d.inn}회${halfKr(d.half)} · ${esc(d.bName)} (투수 ${esc(d.pName)}) · ${(+d.ball||0)}-${(+d.strk||0)}에서`, d._scCall==='B>S'?'볼 → 헛스윙':'헛스윙 → 볼', '#ffb347'); });
   }
   if(paDiff.length){
     h+=`<div style="font-size:11px;font-weight:700;margin:10px 0 2px">WBD 자동 판정과 다르게 집계한 타석 ${paDiff.length}개 <span style="font-weight:400;color:var(--muted)">· 분석기는 야구 규칙 기준</span></div>`;
@@ -33431,7 +33447,7 @@ function exportAnalyticsBundle(opts){
       v24_changes:[
         '📌 WBD CSV 스키마 75 대응. 이름 열의 "="(앞 줄과 같음)가 투수·타자·야수·포구자 이름까지 확대돼 로드 시 풀어줌. v23 이하로 스키마 75 경기를 읽으면 "="라는 선수가 생김.',
         '📌 기록원 정정 출처 추가: paFlags에 M이 붙은 타석은 paAutoResult → paResult 정정을 따름(안타 → 실책 출루/취소, 아웃 → 안타, 루타 수). M이 없는 자동 판정과 분석기 규칙의 차이(야수선택·낫아웃 삼진)는 분석기 규칙 유지 — WBD 공식 기록과 안타·삼진이 다를 수 있음.',
-        '📌 기록원 판정 변경 반영: manual "B>S"(볼 → 스트라이크)/"S>B"(헛스윙 → 볼) → 해당 투구의 call을 변경(원값 _rawCall, S>B는 bSwing도 0). 2026-08 경기부터 42건이 있었고 v23까지는 무시됨 → 삼진·타수가 v23과 다름(630경기 기준 삼진 +2, 타수 +2).',
+        '📌 기록원 스윙 판정 변경 반영: manual "B>S"(볼 → 스윙)/"S>B"(스윙 → 볼) → 해당 투구의 call·bSwing을 변경(B>S: call 4·bSwing 1, S>B: call 1·bSwing 0, 원값 _rawCall/_rawSwing). 다음 공 볼카운트로 최종 판정인지 확인한 것만 적용. 2026-08 경기부터 서버에 41건이 있었고 v23까지는 무시됨 → 삼진·타수·체이스율·헛스윙률이 v23과 다름(630경기 기준 삼진 +2, 타수 +2, 체이스율 +0.04%p).',
         '🆕 전체 백업 games[]: callFixes, options(월드 설정 값), optionChanges(경기 중 바뀐 설정), zoneCheck{taken, agree}(안 휘두른 공의 존 판정과 심판 콜 일치 수).'
       ],
       v23_changes:[
