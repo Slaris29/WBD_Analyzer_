@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <!-- V10.1: 외부 이미지(WBD 프로필) hotlinking 방지 우회 - Referer 헤더 차단 -->
 <meta name="referrer" content="no-referrer">
-<title>WBD Baseball Analyzer V12.4</title>
+<title>WBD Baseball Analyzer V12.5</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -573,7 +573,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 <!-- ════ UPLOAD PAGE ════ -->
 <div id="upload-page">
   <div class="logo-big">WBD</div>
-  <div class="logo-sub">BASEBALL ANALYZER · V12.4</div>
+  <div class="logo-sub">BASEBALL ANALYZER · V12.5</div>
   <div id="server-library-box" style="width:100%;max-width:640px;margin-bottom:16px;background:var(--card);border:1px solid rgba(245,166,35,0.35);border-radius:12px;padding:20px 22px;display:none;box-shadow:0 0 32px rgba(245,166,35,0.05);text-align:left">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div>
@@ -613,7 +613,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   <!-- 모바일 전용 상단 바 (햄버거) -->
   <div id="mobile-topbar" style="display:none">
     <button id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="메뉴">☰</button>
-    <div class="mobile-logo">WBD <span style="font-size:10px;color:var(--muted);margin-left:2px">V12.4</span></div>
+    <div class="mobile-logo">WBD <span style="font-size:10px;color:var(--muted);margin-left:2px">V12.5</span></div>
     <button class="mobile-icon-btn" onclick="openGlobalSearch()" title="검색">🔍</button>
     <button class="mobile-icon-btn" onclick="document.getElementById('add-file-input').click()" title="경기 추가" style="color:var(--amber)">+</button>
   </div>
@@ -631,7 +631,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   <div id="mobile-menu-overlay" style="display:none" onclick="closeMobileMenu(event)">
     <div id="mobile-menu-panel" onclick="event.stopPropagation()">
       <div class="mobile-menu-header">
-        <div class="mobile-logo" style="font-size:16px;cursor:pointer" onclick="closeMobileMenu();openChangelogModal()" title="업데이트 내역 보기">WBD <span style="background:#ffd700;color:#000;font-size:11px;padding:1px 5px;border-radius:3px;font-weight:700;margin-left:2px">V12.4</span></div>
+        <div class="mobile-logo" style="font-size:16px;cursor:pointer" onclick="closeMobileMenu();openChangelogModal()" title="업데이트 내역 보기">WBD <span style="background:#ffd700;color:#000;font-size:11px;padding:1px 5px;border-radius:3px;font-weight:700;margin-left:2px">V12.5</span></div>
         <button class="mobile-icon-btn" onclick="closeMobileMenu()" style="font-size:20px">✕</button>
       </div>
       <div class="mobile-menu-section">
@@ -696,7 +696,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   </div>
 
   <div id="topnav">
-    <div class="nav-logo">WBD <span style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-left:4px">V12.4</span></div>
+    <div class="nav-logo">WBD <span style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-left:4px">V12.5</span></div>
     <button class="nav-btn active" onclick="showPage('home')">🏠 홈</button>
     <button class="nav-btn" onclick="showPage('pitcher')">⚾ 투수</button>
     <button class="nav-btn" onclick="showPage('batter')">🏏 타자</button>
@@ -2404,6 +2404,7 @@ function _markFieldersChoice(pitches){
     const d = pitches[i];
     if(+d['1BSafe'] !== 1) continue;      // 타자가 1루 세이프인 경우만 대상
     if(+d.result === 4) continue;          // 홈런 제외
+    if(d._scHit || d._scBase) continue;    // V12.5: 기록원이 직접 안타로 정한 타구는 그대로 안타
     const bIdx = String(d.bIdx);
     for(const slot of ['out1','out2','out3']){
       const codeRaw = d[slot+'Code'];
@@ -2440,6 +2441,7 @@ function _classifyHitTypes(pitches){
     const d = pitches[i];
     if(+d['1BSafe'] !== 1) continue;
     if(+d.result === 4){ d._hitBase = 4; d._hitBaseConf = 'exact'; continue; }  // 홈런
+    if(d._scBase){ d._hitBase = d._scBase; d._hitBaseConf = 'exact'; continue; }  // V12.5: 기록원이 정한 루타 수
     if(d._isFC){ continue; }   // 야수선택은 안타가 아니므로 루타수 분류 대상 아님
     
     const inn = d.inn, half = d.half;
@@ -2616,6 +2618,10 @@ const _POS_NAME_KEYS=['PName','CName','1BName','2BName','3BName','SSName','LFNam
 const _POS_KR=['투수','포수','1루수','2루수','3루수','유격수','좌익수','중견수','우익수'];
 function _applyScorerFixes(rows){
   const errs=[];
+  // V12.5: 선수 고유 번호(batterKey/pitcherKey) → 이름. 실책 야수(paErrorKey) 이름을 찾는 데 사용.
+  const keyName={};
+  for(let i=0;i<rows.length;i++){ const d=rows[i]; if(d.batterKey!=null && d.bName) keyName[d.batterKey]=d.bName; if(d.pitcherKey!=null && d.pName) keyName[d.pitcherKey]=d.pName; }
+  const HB={'1B':1,'2B':2,'3B':3,'HR':4};
   for(let i=0;i<rows.length;i++){
     const d=rows[i], m=d.manual;
     if(typeof m==='string' && m){
@@ -2628,6 +2634,33 @@ function _applyScorerFixes(rows){
           d._raw1BSafe=+d['1BSafe']||0; d['1BSafe']=1; d._scHit=true;
         }
       }
+      // V12.5 (스키마 75~): 판정 변경 "B>S"(볼 → 스트라이크), "S>B"(스트라이크 → 볼). 타구가 아닌 공에만 적용.
+      //   다음 줄의 볼카운트에는 이미 반영돼 있으므로 이 공의 call만 맞춘다. 존 경계 점검에서는 제외(_scCall).
+      if(!(+d.ev>0)){
+        const c=+d.call;
+        if(has('B>S') && c===1){ d._rawCall=c; d.call=0; d._scCall='B>S'; }
+        else if(has('S>B') && (c===0||c===4)){ d._rawCall=c; d.call=1; d._scCall='S>B'; if(c===4){ d._rawSwing=d.bSwing; d.bSwing=0; } }
+      }
+    }
+    // V12.5 (스키마 75~): 기록원 정정이 manual 코드(BH−/BE+) 대신 타석 결과 열로 기록됨.
+    //   paAutoResult = 자동 판정, paResult = 최종, paFlags에 M = 기록원이 직접 고침.
+    //   사용자 결정: M이 붙은 것만 따른다. 자동 판정과 분석기 규칙의 차이(야수선택·낫아웃 등)는 분석기 규칙 유지.
+    const pf=d.paFlags, fin=d.paResult, auto=d.paAutoResult;
+    if(typeof pf==='string' && pf.indexOf('M')>=0 && fin!=null && auto!=null && fin!==auto && !d._scNoHit && !d._scHit){
+      const fb=HB[fin]||0, ab=HB[auto]||0, r=+d.result;
+      d._paFix=auto+'>'+fin;
+      if(ab && !fb){            // 안타 → 안타 아님(실책·아웃 등)
+        if(+d['1BSafe']===1 && r!==4 && +d.ev>0){ d._raw1BSafe=1; d['1BSafe']=0; d._scNoHit=true; if(fin==='E') d._roe=true; }
+        else d._scOther=true;
+      } else if(!ab && fb){     // 안타 아님 → 안타
+        if(+d.ev>0 && r!==3 && fb<4){ d._raw1BSafe=+d['1BSafe']||0; d['1BSafe']=1; d._scHit=true; d._scBase=fb; }
+        else d._scOther=true;
+      } else if(ab && fb){      // 루타 수만 정정
+        if(ab<4 && fb<4 && +d['1BSafe']===1) d._scBase=fb; else d._scOther=true;
+      } else {                  // 안타와 무관한 정정(아웃 ↔ 실책 등)
+        if(fin==='E' && +d.ev>0) d._roe=true;
+        d._scOther=true;
+      }
     }
     const e=d.errPosDelta;
     if(e!=null && e!==''){
@@ -2635,6 +2668,10 @@ function _applyScorerFixes(rows){
         const a=tok.split(':'); const pos=+a[0], dv=+a[1];
         if(a.length===2 && pos>=0 && pos<=8 && dv) errs.push({inn:d.inn, half:d.half, pos:pos, delta:dv, name:String(d[_POS_NAME_KEYS[pos]]||''), bName:d.bName||''});
       });
+    } else if(d.paErrorKey!=null && d.paErrorKey!=='' && fin==='E'){   // V12.5: 실책 야수가 선수 번호로 기록됨
+      const nm=String(keyName[d.paErrorKey]||''); let pos='';
+      if(nm){ for(let k=0;k<_POS_NAME_KEYS.length;k++){ if(String(d[_POS_NAME_KEYS[k]]||'')===nm){ pos=k; break; } } }
+      errs.push({inn:d.inn, half:d.half, pos:pos, delta:1, name:nm, bName:d.bName||''});
     }
   }
   return errs;
@@ -2718,11 +2755,72 @@ function _extractSpecialRows(all){
   return {rows, events};
 }
 
+// V12.5: "=" = 바로 앞 줄과 같은 값. 스키마 51까지는 타순 이름(orderNName)에만 쓰였고, 75부터 투수·타자·야수 9명·포구자 이름에도 쓰임.
+//   풀지 않으면 투수/타자 "="라는 선수가 생김(스키마 75 한 경기 194구 중 투수 177구·타자 125구). 앞 줄이 빈 칸이면 빈 칸.
+function _expandSameMarks(rows){
+  let prev={};
+  for(let i=0;i<rows.length;i++){
+    const d=rows[i];
+    for(const k in d){ if(d[k]==='='){ const pv=prev[k]; if(pv===undefined) delete d[k]; else d[k]=pv; } }
+    prev=d;
+  }
+}
+// V12.5: 월드 설정(스키마 75~, option* 열). 값이 바뀔 때만 기록되는 열이라 처음 나온 값을 경기 설정으로 보고,
+//   경기 중 바뀐 항목은 changes에 남긴다. optionB*(타자 개인 타이밍 설정)는 제외. 시기별 환경 구분의 근거 자료.
+function _readGameOptions(rows){
+  const f=rows[0]; let n=0;
+  if(f){ for(const k in f){ if(k.lastIndexOf('option',0)===0) n++; } }
+  if(n<5) return null;   // 구형 CSV(optionPreset 하나뿐)
+  const o={}, cur={}, changes={};
+  for(let i=0;i<rows.length;i++){
+    const d=rows[i];
+    for(const k in d){
+      if(k.lastIndexOf('option',0)!==0 || /^optionB[A-Z]/.test(k)) continue;
+      const v=d[k]; if(v==='NA') continue;
+      if(!(k in o)){ o[k]=v; cur[k]=v; }
+      else if(cur[k]!==v){ (changes[k]=changes[k]||[o[k]]).push(v); cur[k]=v; }
+    }
+  }
+  return {values:o, changes:changes};
+}
+// V12.5: 경기별 존 경계 점검 — 안 휘두른 공의 존 안/밖 판정이 심판 콜과 얼마나 맞는지. 기록원이 판정을 바꾼 공은 제외.
+//   스트존 크기 설정이 바뀌면(축소 스트존 등) 이 값이 떨어지므로 경기 정보 카드에서 경고한다.
+function _zoneCallCheck(pitches){
+  let tk=0, ok=0;
+  for(let i=0;i<pitches.length;i++){
+    const d=pitches[i];
+    if(d.type || d._noPitch || d._scCall || +d.bSwing) continue;
+    const c=+d.call; if(c!==0 && c!==1) continue;
+    if(d.zoneX==null || d.zoneY==null) continue;
+    tk++; const iz=_isInZone(d); if((iz&&c===0) || (!iz&&c===1)) ok++;
+  }
+  return {taken:tk, agree:ok};
+}
+// V12.5: 분석기가 본 타석 결과를 WBD 표기(paResult)와 같은 분류로. 공식 판정과 다른 타석을 찾는 데 사용.
+function _paResultGroup(code){
+  if(code==='1B'||code==='2B'||code==='3B'||code==='HR') return code;
+  if(code==='K'||code==='HBP'||code==='E') return code;
+  if(code==='BB'||code==='IBB') return 'BB';
+  return 'OUT';
+}
+function _paResultCode(d){
+  if(_isHR(d)) return 'HR';
+  if(_isHit(d)) return (d._hitBase||1)+'B';
+  if(_isBB(d)) return 'BB';
+  if(_isHBP(d)) return 'HBP';
+  if(_isK(d)) return 'K';
+  if(d._roe) return 'E';
+  if(d._isFC) return 'FC';
+  return +d.result===1?'FO':'OUT';
+}
+
 function addGame(text,filename,meta){
   const _tAdd = performance.now();
   try{
     const _rawRows=parseCSV(text);
     if(!_rawRows.length)throw new Error('데이터 없음');
+    _expandSameMarks(_rawRows);   // V12.5
+    const _options=_readGameOptions(_rawRows);   // V12.5
     // V12.1: 경기 메타 → 특수 행 분리 → 존 좌표 정규화 (이후 모든 분석은 ±1=존 경계 전제 그대로)
     const csvMeta=_readGameMeta(_rawRows);
     const _sp=_extractSpecialRows(_rawRows);
@@ -2733,6 +2831,7 @@ function addGame(text,filename,meta){
     _normalizeZone(pitches,zoneSys);
     const _fieldErrs=_applyScorerFixes(pitches);   // V12.1: 기록원 수정(안타 취소/인정) + 수비 실책 목록
     _classifyHitTypes(pitches);  // V10.1: 안타 종류 분류 (d._hitBase)
+    const _zoneCheck=_zoneCallCheck(pitches);   // V12.5
     
     // V10.0: 중복 감지 — 콘텐츠 지문이 같은 기존 게임 찾기
     const fp = _gameFingerprint(pitches);
@@ -2782,7 +2881,7 @@ function addGame(text,filename,meta){
       p._groupName=serverMeta.groupName;
       p._serverPath=serverMeta.path;
     });
-    const game={id,name:filename,pitches,_fp:fp,...serverMeta, csvMeta, zoneSys, events:_sp.events, errors:_fieldErrs, noTrackN:_noTrackN};
+    const game={id,name:filename,pitches,_fp:fp,...serverMeta, csvMeta, zoneSys, events:_sp.events, errors:_fieldErrs, noTrackN:_noTrackN, options:_options, zoneCheck:_zoneCheck};
     _registerGameCsvInfo(game);
     GAMES.push(game);
     window._parseMs = (window._parseMs||0) + (performance.now()-_tAdd);
@@ -2856,7 +2955,8 @@ function parseCSV(text){
     // pName, bName, gameID 등 문자열로 둘 컬럼
     const h=headers[j];
     stringHeaders[j]=(h==='pName'||h==='bName'||h==='gameID'||h==='date'||h==='_gameId'||h==='_gameName'
-      ||h==='type'||h==='remarks'||h==='manual'||h==='errPosDelta'||h==='foulReason');  // V12.1: 신규 문자열 컬럼
+      ||h==='type'||h==='remarks'||h==='manual'||h==='errPosDelta'||h==='foulReason'
+      ||h==='paResult'||h==='paAutoResult'||h==='paFlags');  // V12.1·V12.5: 신규 문자열 컬럼
     numericHeaders[j]=!stringHeaders[j];
   }
   
@@ -15343,6 +15443,22 @@ function openThemeModal(){
 //   - title은 한 줄 핵심 요약, changes는 항목별 (icon + text)
 const CHANGELOG = [
   {
+    version: 'V12.5',
+    date: '2026-12',
+    title: '📥 WBD CSV 스키마 75 대응 (이름 "=" 압축 · 기록원 정정 새 방식 · 판정 변경 반영)',
+    badge: '#4da6ff',
+    changes: [
+      {icon:'📥', text:'⭐⭐⭐ <b>이름 "=" 압축 확대 대응</b> — WBD가 "앞 줄과 같은 값"을 <code>=</code>로 줄여 쓰는 범위를 타순 이름에서 <b>투수·타자·야수 9명·포구자 이름</b>까지 넓힘(스키마 75, 2026-12-20 경기부터 확인). V12.4로 읽으면 "="라는 투수가 177구, "="라는 타자가 125구를 가져감(한 경기 194구 중). 불러올 때 전부 풀어줌(<code>_expandSameMarks</code>). 예전 형식 경기는 결과 동일.'},
+      {icon:'✍️', text:'⭐⭐⭐ <b>기록원 정정의 새 기록 방식</b> — 예전 <code>BH−</code>/<code>BE+</code> 코드 대신 타석 결과 열에 기록됨: <code>paAutoResult</code>(자동 판정) → <code>paResult</code>(최종), <code>paFlags</code>에 <b>M</b> = 기록원이 직접 고침. <b>M이 붙은 것만 따름</b>(사용자 결정): 안타 → 실책 출루/취소, 아웃 → 안타, 루타 수 정정. 실책 야수는 선수 번호(<code>paErrorKey</code>)에서 이름을 찾아 실책 목록에 넣음. 12/20 SR vs ZW: 3회초 coder_ 1루타 → 실책 출루(3루수 kneesohime).'},
+      {icon:'⚖️', text:'⭐⭐ <b>WBD 자동 판정과 분석기 규칙이 다른 타석은 분석기 규칙 유지</b> — 12/20 경기 69타석 중 66개 일치, 1개는 위 기록원 정정, 나머지 2개가 규칙 해석 차이: ① 헛스윙 삼진 뒤 공이 바닥에 닿아 1루에서 아웃 → WBD "아웃", 분석기 "삼진"(아웃코드 147 = 1루 포스아웃) ② 타자는 살고 1루 주자가 2루에서 포스아웃 → WBD "1루타", 분석기 "야수선택"(아웃코드 166 = 2루 포스아웃). 경기 정보 카드에 "WBD 자동 판정과 다르게 집계한 타석" 목록으로 표시.'},
+      {icon:'🔁', text:'⭐⭐ <b>기록원 판정 변경(<code>B&gt;S</code>, <code>S&gt;B</code>) 반영</b> — 볼을 스트라이크로, 헛스윙을 볼로 바꾼 기록. <b>2026-08 경기부터 42건이 있었는데 그동안 무시되고 있었음.</b> 검증: 바꾼 뒤 같은 타석의 다음 공 볼카운트가 37건 전부 변경 내용과 일치, 나머지 5건은 2스트라이크에서 볼 → 스트라이크라 타석 종료(= 놓치고 있던 삼진). 반대로 2스트라이크 헛스윙을 볼로 바꾼 3건은 삼진으로 잘못 세고 있었음. 서버 630경기 영향: 삼진 8,169 → 8,171, 타수 +2. 카드는 투수 8명(-Alta-·TaeGeuk_·_AKASATA_ 탈삼진 +1, Yes_Man_ 탈삼진 −2·구위 −1·구변 −1, pododang 탈삼진 −1, Roscosmos·encounter v·카피 구위 −1), 타자 1명(にゃんこ65K 선구 −1)만 변동. 산식은 그대로.'},
+      {icon:'🧾', text:'⭐ <b>경기 정보 카드 보강</b> — ① <b>월드 설정</b>(스키마 75~): 프리셋·구속 상한·물리 배트 상한·일반 배트 보너스·타구속도 곡선 버전·축소 스트존·피치클락, 경기 중 바뀐 설정 수 ② <b>존 판정 일치</b>(안 휘두른 공의 존 안/밖 vs 심판 콜). 30구 이상인데 95% 미만이면 경고 — 스트존 크기 설정이 바뀐 경기를 바로 알아챌 수 있게. 서버 630경기(30구 이상 624경기)에서는 경고 0건, 전체 99.68% ③ 기록원 판정 변경 목록.'},
+      {icon:'🔧', text:'⭐ <b>경기 정보 카드의 초/말 표기 버그 수정</b> — 이 카드에서만 초와 말이 반대로 표시되고 있었음(V12.1~V12.4). CSV는 half=1이 초, half=0이 말. 다른 화면(투구 로그·경기 리포트·박스스코어)은 원래 정상.'},
+      {icon:'📦', text:'<b>내보내기 schema v24</b> — 스키마 75 대응 명시, 전체 백업 games[]에 <code>callFixes</code>·<code>options</code>·<code>optionChanges</code>·<code>zoneCheck</code> 추가.'},
+      {icon:'📌', text:'<b>아직 안 쓰는 새 정보</b>(시기별 환경 구분 작업 때 사용 예정) — END 행 <code>matchEvents</code>(득점·자책·책임 투수·타점 타석·주루 아웃), 타자별 배트 사용 설정, 홈런 비거리 공식값(<code>hrDistanceM</code>). 삭제된 141개 열(릴리스 손 방향·방향 페널티 시험값 등)은 분석기가 쓰던 것이 없음.'},
+    ]
+  },
+  {
     version: 'V12.4',
     date: '2026-11',
     title: '🎯 존 기준 하나로 통일 (보더라인 = 존 안 가장자리) + 🌓 보더라인 승부율 신설',
@@ -26278,17 +26394,41 @@ window._gameReportState = window._gameReportState || {gameId: null};
 const _EV_TYPE_KR={BK:'보크', IBB:'고의사구', PCLK_BAT_STRIKE:'피치클락 — 타자 스트라이크', PCLK_BAT_OUT:'피치클락 — 타자 아웃', PCLK_PIT_BALL:'피치클락 — 투수 볼', PCLK_PIT_WALK:'피치클락 — 투수 볼넷', PCLK_CAT_BALL:'피치클락 — 포수 볼', PCLK_CAT_WALK:'피치클락 — 포수 볼넷'};
 function _renderGameCsvInfoCard(game){
   const m=game.csvMeta||{}, evs=game.events||[], errs=game.errors||[];
-  const sc=game.pitches.filter(d=>d._scNoHit||d._scHit);
+  const sc=game.pitches.filter(d=>d._scNoHit||d._scHit||d._scOther||(d._scBase&&d._paFix));
+  const scCall=game.pitches.filter(d=>d._scCall);   // V12.5
   const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  const halfKr=h=>+h===0?'초':'말';
+  const halfKr=h=>+h===1?'초':'말';   // V12.5 수정: CSV는 half=1이 초, half=0이 말 (V12.1~12.4는 이 카드에서만 반대로 표시됐음)
   const chips=[];
   if(m.schemaVersion!=null) chips.push('CSV 스키마 '+m.schemaVersion);
   chips.push('존 좌표: '+((ZONE_SYS[game.zoneSys]||{}).label||game.zoneSys||'-'));
   if(m.gameTimeZeroUtc){ const ms=Date.parse(m.gameTimeZeroUtc); if(ms===ms) chips.push('경기 시작 '+new Date(ms+9*3600*1000).toISOString().slice(0,16).replace('T',' ')+' KST'); }
   if(m.worldName) chips.push(esc(m.worldName)+(m.expectedWorldVersion!=null?' v'+m.expectedWorldVersion:''));
   if(m.teamNameA && m.teamNameB) chips.push('팀 '+esc(m.teamNameA)+' / '+esc(m.teamNameB));
+  // V12.5: 존 경계 점검 + 월드 설정
+  const zc=game.zoneCheck, zcBad=!!zc && zc.taken>=30 && zc.agree/zc.taken<0.95;
+  if(zc && zc.taken>=10) chips.push((zcBad?'⚠ ':'')+'존 판정 일치 '+zc.agree+'/'+zc.taken);
+  const ov=(game.options&&game.options.values)||null, och=(game.options&&game.options.changes)||{};
+  const optChips=[];
+  if(ov){
+    const yn=v=>v==='Y'?'켜짐':v==='N'?'꺼짐':esc(v);
+    if(ov.optionPreset!=null) optChips.push('프리셋 '+esc(ov.optionPreset));
+    if(ov.optionMaxBallSpeedKmh!=null) optChips.push('구속 상한 '+esc(ov.optionMaxBallSpeedKmh));
+    if(ov.optionPhysicsBatAirCurveCapKmh!=null) optChips.push('물리 배트 상한 '+esc(ov.optionPhysicsBatAirCurveCapKmh));
+    if(m.normalBatHitSpeedBonusKmh!=null) optChips.push('일반 배트 +'+esc(m.normalBatHitSpeedBonusKmh));
+    if(m.newBatSpeedCurveVersion!=null) optChips.push('타구속도 곡선 v'+esc(m.newBatSpeedCurveVersion));
+    if(ov.optionUseReducedStrikeZone!=null) optChips.push('축소 스트존 '+yn(ov.optionUseReducedStrikeZone));
+    if(ov.optionPitchClockEnabled!=null) optChips.push('피치클락 '+yn(ov.optionPitchClockEnabled));
+    const nch=Object.keys(och).length; if(nch) optChips.push('경기 중 바뀐 설정 '+nch+'개');
+  }
+  // V12.5: WBD 자동 판정과 분석기 판정이 다른 타석(야수선택·낫아웃 등 규칙 해석 차이)
+  const paDiff=[];
+  game.pitches.forEach(d=>{ if(d.paResult==null || d.paResult==='' || !_isPaEnd(d)) return; const mine=_paResultCode(d); if(_paResultGroup(mine)!==_paResultGroup(String(d.paResult))) paDiff.push({d:d, mine:mine}); });
+  const _PA_KR={'1B':'1루타','2B':'2루타','3B':'3루타','HR':'홈런','K':'삼진','BB':'볼넷','IBB':'고의사구','HBP':'사구','E':'실책 출루','FC':'야수선택','FO':'뜬공 아웃','OUT':'아웃'};
+  const paKr=c=>_PA_KR[c]||esc(c);
   let h=`<div class="card section"><div class="card-title">🧾 경기 정보 · 이벤트 로그</div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${chips.map(c=>`<span style="font-size:10.5px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:3px 9px;color:var(--muted)">${c}</span>`).join('')}</div>`;
+  if(optChips.length) h+=`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px"><span style="font-size:10.5px;color:var(--muted);padding:3px 0">월드 설정</span>${optChips.map(c=>`<span style="font-size:10.5px;border:1px solid var(--border);border-radius:10px;padding:3px 9px;color:var(--muted)">${c}</span>`).join('')}</div>`;
+  if(zcBad) h+=`<div style="font-size:11.5px;color:#ffb347;background:rgba(255,179,71,.08);border:1px solid rgba(255,179,71,.35);border-radius:6px;padding:8px 10px;margin-bottom:10px">⚠ 이 경기는 존 안/밖 판정이 심판 콜과 ${(zc.agree/zc.taken*100).toFixed(0)}%만 맞음 (${zc.agree}/${zc.taken}). 스트존 크기 설정이 바뀌었을 수 있어 존 관련 수치(존 투구율·체이스·제구)는 참고만.</div>`;
   const line=(l,r,col)=>`<div style="display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:5px 8px;border-top:1px solid var(--border)"><span>${l}</span><span style="color:${col||'var(--muted)'};white-space:nowrap">${r}</span></div>`;
   if(evs.length){
     h+=`<div style="font-size:11px;font-weight:700;margin:6px 0 2px">투구 없는 이벤트 ${evs.length}건</div>`;
@@ -26298,13 +26438,22 @@ function _renderGameCsvInfoCard(game){
   }
   if(sc.length){
     h+=`<div style="font-size:11px;font-weight:700;margin:10px 0 2px">기록원 안타 정정 ${sc.length}건</div>`;
-    sc.forEach(d=>{ h+=line(`${d.inn}회${halfKr(d.half)} · ${esc(d.bName)} (투수 ${esc(d.pName)})`, d._scHit?'아웃 → 안타 인정': d._roe?'안타 → 실책 출루':'안타 취소', d._scHit?'#39ff8a':'#ffb347'); });
+    sc.forEach(d=>{ const pf=d._paFix?String(d._paFix).split('>'):null;
+      h+=line(`${d.inn}회${halfKr(d.half)} · ${esc(d.bName)} (투수 ${esc(d.pName)})`, d._scHit?'아웃 → 안타 인정': d._scNoHit?(d._roe?'안타 → 실책 출루':'안타 취소'): pf?(paKr(pf[0])+' → '+paKr(pf[1])):'정정', d._scHit?'#39ff8a':'#ffb347'); });
+  }
+  if(scCall.length){
+    h+=`<div style="font-size:11px;font-weight:700;margin:10px 0 2px">기록원 판정 변경 ${scCall.length}건</div>`;
+    scCall.forEach(d=>{ h+=line(`${d.inn}회${halfKr(d.half)} · ${esc(d.bName)} (투수 ${esc(d.pName)}) · ${(+d.ball||0)}-${(+d.strk||0)}에서`, d._scCall==='B>S'?'볼 → 스트라이크':'스트라이크 → 볼', '#ffb347'); });
+  }
+  if(paDiff.length){
+    h+=`<div style="font-size:11px;font-weight:700;margin:10px 0 2px">WBD 자동 판정과 다르게 집계한 타석 ${paDiff.length}개 <span style="font-weight:400;color:var(--muted)">· 분석기는 야구 규칙 기준</span></div>`;
+    paDiff.forEach(x=>{ const d=x.d; h+=line(`${d.inn}회${halfKr(d.half)} · ${esc(d.bName)} (투수 ${esc(d.pName)})`, '분석기 '+paKr(x.mine)+' · WBD '+paKr(String(d.paResult))); });
   }
   if(errs.length){
     h+=`<div style="font-size:11px;font-weight:700;margin:10px 0 2px">수비 실책 기록 ${errs.length}건</div>`;
-    errs.forEach(e=>{ h+=line(`${e.inn}회${halfKr(e.half)} · ${_POS_KR[e.pos]||e.pos}${e.name?' '+esc(e.name):''}`, (e.delta>0?'실책 +':'실책 ')+e.delta, e.delta>0?'#ff6b81':null); });
+    errs.forEach(e=>{ h+=line(`${e.inn}회${halfKr(e.half)} · ${e.pos===''||e.pos==null?'':(_POS_KR[e.pos]||e.pos)}${e.name?' '+esc(e.name):''}`, (e.delta>0?'실책 +':'실책 ')+e.delta, e.delta>0?'#ff6b81':null); });
   }
-  if(!evs.length && !sc.length && !errs.length) h+='<div style="font-size:11px;color:var(--muted)">보크·고의사구·피치클락 이벤트와 기록원 정정이 없는 경기.</div>';
+  if(!evs.length && !sc.length && !errs.length && !scCall.length && !paDiff.length) h+='<div style="font-size:11px;color:var(--muted)">보크·고의사구·피치클락 이벤트와 기록원 정정이 없는 경기.</div>';
   return h+'</div>';
 }
 
@@ -33276,9 +33425,15 @@ function exportAnalyticsBundle(opts){
   // 1) 메타 정보
   const meta={
     generatedAt:new Date().toISOString(),
-    appVersion:'V12.4',
-    schemaVersion:23,
+    appVersion:'V12.5',
+    schemaVersion:24,
     schemaChanges:{
+      v24_changes:[
+        '📌 WBD CSV 스키마 75 대응. 이름 열의 "="(앞 줄과 같음)가 투수·타자·야수·포구자 이름까지 확대돼 로드 시 풀어줌. v23 이하로 스키마 75 경기를 읽으면 "="라는 선수가 생김.',
+        '📌 기록원 정정 출처 추가: paFlags에 M이 붙은 타석은 paAutoResult → paResult 정정을 따름(안타 → 실책 출루/취소, 아웃 → 안타, 루타 수). M이 없는 자동 판정과 분석기 규칙의 차이(야수선택·낫아웃 삼진)는 분석기 규칙 유지 — WBD 공식 기록과 안타·삼진이 다를 수 있음.',
+        '📌 기록원 판정 변경 반영: manual "B>S"(볼 → 스트라이크)/"S>B"(헛스윙 → 볼) → 해당 투구의 call을 변경(원값 _rawCall, S>B는 bSwing도 0). 2026-08 경기부터 42건이 있었고 v23까지는 무시됨 → 삼진·타수가 v23과 다름(630경기 기준 삼진 +2, 타수 +2).',
+        '🆕 전체 백업 games[]: callFixes, options(월드 설정 값), optionChanges(경기 중 바뀐 설정), zoneCheck{taken, agree}(안 휘두른 공의 존 판정과 심판 콜 일치 수).'
+      ],
       v23_changes:[
         '📌 제구 구간 정의 변경: 존 = ±1 하나로 통일. 보더라인은 0.85~1.15(공 반지름 감안) → 0.85~1.0(존 안 가장자리)만. 1.0~1.15는 "아슬한 볼(near)"로 분리(심판 판정상 99% 볼). teams[].pitching.borderPct와 팀 제구 점수, 리더보드 실투율·보더라인%·안전존%(존 안 분모)가 v22와 다름.',
         '🆕 scouting.pitchers[name].edge = {pct, inPct, outPct, nearChasePct, located} — 보더라인 승부율: 존 끝 ±0.15 안에 던진 공의 비율(전체 위치 기록 투구 대비). inPct = 걸친 공(0.85~1.0), outPct = 아슬한 볼(1.0~1.15), nearChasePct = 아슬한 볼에 타자가 스윙한 비율. 성향 지표(반복성 r 약 .5)이며 300구 미만은 표본 오차가 큼.',
@@ -34375,6 +34530,8 @@ function exportFullBackup(){
       errors:g.errors||[],
       noTrackN:g.noTrackN||0,
       scorerFixes:g.pitches.filter(d=>d._scNoHit||d._scHit).map(d=>({inn:d.inn,half:d.half,bName:d.bName,pName:d.pName,fix:d._scHit?'hitAdded':(d._roe?'reachedOnError':'hitRemoved')})),
+      callFixes:g.pitches.filter(d=>d._scCall).map(d=>({inn:d.inn,half:d.half,bName:d.bName,pName:d.pName,fix:d._scCall})),   // V12.5
+      options:(g.options&&g.options.values)||null, optionChanges:(g.options&&g.options.changes)||null, zoneCheck:g.zoneCheck||null,
       // raw 투구 데이터까지 (용량 ↑)
       pitches:g.pitches
     })),
@@ -34686,57 +34843,6 @@ window.addEventListener('load',()=>{
   setTimeout(()=>{if(location.hash==='#scoutlab' && typeof showPage==='function')showPage('scoutlab');},700);
 });
 window.addEventListener('hashchange',()=>{ if(location.hash==='#scoutlab' && typeof showPage==='function')showPage('scoutlab'); });
-
-// ─── 🔗 팀 운영 센터(Team Manager) 딥링크: #tm=<base64 JSON> ───
-// {player:'이름', type:'batter'|'pitcher', groups:['league/26_Summer', ...]}
-//  · groups 가 있으면 서버 경기 자동 로드가 끝난 뒤 그 그룹(기간) 경기만 활성화
-//  · player 가 있으면 해당 선수의 타자/투수 페이지를 바로 연다
-// 활성 경기 선택은 저장되지 않으므로 새로고침하면 원래(전체) 상태로 돌아간다.
-function _tmNorm(v){return String(v||'').toLowerCase().normalize('NFKC').replace(/[\s_\-~.·・、,。ʚɞ˗ˋˏˎˊ「」『』()（）]/g,'');}
-function applyTeamManagerLink(){
-  if(!location.hash.startsWith('#tm='))return false;
-  const st=decodeState(location.hash.slice(4));
-  if(!st)return false;
-  try{history.replaceState(null,'',location.pathname);}catch(e){}
-  const t0=Date.now();
-  const run=()=>{
-    const lib=window.SERVER_LIBRARY||{};
-    const loaded=GAMES.length>0 && !window._serverLoading && !lib.autoLoading;
-    if(!loaded && Date.now()-t0<120000){setTimeout(run,400);return;}
-    if(!GAMES.length)return;
-    try{
-      if(Array.isArray(st.groups)&&st.groups.length){
-        const ids=GAMES.filter(g=>st.groups.includes(g.groupId)).map(g=>g.id);
-        if(ids.length){
-          activeGameIds=new Set(ids);
-          rebuildG();updateNavInfo();renderGamesList();populateSelects();
-        }
-      }
-      if(st.player){
-        const isP=st.type==='pitcher';
-        const sel=document.getElementById(isP?'pitcher-sel':'batter-sel');
-        const want=_tmNorm(st.player);
-        let name=null;
-        if(sel){
-          const opts=[...sel.options].map(o=>o.value).filter(Boolean);
-          name=opts.find(v=>v===st.player)||opts.find(v=>_tmNorm(v)===want)||null;
-        }
-        if(name){
-          if(isP)currentPitcher=name;else currentBatter=name;
-          sel.value=name;
-          showPage(isP?'pitcher':'batter');
-        }else{
-          console.warn('[tm link] 선수를 찾지 못함:',st.player);
-          if(typeof openGlobalSearch==='function')openGlobalSearch();
-        }
-      }
-    }catch(e){console.warn('[tm link]',e);}
-  };
-  setTimeout(run,600);
-  return true;
-}
-window.addEventListener('load',()=>{applyTeamManagerLink();});
-window.addEventListener('hashchange',()=>{applyTeamManagerLink();});
 
 // 브라우저 뒤로가기/앞으로가기 처리
 // 외부 클릭 시 도구 메뉴 자동 닫기
