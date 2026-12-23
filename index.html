@@ -659,7 +659,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 .zw-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,46%),1fr));gap:14px}
 #zw-site .zw-pcard{display:flex;flex-direction:column;gap:12px;padding:12px 12px 16px;border-radius:14px;background:#fff;border:1px solid #e1e1e1;color:#171717;text-align:left;cursor:pointer;min-width:0}
 #zw-site .zw-pcard:hover{border-color:#171717}
-.zw-photo{position:relative;width:100%;aspect-ratio:4/5;border-radius:10px;background:#1d1d1d;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.zw-photo{position:relative;width:100%;aspect-ratio:1/1;border-radius:10px;background:#1d1d1d;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .zw-photo span{font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:800;font-size:72px;color:#3d3d3d}
 .zw-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .zw-photo.big{flex:0 0 200px;width:200px;max-width:100%}
@@ -4190,13 +4190,13 @@ function _teamHash(page){ const T=_teamState(); let h='#team='+T.key+'/'+page; i
 const TEAM_TEXT={
   ko:{
     menu_home:'팀 홈',menu_schedule:'경기 일정',menu_roster:'선수단',menu_records:'팀 기록실',menu_analysis:'팀 분석',menu_scout:'상대 분석',soon:'준비 중',
-    go_note:'팀 경기가 켜진 분석기에서 더 자세히 볼 수 있습니다.',go_btn:'분석기로 가기',back_btn:'팀 페이지',
+    go_note:'팀 경기만 켜진 분석기로 갑니다. 다른 경기는 분석기의 경기 관리에서 켤 수 있습니다.',go_btn:'분석기로 가기',back_btn:'팀 페이지',
     foot:'팀 전용 링크로 접속 중 · WBD 분석기 {v} 기준',eyebrow:'TEAM PAGE',
     loading:'팀 경기를 불러오는 중입니다…',err_title:'팀 정보를 불러오지 못했습니다',err_body:'링크가 정확한지 확인해 주세요. 일반 분석기는 그대로 사용할 수 있습니다.',
     fail_files:'불러오지 못한 경기 파일: {list}',side_unknown:'우리 편(초/말)을 판별하지 못한 경기가 있어 기록에서 빠졌습니다: {list}. 경기 목록 파일에 side를 적어 주세요.',
     w:'승',l:'패',d:'무',rf:'득점',ra:'실점',win:'승',lose:'패',draw:'무',
     recent:'최근 경기',all_schedule:'전체 일정',no_games:'등록된 팀 경기가 없습니다.',
-    report:'경기 리포트',feedback:'경기 피드백',t_batter:'타자 피드백',t_pitcher:'투수 피드백',t_player:'선수',t_admin:'팀 설정 · 경기 올리기',nav_roster_s:'선수별 팀 경기 기록과 능력치',nav_analysis_s:'타선 성향, 능력치, 투수진',no_csv:'CSV 등록 전',load_fail:'불러오지 못함',home_game:'홈',away_game:'원정',hits_n:'안타 {n}개',
+    report:'경기 리포트',feedback:'경기 피드백',t_batter:'타자 피드백',t_pitcher:'투수 피드백',t_player:'선수',t_admin:'팀 설정 · 경기 올리기',nav_roster_s:'선수별 팀 경기 기록과 능력치',nav_analysis_s:'타선 성향, 능력치, 투수진',load_fail:'불러오지 못함',home_game:'홈',away_game:'원정',hits_n:'안타 {n}개',
     leaders:'팀 리더',leaders_note:'우리 팀으로 뛴 팀 경기 {g}경기 기준 · 팀원만',
     ld_ba:'타율',ld_ops:'OPS',ld_h:'안타',ld_xbh:'장타',ld_ev:'가장 강한 타구',ld_k:'삼진 (투수)',tie:'공동 {n}명',ab_h:'{ab}타수 {h}안타',xbh_note:'2루타 이상',kmh:'km/h',ip_r:'{ip}이닝 {r}실점',ab_only:'{ab}타수',
     nav_schedule_s:'달력과 목록으로 지난 경기를 돌아봅니다',nav_records_s:'타자·투수 기록과 팀 경기 기록',
@@ -4215,13 +4215,13 @@ const TEAM_TEXT={
   },
   ja:{
     menu_home:'チームホーム',menu_schedule:'試合日程',menu_roster:'選手一覧',menu_records:'チーム記録室',menu_analysis:'チーム分析',menu_scout:'相手分析',soon:'準備中',
-    go_note:'チームの試合を読み込んだ分析ツールで、さらに詳しく見られます。',go_btn:'分析ツールを開く',back_btn:'チームページ',
+    go_note:'チームの試合だけをオンにした分析ツールを開きます。ほかの試合は分析ツールの試合管理でオンにできます。',go_btn:'分析ツールを開く',back_btn:'チームページ',
     foot:'チーム専用リンクで接続中 · WBD分析ツール {v} 基準',eyebrow:'TEAM PAGE',
     loading:'チームの試合を読み込んでいます…',err_title:'チーム情報を読み込めませんでした',err_body:'リンクが正しいか確認してください。通常の分析ツールはそのまま使えます。',
     fail_files:'読み込めなかった試合ファイル：{list}',side_unknown:'自チームの攻撃（表/裏）を判別できない試合があり、記録から除外しました：{list}。試合リストのファイルに side を書いてください。',
     w:'勝',l:'敗',d:'分',rf:'得点',ra:'失点',win:'勝',lose:'敗',draw:'分',
     recent:'最近の試合',all_schedule:'全日程',no_games:'登録されたチームの試合がありません。',
-    report:'試合レポート',feedback:'試合フィードバック',t_batter:'打者フィードバック',t_pitcher:'投手フィードバック',t_player:'選手',t_admin:'チーム設定・試合の追加',nav_roster_s:'選手ごとのチーム試合記録と能力値',nav_analysis_s:'打線の傾向、能力値、投手陣',no_csv:'CSV未登録',load_fail:'読み込み失敗',home_game:'ホーム',away_game:'ビジター',hits_n:'{n}安打',
+    report:'試合レポート',feedback:'試合フィードバック',t_batter:'打者フィードバック',t_pitcher:'投手フィードバック',t_player:'選手',t_admin:'チーム設定・試合の追加',nav_roster_s:'選手ごとのチーム試合記録と能力値',nav_analysis_s:'打線の傾向、能力値、投手陣',load_fail:'読み込み失敗',home_game:'ホーム',away_game:'ビジター',hits_n:'{n}安打',
     leaders:'チームリーダー',leaders_note:'自チームで出場したチーム試合 {g}試合が基準 · メンバーのみ',
     ld_ba:'打率',ld_ops:'OPS',ld_h:'安打',ld_xbh:'長打',ld_ev:'最速打球',ld_k:'奪三振（投手）',tie:'{n}人が同数',ab_h:'{ab}打数{h}安打',xbh_note:'二塁打以上',kmh:'km/h',ip_r:'{ip}回{r}失点',ab_only:'{ab}打数',
     nav_schedule_s:'カレンダーとリストで過去の試合を振り返ります',nav_records_s:'打者・投手の記録とチーム試合記録',
@@ -4254,7 +4254,7 @@ function _teamNormCfg(raw,base){
     const file=g.file?String(g.file):''; const nm=file.replace(/\.(csv|txt)$/i,'');
     const info=file?_parseGameName(nm):{date:''};
     return {...g,file,name:nm,date:String(g.date||info.date||''),opp:g.opp?String(g.opp):'',side:(g.side==='home'||g.side==='away')?g.side:'',video:g.video?String(g.video):'',videoStart:g.videoStart!=null?String(g.videoStart):''};
-  });
+  }).filter(g=>g.file);   // 경기는 CSV 기준. 파일 없는 줄(예전의 점수만 적은 경기)은 무시
   const img=v=>(v&&/^[A-Za-z0-9_\-./]+\.(png|jpe?g|webp|svg)$/i.test(String(v))&&String(v).indexOf('..')<0)?base+String(v):'';
   return {name:String(raw.name||'TEAM'),nameAccent:String(raw.nameAccent||''),code:String(raw.code||''),slogan:String(raw.slogan||''),sub:raw.sub||'',logo:img(raw.logo),poster:img(raw.poster),repo:String(raw.repo||''),scout:(raw.scout&&typeof raw.scout==='object')?raw.scout:{},roster,games};
 }
@@ -4278,7 +4278,7 @@ function _teamSchedule(){
   const T=_teamState(), c=T.cfg; if(!c) return [];
   const loaded={}; _teamGames().forEach(g=>{ loaded[g.name]=g; });
   const list=c.games.map(e=>{
-    const g=e.file?loaded[e.name]:null; const o={e,g,date:e.date,opp:e.opp,our:null,us:null,them:null,res:'',hits:null,state:e.file?(g?'ok':'fail'):'nocsv'};
+    const g=e.file?loaded[e.name]:null; const o={e,g,date:e.date,opp:e.opp,our:null,us:null,them:null,res:'',hits:null,state:g?'ok':'fail'};
     if(g){
       o.our=_teamOurHalf(g);
       const info=_parseGameName(g.name); if(!o.date) o.date=info.date||'';
@@ -4286,7 +4286,7 @@ function _teamSchedule(){
       if(!o.opp&&o.our!=null){ const m=g.csvMeta||{}, nm=o.our===1?m.teamNameB:m.teamNameA; o.opp=(nm&&!/^(red|blue)$/i.test(String(nm)))?String(nm):((o.our===1?info.teamB:info.teamA)||''); }   // V12.9: 상대 팀 이름은 CSV에 적힌 팀 이름 우선
       if(o.our!=null){ const sc=_computeInningScores(g.pitches); o.us=o.our===1?sc.totalA:sc.totalB; o.them=o.our===1?sc.totalB:sc.totalA; o.sc=sc; }
       else o.state='side';
-    }else if(Array.isArray(e.score)&&e.score.length===2){ o.us=+e.score[0]; o.them=+e.score[1]; }
+    }
     if(o.us!=null&&o.them!=null) o.res=o.us>o.them?'w':o.us<o.them?'l':'d';
     return o; });
   list.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -4363,6 +4363,7 @@ function _teamAfterGeneralLoad(){
   const T=_teamState(); if(!T.key) return; T.generalDone=true;
   const tg=_teamGames();
   if(GAMES.length>tg.length){ if(_setRecentDaysActive(90,GAMES.filter(g=>g.category!=='team'))){ tg.forEach(g=>activeGameIds.add(g.id)); _runAfterActiveChange(); } }   // 일반 접속과 같은 기본 범위 + 팀 경기 전부
+  if(!T.site){ T.siteActive=new Set(activeGameIds); if(tg.length){ activeGameIds=new Set(tg.map(g=>g.id)); _runAfterActiveChange(); } }   // 불러오는 동안 이미 분석기로 넘어가 있었으면 팀 경기만
   _teamRender();
 }
 function _teamFonts(){
@@ -4371,8 +4372,21 @@ function _teamFonts(){
   l.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap';
   document.head.appendChild(l);
 }
+// V12.9: 팀 페이지 화면은 "최근 일반 경기 + 팀 경기"를 켠 상태로 계산(평소 비교·상대 분석용),
+//        분석기로 넘어가면 팀 경기만 켠다. 분석기에서 직접 바꾼 범위는 기억해 뒀다가 다음에 그대로 돌려준다.
+function _teamSwapActive(toSite){
+  const T=_teamState(); if(!T.generalDone) return;
+  const same=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+  const ids=new Set(GAMES.map(g=>g.id)), keep=set=>new Set([...set].filter(id=>ids.has(id)));
+  let next;
+  if(toSite){ T.anaActive=new Set(activeGameIds); next=T.siteActive?keep(T.siteActive):null; }
+  else{ T.siteActive=new Set(activeGameIds); next=T.anaActive?keep(T.anaActive):new Set(_teamGames().map(g=>g.id)); }
+  if(!next||!next.size||same(next,activeGameIds)) return;
+  activeGameIds=next; _runAfterActiveChange();
+}
 function _teamShow(on){
-  const T=_teamState(); T.site=!!on;
+  const T=_teamState(), was=T.site; T.site=!!on;
+  if(was!==T.site) _teamSwapActive(T.site);
   const el=document.getElementById('zw-site'), bk=document.getElementById('zw-back');
   if(el) el.classList.toggle('on',!!on);
   if(bk){ bk.classList.toggle('on',!on&&!!T.key); bk.textContent=_tt('back_btn'); }
@@ -4419,7 +4433,7 @@ function _teamNameParts(){
 function _teamGameCard(o){
   const side=o.our==null?'':(o.our===0?_tt('home_game'):_tt('away_game'));
   const tag=o.res?`<span class="zw-tag ${o.res==='w'?'':o.res}">${_tt(o.res==='w'?'win':o.res==='l'?'lose':'draw')}</span>`:'';
-  const sub=o.state==='ok'?_tt('hits_n',{n:o.our===1?o.sc.hA:o.sc.hB}):o.state==='nocsv'?_tt('no_csv'):o.state==='fail'?_tt('load_fail'):'';
+  const sub=o.state==='ok'?_tt('hits_n',{n:o.our===1?o.sc.hA:o.sc.hB}):o.state==='fail'?_tt('load_fail'):'';
   const score=o.us!=null?`<span class="zw-num" style="font-size:44px;line-height:1">${o.us} : ${o.them}</span>`:'';
   const btn=o.state==='ok'?`<button class="zw-btn" onclick="_teamGo('game','${_esc(o.g.name).replace(/'/g,'&#39;')}')">${_tt('feedback')}</button>`:'';
   return `<div class="zw-game"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="zw-mut" style="font-weight:700">${_teamDateTxt(o.date)}${side?' · '+side:''}</span>${tag}</div><div style="font-size:19px;font-weight:800;overflow-wrap:anywhere">vs ${_esc(o.opp||'?')}</div><div class="zw-mut" style="font-size:14px">${_esc(sub)}</div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">${score}${btn}</div></div>`;
@@ -4455,7 +4469,7 @@ function _teamSchedulePage(){
   const cell=d=>{ if(d==null) return `<div class="zw-day e"></div>`;
     const ds=T.month+'-'+String(d).padStart(2,'0'), gs=byDay[d], today=ds===todayStr; const top=`<span>${d}${today?' · '+_tt('today'):''}</span>`;
     if(!gs) return `<div class="zw-day${today?' t':''}">${top}</div>`;
-    const o=gs[0]; const inner=gs.map(x=>`<small>vs ${_esc(x.opp||'?')}</small>${x.us!=null?`<span class="zw-num" style="font-size:20px;line-height:1">${x.us} : ${x.them} ${x.res?_tt(x.res==='w'?'win':x.res==='l'?'lose':'draw'):''}</span>`:`<small>${_tt('no_csv')}</small>`}`).join('');
+    const o=gs[0]; const inner=gs.map(x=>`<small>vs ${_esc(x.opp||'?')}</small>${x.us!=null?`<span class="zw-num" style="font-size:20px;line-height:1">${x.us} : ${x.them} ${x.res?_tt(x.res==='w'?'win':x.res==='l'?'lose':'draw'):''}</span>`:`<small>${_tt('load_fail')}</small>`}`).join('');
     return o.state==='ok'?`<button class="zw-day g${today?' t':''}" onclick="_teamGo('game','${_esc(o.g.name).replace(/'/g,'&#39;')}')">${top}<span style="display:flex;flex-direction:column;gap:3px">${inner}</span></button>`:`<div class="zw-day g${today?' t':''}" style="cursor:default">${top}<span style="display:flex;flex-direction:column;gap:3px">${inner}</span></div>`; };
   const ms=sch.filter(o=>String(o.date).slice(0,7)===T.month);
   const head=`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:14px;font-weight:800">${_tt('month_sum',{g:ms.length,w:ms.filter(o=>o.res==='w').length,l:ms.filter(o=>o.res==='l').length})}</span><span class="zw-pill">${_tt('cal_legend')}</span><button class="zw-btn line" onclick="_teamMonth(-1)" aria-label="${_tt('cal_prev')}">←</button><button class="zw-btn line" onclick="_teamMonth(1)" aria-label="${_tt('cal_next')}">→</button></div>`;
@@ -4858,8 +4872,16 @@ function _teamCond(name){
   T._cond.m[name]=r; return r;
 }
 const _teamCondTxt=c=>c?(c.h+'cm'+(_teamPosName(c.pos)?' · '+_teamPosName(c.pos):'')):'-';
-function _teamPhoto(name,cls){ const c=_teamState().cfg, r=c.roster.find(x=>x.name===name), ph=r&&r.photo&&/^[A-Za-z0-9_\-./]+\.(png|jpe?g|webp)$/i.test(r.photo)&&r.photo.indexOf('..')<0?_teamState().base+r.photo:'';
-  return `<div class="zw-photo ${cls||''}">${ph?`<img src="${_esc(ph)}" alt="" onerror="this.remove()">`:''}<span>${_esc(String(name).replace(/^[_\-~\s]+/,'').slice(0,1).toUpperCase())}</span></div>`; }
+// 선수 사진: ① 팀 폴더에 올린 팀 전용 사진 → ② 분석기가 쓰는 프로필 사진(getPhotoUrl) → ③ 머리글자
+function _teamPhotoUrls(name){
+  const T=_teamState(), c=T.cfg, r=c&&c.roster.find(x=>x.name===name), out=[];
+  if(r&&r.photo){ const f=String(r.photo); if(f.indexOf('..')<0&&(r.photoAuto?!/[\/\\]/.test(f):/^[A-Za-z0-9_\-./]+\.(png|jpe?g|webp)$/i.test(f))) out.push(T.base+f.split('/').map(encodeURIComponent).join('/')); }
+  const u=(typeof getPhotoUrl==='function')?getPhotoUrl(name):null; if(u) out.push(u);
+  return out;
+}
+function _teamPhotoErr(img){ const nx=img.getAttribute('data-next'); if(nx){ img.removeAttribute('data-next'); img.src=nx; } else img.remove(); }
+function _teamPhoto(name,cls){ const u=_teamPhotoUrls(name);
+  return `<div class="zw-photo ${cls||''}">${u.length?`<img src="${_esc(u[0])}"${u[1]?` data-next="${_esc(u[1])}"`:''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="_teamPhotoErr(this)">`:''}<span>${_esc(String(name).replace(/^[_\-~\s]+/,'').slice(0,1).toUpperCase())}</span></div>`; }
 function _teamRosterPage(){
   const T=_teamState(), c=T.cfg, L=_fL, B=_fB;
   const cards=c.roster.map(r=>{ const cd=_teamCond(r.name), pos=cd.team?_teamPosName(cd.team.pos):'';
@@ -5016,36 +5038,39 @@ function _teamRepo(){
   return /^[\w.\-]+\/[\w.\-]+$/.test(repo)?repo:'';
 }
 async function _teamListFolder(){
-  const T=_teamState(), repo=_teamRepo(), ck='wbd_team_files_'+T.key; T.listed=null; T.listSrc='none';
+  const T=_teamState(), repo=_teamRepo(), ck='wbd_team_files_'+T.key, ik='wbd_team_imgs_'+T.key, isImg=x=>typeof x==='string'&&/^[^\/\\]+\.(png|jpe?g|webp)$/i.test(x); T.listed=null; T.imgs=[]; T.listSrc='none';
   if(repo){ try{ const r=await fetch('https://api.github.com/repos/'+repo+'/contents/team/'+encodeURIComponent(T.key)+'?t='+Date.now(),{headers:{Accept:'application/vnd.github+json'}}); if(!r.ok) throw new Error('HTTP '+r.status); const a=await r.json(); if(!Array.isArray(a)) throw new Error('list');
-      T.listed=a.filter(x=>x&&x.type==='file'&&/\.(csv|txt)$/i.test(x.name)&&!/^readme/i.test(x.name)).map(x=>String(x.name)); T.listSrc='github'; try{ localStorage.setItem(ck,JSON.stringify(T.listed)); }catch(e){} return T.listed;
+      T.listed=a.filter(x=>x&&x.type==='file'&&/\.(csv|txt)$/i.test(x.name)&&!/^readme/i.test(x.name)).map(x=>String(x.name)); T.imgs=a.filter(x=>x&&x.type==='file'&&isImg(x.name)).map(x=>String(x.name)); T.listSrc='github'; try{ localStorage.setItem(ck,JSON.stringify(T.listed)); localStorage.setItem(ik,JSON.stringify(T.imgs)); }catch(e){} return T.listed;
     }catch(e){ console.warn('[team list]',e&&e.message); } }
-  try{ const c=JSON.parse(localStorage.getItem(ck)||'null'); if(Array.isArray(c)){ T.listed=c.filter(x=>typeof x==='string'&&/^[^\/\\]+\.(csv|txt)$/i.test(x)); T.listSrc='cache'; } }catch(e){}
+  try{ const c=JSON.parse(localStorage.getItem(ck)||'null'); if(Array.isArray(c)){ T.listed=c.filter(x=>typeof x==='string'&&/^[^\/\\]+\.(csv|txt)$/i.test(x)); T.listSrc='cache'; const im=JSON.parse(localStorage.getItem(ik)||'[]'); if(Array.isArray(im)) T.imgs=im.filter(isImg); } }catch(e){}
   return T.listed;
 }
 // 폴더에서 찾은 CSV 중 team.json에 없는 것을 경기 목록에 더한다
 function _teamMergeListed(){
-  const T=_teamState(), c=T.cfg; if(!c||!T.listed) return;
+  const T=_teamState(), c=T.cfg; if(!c) return;
+  // 팀 전용 사진: 설정 파일에 적힌 것이 없으면, 폴더에 선수 이름과 같은 이름의 이미지가 있는지 찾아 자동으로 씀(대소문자·기호 무시. 예: slaris.png → Slaris)
+  if(T.imgs&&T.imgs.length){ const nm=x=>String(x||'').toLowerCase().replace(/[^0-9a-z\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7a3]/g,''), taken=new Set([c.logo,c.poster].concat(c.roster.map(r=>r.photo)).filter(Boolean).map(x=>String(x).split('/').pop()));
+    c.roster.forEach(r=>{ if(r.photo) return; const k=nm(r.name); if(!k) return; const f=T.imgs.find(x=>!taken.has(x)&&nm(x.replace(/\.[^.]+$/,''))===k); if(f){ r.photo=f; r.photoAuto=true; } }); }
+  if(!T.listed) return;
+  if(T.listSrc==='github'){ const has=new Set(T.listed.map(f=>f.replace(/\.(csv|txt)$/i,''))); c.games=c.games.filter(g=>has.has(g.name)); }   // 폴더 목록을 읽었으면 그게 기준: 폴더에 없는 파일은 설정 파일에 적혀 있어도 뺌
   T.listed.forEach(f=>{ const nm=f.replace(/\.(csv|txt)$/i,''); if(c.games.some(g=>g.name===nm)) return; const info=_parseGameName(nm)||{}; c.games.push({file:f,name:nm,date:String(info.date||''),opp:'',side:'',video:'',videoStart:'',auto:true}); });
 }
 // ── 설정 화면
 function _teamAdmInit(){
   const T=_teamState(), raw=JSON.parse(JSON.stringify(T.raw||{})), c=T.cfg;
   const A={name:raw.name||c.name,nameAccent:raw.nameAccent||'',slogan:raw.slogan||'',logo:raw.logo||'',poster:raw.poster||'',repo:raw.repo||'',sub:raw.sub||'',scout:raw.scout||{},
-    roster:c.roster.map(r=>({name:r.name,photo:r.photo||''})),
-    games:c.games.filter(g=>g.file).map(g=>({file:g.file,opp:g.opp||'',side:g.side||'',video:g.video||'',videoStart:g.videoStart||''})),
-    extra:c.games.filter(g=>!g.file).map(g=>({date:g.date||'',opp:g.opp||'',us:Array.isArray(g.score)?g.score[0]:'',them:Array.isArray(g.score)?g.score[1]:''}))};
+    roster:c.roster.map(r=>({name:r.name,photo:r.photoAuto?'':(r.photo||''),auto:r.photoAuto?r.photo:''})),
+    games:c.games.filter(g=>g.file).map(g=>({file:g.file,opp:g.opp||'',side:g.side||'',video:g.video||'',videoStart:g.videoStart||''}))};
   T.adm=A; return A;
 }
 function _teamAdmSet(path,v){ const A=_teamState().adm; if(!A) return; const p=path.split('.'); let o=A; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p[p.length-1]]=v; }
-function _teamAdmAdd(kind){ const A=_teamState().adm; if(kind==='roster'){ const el=document.getElementById('zw-adm-new'), v=el?String(el.value).trim():''; if(v&&!A.roster.some(r=>r.name===v)) A.roster.push({name:v,photo:''}); } else A.extra.push({date:'',opp:'',us:'',them:''}); _teamRender(); }
+function _teamAdmAdd(kind){ const A=_teamState().adm; if(kind==='roster'){ const el=document.getElementById('zw-adm-new'), v=el?String(el.value).trim():''; if(v&&!A.roster.some(r=>r.name===v)) A.roster.push({name:v,photo:''}); } _teamRender(); }
 function _teamAdmDel(kind,i){ const A=_teamState().adm; A[kind].splice(i,1); _teamRender(); }
 function _teamAdmJson(){
   const A=_teamState().adm, o={name:String(A.name||'').trim()||'TEAM'};
   if(A.nameAccent) o.nameAccent=String(A.nameAccent).trim(); o.slogan=String(A.slogan||'').trim(); if(A.sub) o.sub=A.sub; o.logo=String(A.logo||'').trim(); o.poster=String(A.poster||'').trim(); if(A.repo) o.repo=String(A.repo).trim();
   o.roster=A.roster.filter(r=>String(r.name||'').trim()).map(r=>r.photo?{name:String(r.name).trim(),photo:String(r.photo).trim()}:String(r.name).trim());
-  o.games=A.games.map(g=>{ const x={file:g.file}; if(g.opp) x.opp=String(g.opp).trim(); if(g.side==='home'||g.side==='away') x.side=g.side; if(g.video) x.video=String(g.video).trim(); if(g.videoStart) x.videoStart=String(g.videoStart).trim(); return x; })
-    .concat(A.extra.filter(e=>e.date&&e.opp).map(e=>{ const x={date:String(e.date).trim(),opp:String(e.opp).trim()}; if(e.us!==''&&e.them!==''&&!isNaN(+e.us)&&!isNaN(+e.them)) x.score=[+e.us,+e.them]; return x; }));
+  o.games=A.games.map(g=>{ const x={file:g.file}; if(g.opp) x.opp=String(g.opp).trim(); if(g.side==='home'||g.side==='away') x.side=g.side; if(g.video) x.video=String(g.video).trim(); if(g.videoStart) x.videoStart=String(g.videoStart).trim(); return x; }).filter(x=>Object.keys(x).length>1);   // 따로 적은 것이 없는 경기는 설정 파일에 안 씀(폴더의 CSV가 기준)
   if(A.scout&&Object.keys(A.scout).length) o.scout=A.scout;
   return JSON.stringify(o,null,1);
 }
@@ -5058,16 +5083,14 @@ function _teamAdminPage(){
   const inp=(path,val,ph,w)=>`<input class="zw-input" style="${w?'max-width:'+w+'px;':''}" value="${e(val==null?'':val)}" placeholder="${e(ph||'')}" oninput="_teamAdmSet('${path}',this.value)">`;
   const row=(lab,html,help)=>`<div class="zw-frow"><label>${e(lab)}</label><div>${html}${help?`<div class="zw-mut">${help}</div>`:''}</div></div>`;
   const names=new Set(); GAMES.forEach(g=>g.pitches.forEach(d=>{ if(d.bName&&String(d.bName)!=='0') names.add(d.bName); if(d.pName&&String(d.pName)!=='0') names.add(d.pName); }));
-  const ros=A.roster.map((r,i)=>`<tr><th scope="row">${e(r.name)}</th><td>${inp('roster.'+i+'.photo',r.photo,'예: slaris.png',220)}</td><td><button class="zw-btn line" style="min-height:36px" onclick="_teamAdmDel('roster',${i})">빼기</button></td></tr>`).join('');
+  const ros=A.roster.map((r,i)=>`<tr><th scope="row">${e(r.name)}</th><td>${inp('roster.'+i+'.photo',r.photo,'예: slaris.png',220)}<div class="zw-mut">${e(r.photo?'팀 전용 사진':r.auto?('폴더에서 자동으로 찾음: '+r.auto):((typeof getPhotoUrl==='function'&&getPhotoUrl(r.name))?'분석기 프로필 사진 사용 중':'사진 없음 (머리글자 표시)'))}</div></td><td><button class="zw-btn line" style="min-height:36px" onclick="_teamAdmDel('roster',${i})">빼기</button></td></tr>`).join('');
   const sch=_teamSchedule(), gm=A.games.map((g,i)=>{ const o=sch.find(x=>x.e&&x.e.file===g.file), auto=o?[o.date,o.opp?'vs '+o.opp:'',o.our==null?'':(o.our===0?'말 공격':'초 공격')].filter(Boolean).join(' · '):'';
     return `<tr><th scope="row" style="white-space:normal;overflow-wrap:anywhere">${e(g.file)}<div class="zw-mut" style="font-weight:400">${e(auto?('자동으로 읽은 값: '+auto):(o&&o.state==='fail'?'아직 불러오지 못함':''))}</div></th><td>${inp('games.'+i+'.opp',g.opp,'비우면 자동',170)}</td><td><select class="zw-input" style="max-width:120px" onchange="_teamAdmSet('games.${i}.side',this.value)"><option value=""${g.side?'':' selected'}>자동</option><option value="home"${g.side==='home'?' selected':''}>말 공격</option><option value="away"${g.side==='away'?' selected':''}>초 공격</option></select></td><td>${inp('games.'+i+'.video',g.video,'https://youtu.be/…',230)}</td><td>${inp('games.'+i+'.videoStart',g.videoStart,'0:12:30',100)}</td></tr>`; }).join('');
-  const ex=A.extra.map((x,i)=>`<tr><td>${inp('extra.'+i+'.date',x.date,'2026-12-21',130)}</td><td>${inp('extra.'+i+'.opp',x.opp,'상대 팀 이름',200)}</td><td>${inp('extra.'+i+'.us',x.us,'우리',70)}</td><td>${inp('extra.'+i+'.them',x.them,'상대',70)}</td><td><button class="zw-btn line" style="min-height:36px" onclick="_teamAdmDel('extra',${i})">빼기</button></td></tr>`).join('');
   const src=T.listSrc==='github'?'저장소 폴더에서 CSV를 자동으로 찾았습니다.':T.listSrc==='cache'?'지금은 저장소 목록을 읽지 못해 지난번에 찾은 목록을 썼습니다.':'저장소 폴더 목록을 읽지 못했습니다. 설정 파일에 적힌 경기만 불러옵니다.';
   return `<section class="zw-card">${_teamH2('HOW TO','경기 올리는 법')}<div style="font-size:15px;line-height:1.7"><b>1.</b> 경기 CSV를 저장소의 <code>team/${key}/</code> 폴더에 올립니다. 그것만 하면 됩니다.<br><b>2.</b> 상대 팀 이름, 날짜, 우리 편(초/말)은 CSV에서 자동으로 읽습니다. 틀리게 나오면 아래 "경기" 표에서 고칩니다.<br><b>3.</b> 아래 칸을 바꿨으면 맨 아래 <b>설정 파일 받기</b>를 누르고, 받은 <code>team.json</code>을 같은 폴더에 올려 덮어씁니다.</div><div class="zw-note">${src} 올린 직후에는 저장소 반영에 1~2분 걸릴 수 있습니다.</div></section>
 <section class="zw-card">${_teamH2('TEAM','팀 정보')}${row('팀 이름',inp('name',A.name,'ZERO/ONE MISFITS',360))}${row('노란색으로 보일 끝부분',inp('nameAccent',A.nameAccent,'MISFITS',220),'팀 이름의 끝부분과 똑같이 적으면 그 부분만 노란색')}${row('팀 문구',inp('slogan',A.slogan,'',360),'비우면 안 나옴')}${row('로고 파일',inp('logo',A.logo,'logo.png',220),'폴더에 같이 올린 이미지 파일 이름')}${row('포스터 파일',inp('poster',A.poster,'poster.png',220),'팀 홈 오른쪽에 나오는 큰 이미지. 비우면 안 나옴')}</section>
-<section class="zw-card">${_teamH2('ROSTER',`명단 ${A.roster.length}명`,`<div class="zw-mut">여기 있는 선수가 팀원, 없는데 우리 편에서 뛴 선수는 지원 선수</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:520px"><thead><tr><th scope="col">선수</th><th scope="col">사진 파일</th><th scope="col"><br></th></tr></thead><tbody>${ros}</tbody></table></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input id="zw-adm-new" class="zw-input" style="max-width:260px" list="zw-adm-names" placeholder="기록에 찍히는 이름"><datalist id="zw-adm-names">${[...names].sort().map(n=>`<option value="${e(n)}"></option>`).join('')}</datalist><button class="zw-btn dark" onclick="_teamAdmAdd('roster')">선수 추가</button></div></section>
+<section class="zw-card">${_teamH2('ROSTER',`명단 ${A.roster.length}명`,`<div class="zw-mut">여기 있는 선수가 팀원, 없는데 우리 편에서 뛴 선수는 지원 선수. 사진은 폴더에 선수 이름과 같은 이름으로 올리면 자동, 다른 이름이면 칸에 파일 이름</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:520px"><thead><tr><th scope="col">선수</th><th scope="col">사진 파일</th><th scope="col"><br></th></tr></thead><tbody>${ros}</tbody></table></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input id="zw-adm-new" class="zw-input" style="max-width:260px" list="zw-adm-names" placeholder="기록에 찍히는 이름"><datalist id="zw-adm-names">${[...names].sort().map(n=>`<option value="${e(n)}"></option>`).join('')}</datalist><button class="zw-btn dark" onclick="_teamAdmAdd('roster')">선수 추가</button></div></section>
 <section class="zw-card">${_teamH2('GAMES',`경기 ${A.games.length}개`,`<div class="zw-mut">전부 비워 둬도 됨. 영상은 주소와 "영상에서 1회 첫 공이 나오는 시각"</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:900px"><thead><tr><th scope="col">파일</th><th scope="col">상대 팀 이름</th><th scope="col">우리 편</th><th scope="col">영상 주소</th><th scope="col">첫 공 시각</th></tr></thead><tbody>${gm||'<tr><td>폴더에 CSV가 없습니다</td><td><br></td><td><br></td><td><br></td><td><br></td></tr>'}</tbody></table></div></section>
-<section class="zw-card">${_teamH2('SCORE ONLY','CSV 없는 경기',`<div class="zw-mut">기록 파일 없이 점수만 남길 경기</div>`)}${ex?`<div class="zw-scroll"><table class="zw-t" style="min-width:620px"><thead><tr><th scope="col">날짜</th><th scope="col">상대</th><th scope="col">우리 점수</th><th scope="col">상대 점수</th><th scope="col"><br></th></tr></thead><tbody>${ex}</tbody></table></div>`:''}<div><button class="zw-btn line" onclick="_teamAdmAdd('extra')">경기 추가</button></div></section>
 <section class="zw-card" style="border-color:#171717">${_teamH2('SAVE','설정 저장')}<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="zw-btn" onclick="_teamAdmDownload()">설정 파일 받기 (team.json)</button><span class="zw-mut">받은 파일을 <code>team/${key}/</code> 폴더에 올려 덮어쓰면 반영됩니다.</span></div><div id="zw-adm-done" class="zw-warn" style="display:none">team.json을 내려받았습니다. 저장소의 <code>team/${key}/</code> 폴더에 올리면 1~2분 뒤 팀 링크에 반영됩니다.</div></section>`;
 }
 
@@ -16519,7 +16542,10 @@ const CHANGELOG = [
     badge: '#ffcf00',
     changes: [
       {icon:'📥', text:'⭐⭐⭐ <b>팀 경기는 CSV만 올리면 끝</b> — 팀 링크로 들어오면 저장소의 <code>team/폴더이름/</code>에 있는 CSV를 자동으로 찾아 불러옴(깃허브 저장소의 폴더 목록을 읽음). 경기를 추가할 때 <code>team.json</code>을 고칠 필요가 없음. 상대 팀 이름은 CSV에 적힌 팀 이름, 날짜는 파일 이름이나 CSV의 경기 시각, 우리 편(초/말)은 명단 선수가 더 많이 나온 쪽으로 자동 판별. 폴더 목록을 못 읽으면(접속 제한 등) 지난번에 찾은 목록 → 설정 파일에 적힌 경기 순으로 대신 씀.'},
-      {icon:'⚙️', text:'⭐⭐ <b>팀 설정 화면</b> — 팀 페이지 왼쪽 아래 "팀 설정 · 경기 올리기". 팀 이름·문구·로고, 명단과 사진, 경기별 상대 이름·우리 편·영상 주소·첫 공 시각, CSV 없는 경기의 점수를 칸에 적고 <b>설정 파일 받기</b>를 누르면 <code>team.json</code>이 내려받아짐. 그 파일을 폴더에 올리면 반영. 파일을 직접 고칠 필요 없음.'},
+      {icon:'⚙️', text:'⭐⭐ <b>팀 설정 화면</b> — 팀 페이지 왼쪽 아래 "팀 설정 · 경기 올리기". 팀 이름·문구·로고, 명단과 사진, 경기별 상대 이름·우리 편·영상 주소·첫 공 시각을 칸에 적고 <b>설정 파일 받기</b>를 누르면 <code>team.json</code>이 내려받아짐. 그 파일을 폴더에 올리면 반영. 파일을 직접 고칠 필요 없음.'},
+      {icon:'🧹', text:'⭐⭐ <b>경기는 CSV만 기준</b> — CSV 없이 점수만 적어 두던 기능을 없앰. 팀 페이지의 경기·전적·기록은 폴더에 올라온 CSV에서만 나옴(예전 설정 파일에 남은 점수만 줄은 무시). 설정 파일에 적혀 있어도 폴더에 없는 파일은 목록에서 빠짐.'},
+      {icon:'🎯', text:'⭐⭐ <b>"분석기로 가기"는 팀 경기만 켠 상태로</b> — 팀 페이지에서 분석기로 넘어가면 팀 경기만 활성화됨(이전: 최근 일반 경기 + 팀 경기가 함께 켜져 팀 경기가 묻힘). 다른 경기는 경기 관리에서 켜면 되고, 그렇게 바꾼 범위는 팀 페이지에 다녀와도 유지. 팀 페이지 화면 자체는 평소 비교·상대 분석 때문에 일반 경기도 함께 계산.'},
+      {icon:'🖼️', text:'⭐⭐ <b>선수 사진</b> — 선수단·선수 페이지 사진은 ① 팀 폴더에 올린 팀 전용 사진 → ② 분석기가 쓰는 프로필 사진 → ③ 머리글자 순서. 팀 전용 사진은 폴더에 선수 이름과 같은 이름으로 올리면 자동 연결(대소문자·기호 무시. 예: <code>slaris.png</code>), 다른 이름이면 팀 설정 화면에 파일 이름. 사진 칸은 정사각형으로 변경.'},
       {icon:'🔧', text:'상대 분석의 "심층 분석 노트"(<code>team.json</code>의 <code>scout</code>)가 읽히지 않던 것 수정.'},
       {icon:'🛡️', text:'<b>바뀌지 않는 것</b> — 일반 링크의 동작(깃허브 목록 요청 없음), 카드·리그 집계·내보내기 값.'},
     ]

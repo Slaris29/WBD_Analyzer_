@@ -11,17 +11,26 @@
  "poster": "",
  "roster": [
   "encounter v",
-  "인생최패망자",
+  {
+   "name": "인생최패망자",
+   "photo": "jinsei.webp"
+  },
   "Sabo_10",
   "Slaris",
-  "Yaksok~",
+  {
+   "name": "Yaksok~",
+   "photo": "yaksok.webp"
+  },
   "눈꽃",
   "Pugeuk",
   "낑깡__",
   "_이누_",
   "mochi_2929",
   "shuwaYNZ",
-  "わだ、、",
+  {
+   "name": "わだ、、",
+   "photo": "wada.webp"
+  },
   "아침땅_"
  ],
  "games": [],
