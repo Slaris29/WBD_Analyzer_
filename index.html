@@ -4251,11 +4251,11 @@ function _teamNormCfg(raw,base){
   raw=raw||{};
   const roster=(Array.isArray(raw.roster)?raw.roster:[]).map(r=>typeof r==='string'?{name:r}:r).filter(r=>r&&r.name).map(r=>({...r,name:String(r.name)}));
   const games=(Array.isArray(raw.games)?raw.games:[]).map(g=>typeof g==='string'?{file:g}:g).filter(Boolean).map(g=>{
-    const file=g.file?String(g.file):''; const nm=file.replace(/\.(csv|txt)$/i,'');
+    const path=(g.file&&String(g.file).indexOf('..')<0)?String(g.file).replace(/^\/+/,''):'', file=path.split('/').pop(); const nm=file.replace(/\.(csv|txt)$/i,'');
     const info=file?_parseGameName(nm):{date:''};
-    return {...g,file,name:nm,date:String(g.date||info.date||''),opp:g.opp?String(g.opp):'',side:(g.side==='home'||g.side==='away')?g.side:'',video:g.video?String(g.video):'',videoStart:g.videoStart!=null?String(g.videoStart):''};
+    return {...g,file,path,name:nm,date:String(g.date||info.date||''),opp:g.opp?String(g.opp):'',side:(g.side==='home'||g.side==='away')?g.side:'',video:g.video?String(g.video):'',videoStart:g.videoStart!=null?String(g.videoStart):''};
   }).filter(g=>g.file);   // 경기는 CSV 기준. 파일 없는 줄(예전의 점수만 적은 경기)은 무시
-  const img=v=>(v&&/^[A-Za-z0-9_\-./]+\.(png|jpe?g|webp|svg)$/i.test(String(v))&&String(v).indexOf('..')<0)?base+String(v):'';
+  const img=v=>String(v||'').trim();   // 로고·포스터는 적힌 이름 그대로 두고, 그릴 때 _teamAsset으로 주소를 찾는다(images 폴더 → 팀 폴더 바로 아래)
   return {name:String(raw.name||'TEAM'),nameAccent:String(raw.nameAccent||''),code:String(raw.code||''),slogan:String(raw.slogan||''),sub:raw.sub||'',logo:img(raw.logo),poster:img(raw.poster),repo:String(raw.repo||''),scout:(raw.scout&&typeof raw.scout==='object')?raw.scout:{},roster,games};
 }
 function _teamIsMember(name){ const c=_teamState().cfg; return !!(c&&c.roster.some(r=>r.name===String(name))); }
@@ -4342,7 +4342,7 @@ async function _teamBoot(k){
     if(!res.ok) throw new Error('HTTP '+res.status);
     T.raw=await res.json(); T.cfg=_teamNormCfg(T.raw,T.base);
     await _teamListFolder(); _teamMergeListed();   // V12.9: 폴더에 올린 CSV를 자동으로 찾음
-    const files=T.cfg.games.filter(g=>g.file).map(g=>({name:g.name,path:T.base+g.file,category:'team',categoryName:'팀 경기',groupId:'team',groupName:T.cfg.name,source:'server'}));
+    const files=T.cfg.games.filter(g=>g.file).map(g=>({name:g.name,path:T.base+(g.path||g.file).split('/').map(encodeURIComponent).join('/'),category:'team',categoryName:'팀 경기',groupId:'team',groupName:T.cfg.name,source:'server'}));
     if(files.length){
       const results=await _fetchServerFilesIndividually(files,{auto:true},0,files.length);
       results.forEach(r=>{
@@ -4444,7 +4444,7 @@ function _teamHome(){
   const w=sch.filter(o=>o.res==='w').length, l=sch.filter(o=>o.res==='l').length, d=sch.filter(o=>o.res==='d').length;
   const rf=sch.reduce((a,o)=>a+(o.us||0),0), ra=sch.reduce((a,o)=>a+(o.them||0),0);
   const rec=(v,t)=>`<div><span class="zw-num" style="font-size:40px;line-height:1">${v}</span><span> ${t}</span></div>`;
-  const hero=`<section class="zw-hero"><div style="display:flex;flex-direction:column;gap:10px;flex:1 1 380px;min-width:0">${c.slogan?`<div class="zw-slogan">${_esc(c.slogan)}</div>`:''}<div class="zw-hero-t">${_esc(n1)}${n2?` <b>${_esc(n2)}</b>`:''}</div>${c.sub?`<div style="font-size:15px;color:#d1d1d1">${_esc(typeof c.sub==='object'?(c.sub[T.lang]||c.sub.ko||''):c.sub)}</div>`:''}<div class="zw-rec">${rec(w,_tt('w'))}${rec(l,_tt('l'))}${d?rec(d,_tt('d')):''}${rec(rf,_tt('rf'))}${rec(ra,_tt('ra'))}</div></div>${c.poster?`<div class="zw-poster"><img src="${_esc(c.poster)}" alt="" onerror="this.parentNode.style.display='none'"></div>`:''}</section>`;
+  const hero=`<section class="zw-hero"><div style="display:flex;flex-direction:column;gap:10px;flex:1 1 380px;min-width:0">${c.slogan?`<div class="zw-slogan">${_esc(c.slogan)}</div>`:''}<div class="zw-hero-t">${_esc(n1)}${n2?` <b>${_esc(n2)}</b>`:''}</div>${c.sub?`<div style="font-size:15px;color:#d1d1d1">${_esc(typeof c.sub==='object'?(c.sub[T.lang]||c.sub.ko||''):c.sub)}</div>`:''}<div class="zw-rec">${rec(w,_tt('w'))}${rec(l,_tt('l'))}${d?rec(d,_tt('d')):''}${rec(rf,_tt('rf'))}${rec(ra,_tt('ra'))}</div></div>${_teamAsset(c.poster,['images']).length?`<div class="zw-poster"><img ${_teamImgAttrs(_teamAsset(c.poster,['images']),true)} alt=""></div>`:''}</section>`;
   const recent=sch.slice(0,4).map(_teamGameCard).join('')||`<div class="zw-mut">${_tt('no_games')}</div>`;
   const bat=_teamBatLines().filter(x=>x.member), pit=_teamPitLines().filter(x=>x.member), ng=_teamScope().games.length;
   const lead=(label,f,val,note,unit)=>{ const tp=_teamTops(bat,f); if(!tp.length) return ''; return _teamTile(label,val(tp[0]),tp.map(x=>x.name).join(' · '),tp.length>1?_tt('tie',{n:tp.length}):note(tp[0]),unit); };
@@ -4510,7 +4510,7 @@ function _teamRender(){
   const c=T.cfg; const [n1,n2]=_teamNameParts();
   const menu=[['home','menu_home',1],['schedule','menu_schedule',1],['roster','menu_roster',1],['records','menu_records',1],['analysis','menu_analysis',1],['scout','menu_scout',1]]
     .map(([p,k,on])=>{ const act=(T.page===p)||(p==='schedule'&&['game','batter','pitcher'].includes(T.page))||(p==='roster'&&T.page==='player'); return on?`<button class="${act?'on':''}" ${act?'aria-current="page"':''} onclick="_teamGo('${p}')">${_tt(k)}</button>`:`<button disabled>${_tt(k)}<span class="zw-soon">${_tt('soon')}</span></button>`; }).join('');
-  const side=`<aside class="zw-side">${c&&c.logo?`<div class="zw-logo"><img src="${_esc(c.logo)}" alt="" onerror="this.parentNode.style.display='none'"></div>`:''}<div class="zw-mark">${_esc(n1)}${n2?` <b>${_esc(n2)}</b>`:''}</div><nav class="zw-menu">${menu}</nav><div class="zw-go"><span>${_tt('go_note')}</span><button onclick="_teamToAnalyzer()">${_tt('go_btn')}</button></div><div class="zw-foot">${_tt('foot')}<br><button class="zw-adm" onclick="_teamState().adm=null;_teamGo('admin')">${_tt('t_admin')}</button></div></aside>`;
+  const side=`<aside class="zw-side">${c&&_teamAsset(c.logo,['images']).length?`<div class="zw-logo"><img ${_teamImgAttrs(_teamAsset(c.logo,['images']),true)} alt=""></div>`:''}<div class="zw-mark">${_esc(n1)}${n2?` <b>${_esc(n2)}</b>`:''}</div><nav class="zw-menu">${menu}</nav><div class="zw-go"><span>${_tt('go_note')}</span><button onclick="_teamToAnalyzer()">${_tt('go_btn')}</button></div><div class="zw-foot">${_tt('foot')}<br><button class="zw-adm" onclick="_teamState().adm=null;_teamGo('admin')">${_tt('t_admin')}</button></div></aside>`;
   const title={home:'menu_home',schedule:'menu_schedule',records:'menu_records',game:'feedback',batter:'t_batter',pitcher:'t_pitcher',roster:'menu_roster',player:'t_player',analysis:'menu_analysis',scout:'menu_scout',admin:'t_admin'}[T.page]||'menu_home';
   let body='';
   if(T.err) body=`<section class="zw-card"><h2 class="zw-h2">${_tt('err_title')}</h2><div class="zw-mut" style="font-size:14px">${_tt('err_body')}</div><div><button class="zw-btn dark" onclick="_teamToAnalyzer()">${_tt('go_btn')}</button></div></section>`;
@@ -4874,14 +4874,12 @@ function _teamCond(name){
 const _teamCondTxt=c=>c?(c.h+'cm'+(_teamPosName(c.pos)?' · '+_teamPosName(c.pos):'')):'-';
 // 선수 사진: ① 팀 폴더에 올린 팀 전용 사진 → ② 분석기가 쓰는 프로필 사진(getPhotoUrl) → ③ 머리글자
 function _teamPhotoUrls(name){
-  const T=_teamState(), c=T.cfg, r=c&&c.roster.find(x=>x.name===name), out=[];
-  if(r&&r.photo){ const f=String(r.photo); if(f.indexOf('..')<0&&(r.photoAuto?!/[\/\\]/.test(f):/^[A-Za-z0-9_\-./]+\.(png|jpe?g|webp)$/i.test(f))) out.push(T.base+f.split('/').map(encodeURIComponent).join('/')); }
+  const c=_teamState().cfg, r=c&&c.roster.find(x=>x.name===name), out=r?_teamAsset(r.photo||r.photoAuto,['photos']):[];
   const u=(typeof getPhotoUrl==='function')?getPhotoUrl(name):null; if(u) out.push(u);
   return out;
 }
-function _teamPhotoErr(img){ const nx=img.getAttribute('data-next'); if(nx){ img.removeAttribute('data-next'); img.src=nx; } else img.remove(); }
 function _teamPhoto(name,cls){ const u=_teamPhotoUrls(name);
-  return `<div class="zw-photo ${cls||''}">${u.length?`<img src="${_esc(u[0])}"${u[1]?` data-next="${_esc(u[1])}"`:''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="_teamPhotoErr(this)">`:''}<span>${_esc(String(name).replace(/^[_\-~\s]+/,'').slice(0,1).toUpperCase())}</span></div>`; }
+  return `<div class="zw-photo ${cls||''}">${u.length?`<img ${_teamImgAttrs(u)} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<span>${_esc(String(name).replace(/^[_\-~\s]+/,'').slice(0,1).toUpperCase())}</span></div>`; }
 function _teamRosterPage(){
   const T=_teamState(), c=T.cfg, L=_fL, B=_fB;
   const cards=c.roster.map(r=>{ const cd=_teamCond(r.name), pos=cd.team?_teamPosName(cd.team.pos):'';
@@ -5037,30 +5035,53 @@ function _teamRepo(){
   if(!repo){ const m=location.hostname.match(/^([^.]+)\.github\.io$/i), seg=location.pathname.split('/').filter(Boolean)[0]; if(m) repo=m[1]+'/'+((seg&&!/\.html?$/i.test(seg))?seg:(m[1]+'.github.io')); }
   return /^[\w.\-]+\/[\w.\-]+$/.test(repo)?repo:'';
 }
-async function _teamListFolder(){
-  const T=_teamState(), repo=_teamRepo(), ck='wbd_team_files_'+T.key, ik='wbd_team_imgs_'+T.key, isImg=x=>typeof x==='string'&&/^[^\/\\]+\.(png|jpe?g|webp)$/i.test(x); T.listed=null; T.imgs=[]; T.listSrc='none';
-  if(repo){ try{ const r=await fetch('https://api.github.com/repos/'+repo+'/contents/team/'+encodeURIComponent(T.key)+'?t='+Date.now(),{headers:{Accept:'application/vnd.github+json'}}); if(!r.ok) throw new Error('HTTP '+r.status); const a=await r.json(); if(!Array.isArray(a)) throw new Error('list');
-      T.listed=a.filter(x=>x&&x.type==='file'&&/\.(csv|txt)$/i.test(x.name)&&!/^readme/i.test(x.name)).map(x=>String(x.name)); T.imgs=a.filter(x=>x&&x.type==='file'&&isImg(x.name)).map(x=>String(x.name)); T.listSrc='github'; try{ localStorage.setItem(ck,JSON.stringify(T.listed)); localStorage.setItem(ik,JSON.stringify(T.imgs)); }catch(e){} return T.listed;
+// 팀 폴더 구조:  team/<팀>/team.json · games/(경기 CSV) · photos/(선수 사진) · images/(로고·포스터)
+//   예전처럼 팀 폴더 바로 아래에 둔 CSV·이미지도 그대로 읽는다. 목록은 3분 동안 기억해 깃허브 요청 수를 줄인다.
+async function _teamListFolder(force){
+  const T=_teamState(), repo=_teamRepo(), ck='wbd_team_tree_'+T.key; T.listed=null; T.imgs=[]; T.listSrc='none';
+  const use=(paths,src)=>{ paths=paths.filter(x=>typeof x==='string'&&x.indexOf('..')<0&&!/^[\/\\]/.test(x));
+    T.listed=paths.filter(x=>/^(games\/)?[^\/]+\.(csv|txt)$/i.test(x)&&!/(^|\/)readme/i.test(x)).sort((a,b)=>(b.indexOf('/')>=0)-(a.indexOf('/')>=0));
+    T.imgs=paths.filter(x=>/^((photos|images)\/)?[^\/]+\.(png|jpe?g|webp|svg)$/i.test(x)); T.listSrc=src; return T.listed; };
+  let cache=null; try{ cache=JSON.parse(localStorage.getItem(ck)||'null'); }catch(e){} if(!(cache&&Array.isArray(cache.paths))) cache=null;
+  if(!force&&cache&&cache.repo===repo&&Date.now()-cache.t<180000) return use(cache.paths,'github');
+  if(repo){ try{
+      const api=async d=>{ const r=await fetch('https://api.github.com/repos/'+repo+'/contents/team/'+encodeURIComponent(T.key)+(d?'/'+d:'')+'?t='+Date.now(),{headers:{Accept:'application/vnd.github+json'}}); if(!r.ok) throw new Error('HTTP '+r.status); const a=await r.json(); if(!Array.isArray(a)) throw new Error('list'); return a; };
+      const root=await api(''), paths=root.filter(x=>x&&x.type==='file').map(x=>String(x.name)), dirs=root.filter(x=>x&&x.type==='dir'&&/^(games|photos)$/.test(x.name)).map(x=>x.name);
+      (await Promise.all(dirs.map(api))).forEach((a,k)=>a.forEach(x=>{ if(x&&x.type==='file') paths.push(dirs[k]+'/'+x.name); }));
+      try{ localStorage.setItem(ck,JSON.stringify({t:Date.now(),repo,paths})); }catch(e){}
+      return use(paths,'github');
     }catch(e){ console.warn('[team list]',e&&e.message); } }
-  try{ const c=JSON.parse(localStorage.getItem(ck)||'null'); if(Array.isArray(c)){ T.listed=c.filter(x=>typeof x==='string'&&/^[^\/\\]+\.(csv|txt)$/i.test(x)); T.listSrc='cache'; const im=JSON.parse(localStorage.getItem(ik)||'[]'); if(Array.isArray(im)) T.imgs=im.filter(isImg); } }catch(e){}
+  if(cache) return use(cache.paths,'cache');
   return T.listed;
 }
+function _teamAdmRelist(){ try{ localStorage.removeItem('wbd_team_tree_'+_teamState().key); }catch(e){} location.reload(); }
+// 팀 폴더의 이미지 주소 후보: 적힌 이름을 폴더 목록에서 찾고(dirs 순서 → 팀 폴더 바로 아래), 목록에 없으면 같은 순서로 차례로 시도할 주소를 돌려준다
+function _teamAsset(v,dirs){
+  const T=_teamState(); v=String(v||'').trim(); if(!v||v.indexOf('..')>=0||/^[\/\\]|[:?#]/.test(v)||!/\.(png|jpe?g|webp|svg)$/i.test(v)) return [];
+  const enc=x=>T.base+x.split('/').map(encodeURIComponent).join('/'), all=T.imgs||[], b=v.split('/').pop(), cand=v.indexOf('/')>=0?[v]:dirs.map(d=>d+'/'+b).concat([b]);
+  const hit=all.indexOf(v)>=0?v:cand.find(x=>all.indexOf(x)>=0);
+  return hit?[enc(hit)]:cand.map(enc);
+}
+function _teamImgErr(img){ const nx=(img.getAttribute('data-next')||'').split('|').filter(Boolean); if(nx.length){ img.setAttribute('data-next',nx.slice(1).join('|')); img.src=nx[0]; } else if(img.hasAttribute('data-hide')) img.parentNode.style.display='none'; else img.remove(); }
+function _teamImgAttrs(urls,hide){ return `src="${_esc(urls[0])}"${urls.length>1?` data-next="${_esc(urls.slice(1).join('|'))}"`:''}${hide?' data-hide="1"':''} onerror="_teamImgErr(this)"`; }
 // 폴더에서 찾은 CSV 중 team.json에 없는 것을 경기 목록에 더한다
 function _teamMergeListed(){
   const T=_teamState(), c=T.cfg; if(!c) return;
-  // 팀 전용 사진: 설정 파일에 적힌 것이 없으면, 폴더에 선수 이름과 같은 이름의 이미지가 있는지 찾아 자동으로 씀(대소문자·기호 무시. 예: slaris.png → Slaris)
-  if(T.imgs&&T.imgs.length){ const nm=x=>String(x||'').toLowerCase().replace(/[^0-9a-z\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7a3]/g,''), taken=new Set([c.logo,c.poster].concat(c.roster.map(r=>r.photo)).filter(Boolean).map(x=>String(x).split('/').pop()));
-    c.roster.forEach(r=>{ if(r.photo) return; const k=nm(r.name); if(!k) return; const f=T.imgs.find(x=>!taken.has(x)&&nm(x.replace(/\.[^.]+$/,''))===k); if(f){ r.photo=f; r.photoAuto=true; } }); }
+  // 팀 전용 사진: 설정 파일에 적힌 것이 없으면, photos 폴더(또는 팀 폴더 바로 아래)에 선수 이름과 같은 이름의 이미지가 있는지 찾아 자동으로 씀(대소문자·기호 무시. 예: slaris.png → Slaris)
+  if(T.imgs&&T.imgs.length){ const nm=x=>String(x||'').toLowerCase().replace(/[^0-9a-z\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7a3]/g,''), bn=x=>String(x).split('/').pop(), taken=new Set([c.logo,c.poster].concat(c.roster.map(r=>r.photo)).filter(Boolean).map(bn));
+    const pool=T.imgs.filter(x=>!/^images\//.test(x)&&!taken.has(bn(x))).sort((a,b)=>(b.indexOf('/')>=0)-(a.indexOf('/')>=0));
+    c.roster.forEach(r=>{ if(r.photo) return; const k=nm(r.name); if(!k) return; const f=pool.find(x=>nm(bn(x).replace(/\.[^.]+$/,''))===k); if(f) r.photoAuto=f; }); }
   if(!T.listed) return;
-  if(T.listSrc==='github'){ const has=new Set(T.listed.map(f=>f.replace(/\.(csv|txt)$/i,''))); c.games=c.games.filter(g=>has.has(g.name)); }   // 폴더 목록을 읽었으면 그게 기준: 폴더에 없는 파일은 설정 파일에 적혀 있어도 뺌
-  T.listed.forEach(f=>{ const nm=f.replace(/\.(csv|txt)$/i,''); if(c.games.some(g=>g.name===nm)) return; const info=_parseGameName(nm)||{}; c.games.push({file:f,name:nm,date:String(info.date||''),opp:'',side:'',video:'',videoStart:'',auto:true}); });
+  const nmOf=x=>String(x).split('/').pop().replace(/\.(csv|txt)$/i,'');
+  if(T.listSrc==='github'){ const has=new Set(T.listed.map(nmOf)); c.games=c.games.filter(g=>has.has(g.name)); }   // 폴더 목록을 읽었으면 그게 기준: 폴더에 없는 파일은 설정 파일에 적혀 있어도 뺌
+  T.listed.forEach(f=>{ const nm=nmOf(f), ex=c.games.find(g=>g.name===nm); if(ex){ if(!ex.found){ ex.path=f; ex.found=true; } return; } const info=_parseGameName(nm)||{}; c.games.push({file:f.split('/').pop(),path:f,found:true,name:nm,date:String(info.date||''),opp:'',side:'',video:'',videoStart:'',auto:true}); });
 }
 // ── 설정 화면
 function _teamAdmInit(){
   const T=_teamState(), raw=JSON.parse(JSON.stringify(T.raw||{})), c=T.cfg;
   const A={name:raw.name||c.name,nameAccent:raw.nameAccent||'',slogan:raw.slogan||'',logo:raw.logo||'',poster:raw.poster||'',repo:raw.repo||'',sub:raw.sub||'',scout:raw.scout||{},
-    roster:c.roster.map(r=>({name:r.name,photo:r.photoAuto?'':(r.photo||''),auto:r.photoAuto?r.photo:''})),
-    games:c.games.filter(g=>g.file).map(g=>({file:g.file,opp:g.opp||'',side:g.side||'',video:g.video||'',videoStart:g.videoStart||''}))};
+    roster:c.roster.map(r=>({name:r.name,photo:r.photo||'',auto:r.photoAuto||''})),
+    games:c.games.filter(g=>g.file).map(g=>({file:g.path||g.file,opp:g.opp||'',side:g.side||'',video:g.video||'',videoStart:g.videoStart||''}))};
   T.adm=A; return A;
 }
 function _teamAdmSet(path,v){ const A=_teamState().adm; if(!A) return; const p=path.split('.'); let o=A; for(let i=0;i<p.length-1;i++) o=o[p[i]]; o[p[p.length-1]]=v; }
@@ -5083,15 +5104,15 @@ function _teamAdminPage(){
   const inp=(path,val,ph,w)=>`<input class="zw-input" style="${w?'max-width:'+w+'px;':''}" value="${e(val==null?'':val)}" placeholder="${e(ph||'')}" oninput="_teamAdmSet('${path}',this.value)">`;
   const row=(lab,html,help)=>`<div class="zw-frow"><label>${e(lab)}</label><div>${html}${help?`<div class="zw-mut">${help}</div>`:''}</div></div>`;
   const names=new Set(); GAMES.forEach(g=>g.pitches.forEach(d=>{ if(d.bName&&String(d.bName)!=='0') names.add(d.bName); if(d.pName&&String(d.pName)!=='0') names.add(d.pName); }));
-  const ros=A.roster.map((r,i)=>`<tr><th scope="row">${e(r.name)}</th><td>${inp('roster.'+i+'.photo',r.photo,'예: slaris.png',220)}<div class="zw-mut">${e(r.photo?'팀 전용 사진':r.auto?('폴더에서 자동으로 찾음: '+r.auto):((typeof getPhotoUrl==='function'&&getPhotoUrl(r.name))?'분석기 프로필 사진 사용 중':'사진 없음 (머리글자 표시)'))}</div></td><td><button class="zw-btn line" style="min-height:36px" onclick="_teamAdmDel('roster',${i})">빼기</button></td></tr>`).join('');
-  const sch=_teamSchedule(), gm=A.games.map((g,i)=>{ const o=sch.find(x=>x.e&&x.e.file===g.file), auto=o?[o.date,o.opp?'vs '+o.opp:'',o.our==null?'':(o.our===0?'말 공격':'초 공격')].filter(Boolean).join(' · '):'';
+  const ros=A.roster.map((r,i)=>`<tr><th scope="row">${e(r.name)}</th><td>${inp('roster.'+i+'.photo',r.photo,'예: slaris.png',220)}<div class="zw-mut">${e(r.photo?'팀 전용 사진':r.auto?('자동으로 찾음: '+r.auto):((typeof getPhotoUrl==='function'&&getPhotoUrl(r.name))?'분석기 프로필 사진 사용 중':'사진 없음 (머리글자 표시)'))}</div></td><td><button class="zw-btn line" style="min-height:36px" onclick="_teamAdmDel('roster',${i})">빼기</button></td></tr>`).join('');
+  const sch=_teamSchedule(), gm=A.games.map((g,i)=>{ const o=sch.find(x=>x.e&&(x.e.path||x.e.file)===g.file), auto=o?[o.date,o.opp?'vs '+o.opp:'',o.our==null?'':(o.our===0?'말 공격':'초 공격')].filter(Boolean).join(' · '):'';
     return `<tr><th scope="row" style="white-space:normal;overflow-wrap:anywhere">${e(g.file)}<div class="zw-mut" style="font-weight:400">${e(auto?('자동으로 읽은 값: '+auto):(o&&o.state==='fail'?'아직 불러오지 못함':''))}</div></th><td>${inp('games.'+i+'.opp',g.opp,'비우면 자동',170)}</td><td><select class="zw-input" style="max-width:120px" onchange="_teamAdmSet('games.${i}.side',this.value)"><option value=""${g.side?'':' selected'}>자동</option><option value="home"${g.side==='home'?' selected':''}>말 공격</option><option value="away"${g.side==='away'?' selected':''}>초 공격</option></select></td><td>${inp('games.'+i+'.video',g.video,'https://youtu.be/…',230)}</td><td>${inp('games.'+i+'.videoStart',g.videoStart,'0:12:30',100)}</td></tr>`; }).join('');
   const src=T.listSrc==='github'?'저장소 폴더에서 CSV를 자동으로 찾았습니다.':T.listSrc==='cache'?'지금은 저장소 목록을 읽지 못해 지난번에 찾은 목록을 썼습니다.':'저장소 폴더 목록을 읽지 못했습니다. 설정 파일에 적힌 경기만 불러옵니다.';
-  return `<section class="zw-card">${_teamH2('HOW TO','경기 올리는 법')}<div style="font-size:15px;line-height:1.7"><b>1.</b> 경기 CSV를 저장소의 <code>team/${key}/</code> 폴더에 올립니다. 그것만 하면 됩니다.<br><b>2.</b> 상대 팀 이름, 날짜, 우리 편(초/말)은 CSV에서 자동으로 읽습니다. 틀리게 나오면 아래 "경기" 표에서 고칩니다.<br><b>3.</b> 아래 칸을 바꿨으면 맨 아래 <b>설정 파일 받기</b>를 누르고, 받은 <code>team.json</code>을 같은 폴더에 올려 덮어씁니다.</div><div class="zw-note">${src} 올린 직후에는 저장소 반영에 1~2분 걸릴 수 있습니다.</div></section>
-<section class="zw-card">${_teamH2('TEAM','팀 정보')}${row('팀 이름',inp('name',A.name,'ZERO/ONE MISFITS',360))}${row('노란색으로 보일 끝부분',inp('nameAccent',A.nameAccent,'MISFITS',220),'팀 이름의 끝부분과 똑같이 적으면 그 부분만 노란색')}${row('팀 문구',inp('slogan',A.slogan,'',360),'비우면 안 나옴')}${row('로고 파일',inp('logo',A.logo,'logo.png',220),'폴더에 같이 올린 이미지 파일 이름')}${row('포스터 파일',inp('poster',A.poster,'poster.png',220),'팀 홈 오른쪽에 나오는 큰 이미지. 비우면 안 나옴')}</section>
-<section class="zw-card">${_teamH2('ROSTER',`명단 ${A.roster.length}명`,`<div class="zw-mut">여기 있는 선수가 팀원, 없는데 우리 편에서 뛴 선수는 지원 선수. 사진은 폴더에 선수 이름과 같은 이름으로 올리면 자동, 다른 이름이면 칸에 파일 이름</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:520px"><thead><tr><th scope="col">선수</th><th scope="col">사진 파일</th><th scope="col"><br></th></tr></thead><tbody>${ros}</tbody></table></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input id="zw-adm-new" class="zw-input" style="max-width:260px" list="zw-adm-names" placeholder="기록에 찍히는 이름"><datalist id="zw-adm-names">${[...names].sort().map(n=>`<option value="${e(n)}"></option>`).join('')}</datalist><button class="zw-btn dark" onclick="_teamAdmAdd('roster')">선수 추가</button></div></section>
+  return `<section class="zw-card">${_teamH2('HOW TO','경기 올리는 법')}<div style="font-size:15px;line-height:1.7"><b>1.</b> 경기 CSV를 저장소의 <code>team/${key}/games/</code> 폴더에 올립니다. 그것만 하면 됩니다.<br><b>2.</b> 상대 팀 이름, 날짜, 우리 편(초/말)은 CSV에서 자동으로 읽습니다. 틀리게 나오면 아래 "경기" 표에서 고칩니다.<br><b>3.</b> 아래 칸을 바꿨으면 맨 아래 <b>설정 파일 받기</b>를 누르고, 받은 <code>team.json</code>을 같은 폴더에 올려 덮어씁니다.</div><div class="zw-note">${src} 올린 직후에는 저장소 반영에 1~2분 걸릴 수 있습니다.</div><div style="font-size:14px;line-height:1.8"><b>폴더 구조</b><br><code>team/${key}/team.json</code> 설정 파일 (이 화면에서 받은 것)<br><code>team/${key}/games/</code> 경기 CSV<br><code>team/${key}/photos/</code> 선수 사진<br><code>team/${key}/images/</code> 로고 · 포스터</div><div><button class="zw-btn line" onclick="_teamAdmRelist()">폴더 다시 읽기</button></div></section>
+<section class="zw-card">${_teamH2('TEAM','팀 정보')}${row('팀 이름',inp('name',A.name,'ZERO/ONE MISFITS',360))}${row('노란색으로 보일 끝부분',inp('nameAccent',A.nameAccent,'MISFITS',220),'팀 이름의 끝부분과 똑같이 적으면 그 부분만 노란색')}${row('팀 문구',inp('slogan',A.slogan,'',360),'비우면 안 나옴')}${row('로고 파일',inp('logo',A.logo,'logo.png',220),'images 폴더에 올린 이미지 파일 이름')}${row('포스터 파일',inp('poster',A.poster,'poster.png',220),'팀 홈 오른쪽에 나오는 큰 이미지. 비우면 안 나옴')}</section>
+<section class="zw-card">${_teamH2('ROSTER',`명단 ${A.roster.length}명`,`<div class="zw-mut">여기 있는 선수가 팀원, 없는데 우리 편에서 뛴 선수는 지원 선수. 사진은 photos 폴더에 선수 이름과 같은 이름으로 올리면 자동, 다른 이름이면 칸에 파일 이름</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:520px"><thead><tr><th scope="col">선수</th><th scope="col">사진 파일</th><th scope="col"><br></th></tr></thead><tbody>${ros}</tbody></table></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input id="zw-adm-new" class="zw-input" style="max-width:260px" list="zw-adm-names" placeholder="기록에 찍히는 이름"><datalist id="zw-adm-names">${[...names].sort().map(n=>`<option value="${e(n)}"></option>`).join('')}</datalist><button class="zw-btn dark" onclick="_teamAdmAdd('roster')">선수 추가</button></div></section>
 <section class="zw-card">${_teamH2('GAMES',`경기 ${A.games.length}개`,`<div class="zw-mut">전부 비워 둬도 됨. 영상은 주소와 "영상에서 1회 첫 공이 나오는 시각"</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:900px"><thead><tr><th scope="col">파일</th><th scope="col">상대 팀 이름</th><th scope="col">우리 편</th><th scope="col">영상 주소</th><th scope="col">첫 공 시각</th></tr></thead><tbody>${gm||'<tr><td>폴더에 CSV가 없습니다</td><td><br></td><td><br></td><td><br></td><td><br></td></tr>'}</tbody></table></div></section>
-<section class="zw-card" style="border-color:#171717">${_teamH2('SAVE','설정 저장')}<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="zw-btn" onclick="_teamAdmDownload()">설정 파일 받기 (team.json)</button><span class="zw-mut">받은 파일을 <code>team/${key}/</code> 폴더에 올려 덮어쓰면 반영됩니다.</span></div><div id="zw-adm-done" class="zw-warn" style="display:none">team.json을 내려받았습니다. 저장소의 <code>team/${key}/</code> 폴더에 올리면 1~2분 뒤 팀 링크에 반영됩니다.</div></section>`;
+<section class="zw-card" style="border-color:#171717">${_teamH2('SAVE','설정 저장')}<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="zw-btn" onclick="_teamAdmDownload()">설정 파일 받기 (team.json)</button><span class="zw-mut">받은 파일을 <code>team/${key}/</code> 폴더(맨 위)에 올려 덮어쓰면 반영됩니다.</span></div><div id="zw-adm-done" class="zw-warn" style="display:none">team.json을 내려받았습니다. 저장소의 <code>team/${key}/</code> 폴더에 올리면 1~2분 뒤 팀 링크에 반영됩니다.</div></section>`;
 }
 
 /* ZW-JS-END */
@@ -16541,11 +16562,12 @@ const CHANGELOG = [
     title: '🟡 팀 경기 올리기 간소화 — CSV만 올리면 자동 인식 · 팀 설정 화면',
     badge: '#ffcf00',
     changes: [
-      {icon:'📥', text:'⭐⭐⭐ <b>팀 경기는 CSV만 올리면 끝</b> — 팀 링크로 들어오면 저장소의 <code>team/폴더이름/</code>에 있는 CSV를 자동으로 찾아 불러옴(깃허브 저장소의 폴더 목록을 읽음). 경기를 추가할 때 <code>team.json</code>을 고칠 필요가 없음. 상대 팀 이름은 CSV에 적힌 팀 이름, 날짜는 파일 이름이나 CSV의 경기 시각, 우리 편(초/말)은 명단 선수가 더 많이 나온 쪽으로 자동 판별. 폴더 목록을 못 읽으면(접속 제한 등) 지난번에 찾은 목록 → 설정 파일에 적힌 경기 순으로 대신 씀.'},
+      {icon:'📥', text:'⭐⭐⭐ <b>팀 경기는 CSV만 올리면 끝</b> — 팀 링크로 들어오면 저장소의 <code>team/폴더이름/games/</code>에 있는 CSV를 자동으로 찾아 불러옴(깃허브 저장소의 폴더 목록을 읽음). 경기를 추가할 때 <code>team.json</code>을 고칠 필요가 없음. 상대 팀 이름은 CSV에 적힌 팀 이름, 날짜는 파일 이름이나 CSV의 경기 시각, 우리 편(초/말)은 명단 선수가 더 많이 나온 쪽으로 자동 판별. 폴더 목록을 못 읽으면(접속 제한 등) 지난번에 찾은 목록 → 설정 파일에 적힌 경기 순으로 대신 씀.'},
       {icon:'⚙️', text:'⭐⭐ <b>팀 설정 화면</b> — 팀 페이지 왼쪽 아래 "팀 설정 · 경기 올리기". 팀 이름·문구·로고, 명단과 사진, 경기별 상대 이름·우리 편·영상 주소·첫 공 시각을 칸에 적고 <b>설정 파일 받기</b>를 누르면 <code>team.json</code>이 내려받아짐. 그 파일을 폴더에 올리면 반영. 파일을 직접 고칠 필요 없음.'},
       {icon:'🧹', text:'⭐⭐ <b>경기는 CSV만 기준</b> — CSV 없이 점수만 적어 두던 기능을 없앰. 팀 페이지의 경기·전적·기록은 폴더에 올라온 CSV에서만 나옴(예전 설정 파일에 남은 점수만 줄은 무시). 설정 파일에 적혀 있어도 폴더에 없는 파일은 목록에서 빠짐.'},
       {icon:'🎯', text:'⭐⭐ <b>"분석기로 가기"는 팀 경기만 켠 상태로</b> — 팀 페이지에서 분석기로 넘어가면 팀 경기만 활성화됨(이전: 최근 일반 경기 + 팀 경기가 함께 켜져 팀 경기가 묻힘). 다른 경기는 경기 관리에서 켜면 되고, 그렇게 바꾼 범위는 팀 페이지에 다녀와도 유지. 팀 페이지 화면 자체는 평소 비교·상대 분석 때문에 일반 경기도 함께 계산.'},
-      {icon:'🖼️', text:'⭐⭐ <b>선수 사진</b> — 선수단·선수 페이지 사진은 ① 팀 폴더에 올린 팀 전용 사진 → ② 분석기가 쓰는 프로필 사진 → ③ 머리글자 순서. 팀 전용 사진은 폴더에 선수 이름과 같은 이름으로 올리면 자동 연결(대소문자·기호 무시. 예: <code>slaris.png</code>), 다른 이름이면 팀 설정 화면에 파일 이름. 사진 칸은 정사각형으로 변경.'},
+      {icon:'🗂️', text:'⭐⭐ <b>팀 폴더 정리</b> — <code>team/폴더이름/</code> 아래를 용도별로 나눔: <code>team.json</code>(설정 파일), <code>games/</code>(경기 CSV), <code>photos/</code>(선수 사진), <code>images/</code>(로고·포스터). 예전처럼 한 폴더에 전부 둔 것도 그대로 읽음. 폴더 목록은 3분 동안 기억해 깃허브 요청 수를 줄이고, 팀 설정 화면의 "폴더 다시 읽기"로 바로 다시 읽을 수 있음.'},
+      {icon:'🖼️', text:'⭐⭐ <b>선수 사진</b> — 선수단·선수 페이지 사진은 ① 팀 폴더에 올린 팀 전용 사진 → ② 분석기가 쓰는 프로필 사진 → ③ 머리글자 순서. 팀 전용 사진은 <code>photos/</code> 폴더에 선수 이름과 같은 이름으로 올리면 자동 연결(대소문자·기호 무시. 예: <code>slaris.png</code>), 다른 이름이면 팀 설정 화면에 파일 이름. 사진 칸은 정사각형으로 변경.'},
       {icon:'🔧', text:'상대 분석의 "심층 분석 노트"(<code>team.json</code>의 <code>scout</code>)가 읽히지 않던 것 수정.'},
       {icon:'🛡️', text:'<b>바뀌지 않는 것</b> — 일반 링크의 동작(깃허브 목록 요청 없음), 카드·리그 집계·내보내기 값.'},
     ]
