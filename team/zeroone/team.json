@@ -24,21 +24,6 @@
   "わだ、、",
   "아침땅_"
  ],
- "games": [
-  {
-   "file": "2026_12_20_SR_vs_ZW.txt",
-   "opp": "Snow Romance",
-   "side": "home",
-   "video": "",
-   "videoStart": ""
-  },
-  {
-   "date": "2026-12-21",
-   "opp": "OJISAN HOSPITAL",
-   "score": [
-    3,
-    1
-   ]
-  }
- ]
+ "games": [],
+ "repo": "slaris29/WBD_Analyzer_"
 }
