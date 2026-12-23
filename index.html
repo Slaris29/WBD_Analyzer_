@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <!-- V10.1: 외부 이미지(WBD 프로필) hotlinking 방지 우회 - Referer 헤더 차단 -->
 <meta name="referrer" content="no-referrer">
-<title>WBD Baseball Analyzer V12.5</title>
+<title>WBD Baseball Analyzer V12.8</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -566,6 +566,129 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 @media(max-width:980px){.dhf-kpis{grid-template-columns:repeat(2,1fr)}.dhf-actions{width:100%}.dhf-btn{flex:1}.dhf-group-grid{grid-template-columns:1fr}.dhf-cat-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.dhf-kpis,.dhf-cat-grid{grid-template-columns:1fr}.dhf-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.dhf-btn{width:100%}}
 
+/* ZW-CSS-BEGIN */
+/* ══════ V12.7 팀 페이지 (팀 링크 전용) — 분석기 스타일과 섞이지 않게 #zw-site 안에서만 적용 ══════ */
+#zw-site{position:fixed;inset:0;z-index:9000;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:#f2f2f2;color:#171717;font-family:Inter,'Noto Sans KR','Noto Sans JP',system-ui,sans-serif;font-size:15px;line-height:1.5;letter-spacing:0}
+#zw-site.on{display:block}
+#zw-site[lang=ja]{font-family:Inter,'Noto Sans JP','Noto Sans KR',system-ui,sans-serif}
+#zw-site button{font:inherit;letter-spacing:0;border-radius:8px;padding:0;transition:none}
+#zw-site a{color:#171717}
+.zw-shell{display:flex;flex-wrap:wrap;min-height:100%}
+.zw-side{flex:1 1 220px;max-width:236px;background:#111;color:#fff;padding:16px;display:flex;flex-direction:column;gap:14px}
+.zw-logo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#1d1d1d;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.zw-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.zw-mark{font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:800;font-size:30px;line-height:.92;letter-spacing:.01em;text-transform:uppercase}
+.zw-mark b{color:#ffcf00;font-weight:800;display:block}
+.zw-menu{display:flex;flex-direction:column;gap:2px}
+#zw-site .zw-menu button{display:block;width:100%;text-align:left;padding:11px 12px;min-height:44px;background:transparent;color:#e8e8e8;font-size:14px;font-weight:700;cursor:pointer}
+#zw-site .zw-menu button:hover{background:#222}
+#zw-site .zw-menu button.on{background:#ffcf00;color:#101010}
+#zw-site .zw-menu button[disabled]{color:#8a8a8a;cursor:default;background:transparent}
+.zw-soon{font-size:11px;font-weight:700;color:#8a8a8a;margin-left:6px}
+.zw-go{padding:12px;border-radius:10px;background:#1b1b1b;border:1px solid #3a3a3a;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#e8e8e8}
+#zw-site .zw-go button{min-height:44px;background:#fff;color:#101010;font-size:14px;font-weight:800;cursor:pointer}
+.zw-foot{font-size:12px;color:#a8a8a8}
+.zw-main{flex:999 1 560px;min-width:0;padding:28px 32px 56px;display:flex;flex-direction:column;gap:20px}
+.zw-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 16px}
+.zw-eyebrow{font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:700;font-size:15px;letter-spacing:.1em;color:#5c5c5c;text-transform:uppercase}
+.zw-h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.zw-lang{display:flex;gap:2px;padding:4px;border-radius:10px;background:#fff;border:1px solid #e1e1e1}
+#zw-site .zw-lang button{min-height:36px;padding:0 14px;border-radius:7px;background:transparent;color:#171717;font-size:13px;font-weight:700;cursor:pointer}
+#zw-site .zw-lang button.on{background:#171717;color:#fff;font-weight:800}
+.zw-card{background:#fff;border:1px solid #e1e1e1;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.zw-h2w{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+.zw-h2e{font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:700;font-size:15px;letter-spacing:.08em;color:#6f5600;text-transform:uppercase}
+.zw-h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.zw-mut{font-size:13px;color:#5c5c5c}
+.zw-num{font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:800;font-variant-numeric:tabular-nums}
+.zw-hero{background:#111;color:#fff;border-radius:14px;padding:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 32px;min-width:0}
+.zw-hero-t{font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:800;font-size:clamp(44px,8vw,76px);line-height:.92;text-transform:uppercase}
+.zw-hero-t b{color:#ffcf00;font-weight:800}
+.zw-slogan{font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:800;font-size:18px;letter-spacing:.12em;color:#ffcf00;text-transform:uppercase}
+.zw-poster{flex:0 1 340px;width:340px;max-width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#1d1d1d}
+.zw-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.zw-rec{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:8px}
+.zw-rec span{font-size:14px;color:#d1d1d1}
+.zw-game{background:#fff;border:1px solid #e1e1e1;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;min-width:0}
+.zw-tag{display:inline-block;padding:3px 9px;border-radius:5px;background:#ffcf00;color:#101010;font-size:12px;font-weight:800}
+.zw-tag.l{background:#171717;color:#fff}.zw-tag.d{background:#e1e1e1;color:#171717}
+.zw-pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #e1e1e1;background:#f7f7f7;color:#5c5c5c;font-size:12px;font-weight:600;white-space:nowrap}
+#zw-site .zw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:#ffcf00;color:#101010;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none}
+#zw-site .zw-btn.dark{background:#171717;color:#fff}
+#zw-site .zw-btn.line{background:#fff;color:#171717;border:1px solid #cfcfcf}
+.zw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.zw-grid.zw-g4{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.zw-tile{background:#fff;border:1px solid #e1e1e1;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.zw-tile .l{font-size:13px;font-weight:700;color:#5c5c5c}.zw-tile .v{font-size:40px;line-height:1}.zw-tile .u{font-size:14px;font-weight:700;color:#5c5c5c}.zw-tile .s{font-size:13px;font-weight:600;overflow-wrap:anywhere}.zw-tile .n{font-size:13px;color:#5c5c5c}
+.zw-scroll{overflow-x:auto;min-width:0;max-width:100%}
+.zw-hero>*{min-width:0;max-width:100%}
+.zw-t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid #e1e1e1;border-radius:10px;overflow:clip;font-variant-numeric:tabular-nums}
+.zw-t th,.zw-t td{padding:11px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid #e1e1e1;white-space:nowrap;background:transparent;color:#171717}
+.zw-t thead th{font-size:12px;font-weight:800;color:#5c5c5c;background:#f7f7f7}
+#zw-site .zw-t thead th button{background:transparent;color:inherit;font-size:12px;font-weight:800;cursor:pointer;min-height:28px;padding:0}
+#zw-site .zw-t thead th button.on{color:#171717;text-decoration:underline}
+.zw-t tbody tr:last-child td,.zw-t tbody tr:last-child th{border-bottom:0}
+.zw-t tbody th{font-weight:800}
+.zw-cal{min-width:640px;display:flex;flex-direction:column;gap:6px}
+.zw-cal-r{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.zw-cal-h{font-size:12px;font-weight:800;color:#5c5c5c;padding:0 4px}
+#zw-site .zw-day{min-height:92px;border-radius:8px;padding:8px 9px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:6px;background:#fff;color:#171717;border:1px solid #e1e1e1;text-align:left;font-size:13px;font-weight:700}
+#zw-site .zw-day.e{background:transparent;border-color:transparent}
+#zw-site .zw-day.g{background:#ffcf00;color:#101010;border-color:#ffcf00;cursor:pointer}
+#zw-site .zw-day.t{border:2px solid #171717}
+.zw-day small{font-size:12px;font-weight:800;overflow-wrap:anywhere;line-height:1.25}
+.zw-note{font-size:13px;color:#5c5c5c;text-wrap:pretty}
+.zw-warn{padding:12px 14px;border-radius:10px;background:#fff7d6;border:1px solid #e6c84a;font-size:14px}
+.zw-fb{display:flex;flex-direction:column;gap:14px}.zw-fbi{display:flex;gap:12px;align-items:flex-start}
+.zw-fbn{flex:0 0 26px;height:26px;border-radius:6px;background:#ffcf00;color:#101010;font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.zw-fbn.d{background:#171717;color:#fff}.zw-fbt{font-size:16px;font-weight:800;line-height:1.35}.zw-fbe{font-size:14px;line-height:1.6;color:#5c5c5c;text-wrap:pretty}
+.zw-cmp{display:flex;flex-direction:column;gap:7px;min-width:0}.zw-cmph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;font-size:14px}
+.zw-bar{position:relative;height:12px;border-radius:6px;background:#e6e6e6}.zw-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#171717}.zw-bar b{position:absolute;top:-4px;bottom:-4px;width:4px;border-radius:2px;background:#ffcf00;outline:1.5px solid #171717}
+.zw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px 28px}.zw-two.c{gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.zw-seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#zw-site .zw-seg button{min-height:40px;padding:0 14px;border:1px solid #e1e1e1;background:#fff;color:#171717;font-size:13px;font-weight:700;cursor:pointer}
+#zw-site .zw-seg button.on{background:#171717;color:#fff;border-color:#171717}
+.zw-d{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:#efefef;border-radius:10px;overflow:clip;background:#181818;font-variant-numeric:tabular-nums}
+.zw-d th,.zw-d td{padding:9px 8px;text-align:center;border-bottom:1px solid #2c2c2c;background:transparent;color:inherit;white-space:nowrap}
+.zw-d thead th{font-size:12px;font-weight:800;color:#d1d1d1;background:#1f1f1f}.zw-d tbody tr:last-child td,.zw-d tbody tr:last-child th{border-bottom:0}
+#zw-site .zw-link{background:transparent;color:#171717;font-size:14px;font-weight:800;text-decoration:underline;cursor:pointer;text-align:left;min-height:28px}
+#zw-site .zw-back{align-self:flex-start;background:transparent;color:#171717;font-size:14px;font-weight:700;min-height:44px;cursor:pointer;text-decoration:underline}
+.zw-pa{display:flex;flex-wrap:wrap;gap:16px 20px;padding:18px 0;border-top:1px solid #e1e1e1}
+.zw-pr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:7px 0;border-top:1px solid #e1e1e1;font-size:14px}
+.zw-dot{flex:0 0 22px;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.zw-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,46%),1fr));gap:14px}
+#zw-site .zw-pcard{display:flex;flex-direction:column;gap:12px;padding:12px 12px 16px;border-radius:14px;background:#fff;border:1px solid #e1e1e1;color:#171717;text-align:left;cursor:pointer;min-width:0}
+#zw-site .zw-pcard:hover{border-color:#171717}
+.zw-photo{position:relative;width:100%;aspect-ratio:4/5;border-radius:10px;background:#1d1d1d;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.zw-photo span{font-family:'Barlow Condensed',Inter,sans-serif;font-style:italic;font-weight:800;font-size:72px;color:#3d3d3d}
+.zw-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zw-photo.big{flex:0 0 200px;width:200px;max-width:100%}
+.zw-pmeta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 6px;min-width:0}.zw-pname{font-size:20px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.zw-stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(104px,100%),1fr));gap:8px}
+.zw-st{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid #e1e1e1;border-radius:10px;min-width:0}.zw-st .l{font-size:12px;font-weight:700;color:#5c5c5c}.zw-st .v{font-size:30px;line-height:1.05}
+.zw-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:12px;background:#fff;border:1px solid #e1e1e1}
+#zw-site .zw-tabs button{min-height:44px;padding:0 18px;background:transparent;color:#171717;font-size:14px;font-weight:800;cursor:pointer}
+#zw-site .zw-tabs button.on{background:#111;color:#fff}
+.zw-scout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+#zw-site .zw-srow{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border-radius:10px;background:#fff;border:1px solid #e1e1e1;color:#171717;font-size:14px;text-align:left;cursor:pointer}
+#zw-site .zw-srow:hover{border-color:#171717}
+#zw-site .zw-input{width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cfcfcf;background:#fff;color:#171717;font:inherit;font-size:15px}
+#zw-back{position:fixed;right:16px;bottom:18px;z-index:8900;display:none;min-height:40px;padding:0 14px;border-radius:999px;background:#ffcf00;color:#101010;font-family:Inter,'Noto Sans KR',sans-serif;font-size:13px;font-weight:800;letter-spacing:0;border:2px solid #101010;cursor:pointer}
+#zw-back.on{display:inline-flex;align-items:center}
+@media(max-width:820px){
+  .zw-side{max-width:none;min-width:0;width:100%;flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px;gap:8px 12px;position:sticky;top:0;z-index:5}
+  .zw-logo{display:none}.zw-mark{font-size:20px;flex:1 1 auto;min-width:0}.zw-mark b{display:inline}
+  .zw-menu{flex-direction:row;flex:1 1 100%;min-width:0;max-width:100%;overflow-x:auto;order:3;gap:4px}
+  #zw-site .zw-menu button{width:auto;white-space:nowrap;padding:9px 12px}
+  .zw-go{flex:0 0 auto;flex-direction:row;align-items:center;padding:0;background:transparent;border:0}.zw-go span{display:none}
+  #zw-site .zw-go button{padding:0 12px;min-height:40px;font-size:13px}
+  .zw-foot{display:none}
+  .zw-scout{grid-template-columns:minmax(0,1fr)}.zw-photo.big{flex:0 0 120px;width:120px}
+  #zw-back{bottom:84px;right:12px}
+  .zw-main{padding:16px 14px 48px;gap:16px}
+  .zw-card{padding:16px}.zw-hero{padding:22px 18px}.zw-h1{font-size:24px}
+}
+/* ZW-CSS-END */
 </style>
 </head>
 <body>
@@ -573,7 +696,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 <!-- ════ UPLOAD PAGE ════ -->
 <div id="upload-page">
   <div class="logo-big">WBD</div>
-  <div class="logo-sub">BASEBALL ANALYZER · V12.5</div>
+  <div class="logo-sub">BASEBALL ANALYZER · V12.8</div>
   <div id="server-library-box" style="width:100%;max-width:640px;margin-bottom:16px;background:var(--card);border:1px solid rgba(245,166,35,0.35);border-radius:12px;padding:20px 22px;display:none;box-shadow:0 0 32px rgba(245,166,35,0.05);text-align:left">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div>
@@ -613,7 +736,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   <!-- 모바일 전용 상단 바 (햄버거) -->
   <div id="mobile-topbar" style="display:none">
     <button id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="메뉴">☰</button>
-    <div class="mobile-logo">WBD <span style="font-size:10px;color:var(--muted);margin-left:2px">V12.5</span></div>
+    <div class="mobile-logo">WBD <span style="font-size:10px;color:var(--muted);margin-left:2px">V12.8</span></div>
     <button class="mobile-icon-btn" onclick="openGlobalSearch()" title="검색">🔍</button>
     <button class="mobile-icon-btn" onclick="document.getElementById('add-file-input').click()" title="경기 추가" style="color:var(--amber)">+</button>
   </div>
@@ -631,7 +754,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   <div id="mobile-menu-overlay" style="display:none" onclick="closeMobileMenu(event)">
     <div id="mobile-menu-panel" onclick="event.stopPropagation()">
       <div class="mobile-menu-header">
-        <div class="mobile-logo" style="font-size:16px;cursor:pointer" onclick="closeMobileMenu();openChangelogModal()" title="업데이트 내역 보기">WBD <span style="background:#ffd700;color:#000;font-size:11px;padding:1px 5px;border-radius:3px;font-weight:700;margin-left:2px">V12.5</span></div>
+        <div class="mobile-logo" style="font-size:16px;cursor:pointer" onclick="closeMobileMenu();openChangelogModal()" title="업데이트 내역 보기">WBD <span style="background:#ffd700;color:#000;font-size:11px;padding:1px 5px;border-radius:3px;font-weight:700;margin-left:2px">V12.6</span></div>
         <button class="mobile-icon-btn" onclick="closeMobileMenu()" style="font-size:20px">✕</button>
       </div>
       <div class="mobile-menu-section">
@@ -696,7 +819,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   </div>
 
   <div id="topnav">
-    <div class="nav-logo">WBD <span style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-left:4px">V12.5</span></div>
+    <div class="nav-logo">WBD <span style="font-size:11px;color:var(--muted);letter-spacing:1px;margin-left:4px">V12.8</span></div>
     <button class="nav-btn active" onclick="showPage('home')">🏠 홈</button>
     <button class="nav-btn" onclick="showPage('pitcher')">⚾ 투수</button>
     <button class="nav-btn" onclick="showPage('batter')">🏏 타자</button>
@@ -1483,7 +1606,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <option value="hr">⚾ 홈런</option>
       <option value="barrel">🎯 배럴 타구 (EV≥105, 발사각 8~32°)</option>
       <option value="hardhit">💪 강타 (EV≥115)</option>
-      <option value="k">🔥 헛스윙 삼진</option>
+      <option value="k">🔥 삼진</option>
       <option value="walk">✨ 볼넷</option>
       <option value="fast">💪 최고 원본 구력 (pPow) Top</option>
     </select>
@@ -1675,6 +1798,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 </div>
 
 <!-- 프로필 사진 매핑 (선택적, 등록기에서 생성) -->
+<!-- ZW-HTML-BEGIN -->
+<div id="zw-site" lang="ko"></div>
+<button id="zw-back" type="button" onclick="_teamGo((window.TEAM&&window.TEAM.page)||'home')">팀 페이지</button>
+<!-- ZW-HTML-END -->
 <script>
 window.PROFILE_MAP=window.PROFILE_MAP||{};
 window._PROFILE_MAP_LOADED=false;
@@ -3114,6 +3241,7 @@ function _finishBulkLoad(){
 
 // V10.0: 간단한 토스트 알림 (의존성 없음)
 function _toast(title, body, color, duration){
+  if(window.TEAM&&window.TEAM.site) return;   // V12.7: 팀 페이지가 떠 있을 때는 분석기 알림을 띄우지 않음
   let t = document.getElementById('_app_toast');
   if(!t){
     t = document.createElement('div');
@@ -4029,8 +4157,856 @@ async function autoLoadAllServerFiles(){
 
 
 
+/* ZW-JS-BEGIN */
+/* ══════════════════════════════════════════════════════════════════
+   V12.7 팀 페이지 (팀 링크 전용)
+   - 주소 뒤에 #team=열쇠 가 있을 때만 켜짐. 일반 링크에서는 팀 폴더를 요청하지도 않음.
+   - 팀 경기는 저장소의 team/열쇠/ 폴더(team.json + CSV)에 두며 data/manifest.json에는 넣지 않음.
+   - 기록은 "우리 편으로 뛴 팀 경기"만 집계: 타격은 우리 공격 때, 투구는 우리 수비 때.
+     (팀원이 상대 편으로 나온 날의 기록은 우리 팀 기록에 넣지 않음)
+   - 계산은 분석기 기존 함수 재사용: _calcStandardStats, _totalBases, _isHit, calcPitcherGameStats,
+     _computeInningScores, _parseGameName, _fetchServerFilesIndividually, addGame.
+══════════════════════════════════════════════════════════════════ */
+function _teamState(){
+  if(!window.TEAM) window.TEAM={key:null,cfg:null,base:'',lang:'ko',page:'home',gname:'',who:'',baseMode:'lgteam',ready:false,loading:false,err:null,fail:[],month:null,sort:{bat:'ops',pit:'outs'},site:false,generalDone:false};
+  return window.TEAM;
+}
+function _teamKeyFromHash(){
+  const m=String(location.hash||'').match(/^#team=([A-Za-z0-9_\-]{4,80})(?:\/(.*))?$/);
+  if(!m) return null;
+  const seg=(m[2]||'').split('/').map(x=>{ try{ return decodeURIComponent(x); }catch(e){ return x; } });
+  return {key:m[1],page:seg[0]||'',a:seg[1]||'',b:seg[2]||''};
+}
+const TEAM_PAGES=['home','schedule','records','game','batter','pitcher','roster','player','analysis','scout'];
+function _teamHash(page){ const T=_teamState(); let h='#team='+T.key+'/'+page; if(page==='game'||page==='batter'||page==='pitcher'){ h+='/'+encodeURIComponent(T.gname||''); if(page!=='game') h+='/'+encodeURIComponent(T.who||''); } else if(page==='player') h+='/-/'+encodeURIComponent(T.who||''); return h; }
+
+// ── 문구 (한국어/일본어). 나중에 분석기 전체 일본어화 때 같은 사전 구조를 그대로 확장 ──
+const TEAM_TEXT={
+  ko:{
+    menu_home:'팀 홈',menu_schedule:'경기 일정',menu_roster:'선수단',menu_records:'팀 기록실',menu_analysis:'팀 분석',menu_scout:'상대 분석',soon:'준비 중',
+    go_note:'팀 경기가 켜진 분석기에서 더 자세히 볼 수 있습니다.',go_btn:'분석기로 가기',back_btn:'팀 페이지',
+    foot:'팀 전용 링크로 접속 중 · WBD 분석기 {v} 기준',eyebrow:'TEAM PAGE',
+    loading:'팀 경기를 불러오는 중입니다…',err_title:'팀 정보를 불러오지 못했습니다',err_body:'링크가 정확한지 확인해 주세요. 일반 분석기는 그대로 사용할 수 있습니다.',
+    fail_files:'불러오지 못한 경기 파일: {list}',side_unknown:'우리 편(초/말)을 판별하지 못한 경기가 있어 기록에서 빠졌습니다: {list}. 경기 목록 파일에 side를 적어 주세요.',
+    w:'승',l:'패',d:'무',rf:'득점',ra:'실점',win:'승',lose:'패',draw:'무',
+    recent:'최근 경기',all_schedule:'전체 일정',no_games:'등록된 팀 경기가 없습니다.',
+    report:'경기 리포트',feedback:'경기 피드백',t_batter:'타자 피드백',t_pitcher:'투수 피드백',t_player:'선수',nav_roster_s:'선수별 팀 경기 기록과 능력치',nav_analysis_s:'타선 성향, 능력치, 투수진',no_csv:'CSV 등록 전',load_fail:'불러오지 못함',home_game:'홈',away_game:'원정',hits_n:'안타 {n}개',
+    leaders:'팀 리더',leaders_note:'우리 팀으로 뛴 팀 경기 {g}경기 기준 · 팀원만',
+    ld_ba:'타율',ld_ops:'OPS',ld_h:'안타',ld_xbh:'장타',ld_ev:'가장 강한 타구',ld_k:'삼진 (투수)',tie:'공동 {n}명',ab_h:'{ab}타수 {h}안타',xbh_note:'2루타 이상',kmh:'km/h',ip_r:'{ip}이닝 {r}실점',ab_only:'{ab}타수',
+    nav_schedule_s:'달력과 목록으로 지난 경기를 돌아봅니다',nav_records_s:'타자·투수 기록과 팀 경기 기록',
+    cal_title:'{y}년 {m}월',cal_prev:'이전 달',cal_next:'다음 달',cal_legend:'노란 칸 = 경기한 날',today:'오늘',month_sum:'{g}경기 {w}승 {l}패',
+    days:['일','월','화','수','목','금','토'],
+    list_title:'경기 목록',list_note:'최근 경기가 위',
+    rec_note:'우리 팀으로 뛴 팀 경기만 집계합니다. 팀원이 상대 편으로 나온 경기의 기록은 넣지 않습니다. 지금 {g}경기.',
+    bat_title:'타자 기록',pit_title:'투수 기록',sort_note:'항목 이름을 누르면 그 순서로 정렬',
+    c_player:'선수',c_g:'경기',c_pa:'타석',c_ab:'타수',c_h:'안타',c_2b:'2루타',c_3b:'3루타',c_hr:'홈런',c_bb:'사사구',c_k:'삼진',c_ba:'타율',c_ops:'OPS',c_ev:'최고 타구',
+    c_ip:'이닝',c_np:'투구 수',c_ha:'피안타',c_r:'실점',c_so:'삼진',c_bbp:'볼넷',c_spd:'최고 구속',
+    guest:'지원 선수',
+    tg_title:'팀 경기 기록',tg_note:'경기가 쌓이면 자동으로 바뀝니다',tg_ev:'가장 강한 타구',tg_hits:'한 경기 최다 안타',tg_k:'한 경기 최다 삼진 (투수)',tg_pa:'가장 긴 타석',pitch_unit:'구',inn_n:'{n}회',
+    data_note:'데이터 기준 · WBD 분석기 {v}과 같은 계산(실제 스트라이크존 경계, 기록원 정정 반영). 경기가 적을 때는 숫자가 크게 움직입니다.',
+    soon_body:'이 메뉴는 다음 단계에서 열립니다.',
+    cat_team:'팀 경기'
+  },
+  ja:{
+    menu_home:'チームホーム',menu_schedule:'試合日程',menu_roster:'選手一覧',menu_records:'チーム記録室',menu_analysis:'チーム分析',menu_scout:'相手分析',soon:'準備中',
+    go_note:'チームの試合を読み込んだ分析ツールで、さらに詳しく見られます。',go_btn:'分析ツールを開く',back_btn:'チームページ',
+    foot:'チーム専用リンクで接続中 · WBD分析ツール {v} 基準',eyebrow:'TEAM PAGE',
+    loading:'チームの試合を読み込んでいます…',err_title:'チーム情報を読み込めませんでした',err_body:'リンクが正しいか確認してください。通常の分析ツールはそのまま使えます。',
+    fail_files:'読み込めなかった試合ファイル：{list}',side_unknown:'自チームの攻撃（表/裏）を判別できない試合があり、記録から除外しました：{list}。試合リストのファイルに side を書いてください。',
+    w:'勝',l:'敗',d:'分',rf:'得点',ra:'失点',win:'勝',lose:'敗',draw:'分',
+    recent:'最近の試合',all_schedule:'全日程',no_games:'登録されたチームの試合がありません。',
+    report:'試合レポート',feedback:'試合フィードバック',t_batter:'打者フィードバック',t_pitcher:'投手フィードバック',t_player:'選手',nav_roster_s:'選手ごとのチーム試合記録と能力値',nav_analysis_s:'打線の傾向、能力値、投手陣',no_csv:'CSV未登録',load_fail:'読み込み失敗',home_game:'ホーム',away_game:'ビジター',hits_n:'{n}安打',
+    leaders:'チームリーダー',leaders_note:'自チームで出場したチーム試合 {g}試合が基準 · メンバーのみ',
+    ld_ba:'打率',ld_ops:'OPS',ld_h:'安打',ld_xbh:'長打',ld_ev:'最速打球',ld_k:'奪三振（投手）',tie:'{n}人が同数',ab_h:'{ab}打数{h}安打',xbh_note:'二塁打以上',kmh:'km/h',ip_r:'{ip}回{r}失点',ab_only:'{ab}打数',
+    nav_schedule_s:'カレンダーとリストで過去の試合を振り返ります',nav_records_s:'打者・投手の記録とチーム試合記録',
+    cal_title:'{y}年{m}月',cal_prev:'前の月',cal_next:'次の月',cal_legend:'黄色 = 試合日',today:'今日',month_sum:'{g}試合 {w}勝{l}敗',
+    days:['日','月','火','水','木','金','土'],
+    list_title:'試合リスト',list_note:'新しい試合が上',
+    rec_note:'自チームで出場したチーム試合のみ集計します。メンバーが相手チームで出場した試合の記録は含めません。現在 {g}試合。',
+    bat_title:'打者記録',pit_title:'投手記録',sort_note:'項目名を押すとその順に並べ替え',
+    c_player:'選手',c_g:'試合',c_pa:'打席',c_ab:'打数',c_h:'安打',c_2b:'二塁打',c_3b:'三塁打',c_hr:'本塁打',c_bb:'四死球',c_k:'三振',c_ba:'打率',c_ops:'OPS',c_ev:'最速打球',
+    c_ip:'投球回',c_np:'球数',c_ha:'被安打',c_r:'失点',c_so:'奪三振',c_bbp:'四球',c_spd:'最高球速',
+    guest:'助っ人',
+    tg_title:'チーム試合記録',tg_note:'試合が増えると自動で更新されます',tg_ev:'最速打球',tg_hits:'1試合最多安打',tg_k:'1試合最多奪三振（投手）',tg_pa:'最も長い打席',pitch_unit:'球',inn_n:'{n}回',
+    data_note:'データ基準 · WBD分析ツール {v} と同じ計算（実際のストライクゾーン境界、記録員の訂正を反映）。試合数が少ないうちは数字が大きく動きます。',
+    soon_body:'このメニューは次の段階で公開します。',
+    cat_team:'チーム試合'
+  }
+};
+const TEAM_APP_VERSION='V12.8';
+function _tt(key,vars){
+  const T=_teamState(); let s=(TEAM_TEXT[T.lang]&&TEAM_TEXT[T.lang][key]); if(s==null) s=TEAM_TEXT.ko[key]; if(s==null) return key;
+  if(typeof s!=='string') return s;
+  return s.replace(/\{(\w+)\}/g,(m,k)=>(vars&&vars[k]!=null)?vars[k]:(k==='v'?TEAM_APP_VERSION:''));
+}
+
+// ── 팀 설정(team.json) 정리 ──
+function _teamNormCfg(raw,base){
+  raw=raw||{};
+  const roster=(Array.isArray(raw.roster)?raw.roster:[]).map(r=>typeof r==='string'?{name:r}:r).filter(r=>r&&r.name).map(r=>({...r,name:String(r.name)}));
+  const games=(Array.isArray(raw.games)?raw.games:[]).map(g=>typeof g==='string'?{file:g}:g).filter(Boolean).map(g=>{
+    const file=g.file?String(g.file):''; const nm=file.replace(/\.(csv|txt)$/i,'');
+    const info=file?_parseGameName(nm):{date:''};
+    return {...g,file,name:nm,date:String(g.date||info.date||''),opp:g.opp?String(g.opp):'',side:(g.side==='home'||g.side==='away')?g.side:'',video:g.video?String(g.video):'',videoStart:g.videoStart!=null?String(g.videoStart):''};
+  });
+  const img=v=>(v&&/^[A-Za-z0-9_\-./]+\.(png|jpe?g|webp|svg)$/i.test(String(v))&&String(v).indexOf('..')<0)?base+String(v):'';
+  return {name:String(raw.name||'TEAM'),nameAccent:String(raw.nameAccent||''),code:String(raw.code||''),slogan:String(raw.slogan||''),sub:raw.sub||'',logo:img(raw.logo),poster:img(raw.poster),roster,games};
+}
+function _teamIsMember(name){ const c=_teamState().cfg; return !!(c&&c.roster.some(r=>r.name===String(name))); }
+function _teamGames(){ return GAMES.filter(g=>g.category==='team'); }
+
+// 우리 공격 half (1=초, 0=말). 경기 목록에 side가 있으면 그대로, 없으면 명단 선수가 타자로 더 많이 나온 쪽.
+function _teamOurHalf(g){
+  const c=_teamState().cfg; if(!c) return null;
+  const e=c.games.find(x=>x.name===g.name);
+  if(e&&e.side==='away') return 1;
+  if(e&&e.side==='home') return 0;
+  const seen={0:new Set(),1:new Set()};
+  g.pitches.forEach(d=>{ if(d.bName&&!_isDummyPitch(d)&&_teamIsMember(d.bName)&&(+d.half===0||+d.half===1)) seen[+d.half].add(d.bName); });
+  if(seen[0].size===seen[1].size) return null;
+  return seen[1].size>seen[0].size?1:0;
+}
+
+// 팀 경기 목록(설정 + 로드된 경기) — 점수·승패 포함
+function _teamSchedule(){
+  const T=_teamState(), c=T.cfg; if(!c) return [];
+  const loaded={}; _teamGames().forEach(g=>{ loaded[g.name]=g; });
+  const list=c.games.map(e=>{
+    const g=e.file?loaded[e.name]:null; const o={e,g,date:e.date,opp:e.opp,our:null,us:null,them:null,res:'',hits:null,state:e.file?(g?'ok':'fail'):'nocsv'};
+    if(g){
+      o.our=_teamOurHalf(g);
+      const info=_parseGameName(g.name); if(!o.date) o.date=info.date||'';
+      if(!o.opp&&o.our!=null) o.opp=(o.our===1?info.teamB:info.teamA)||'';
+      if(o.our!=null){ const sc=_computeInningScores(g.pitches); o.us=o.our===1?sc.totalA:sc.totalB; o.them=o.our===1?sc.totalB:sc.totalA; o.sc=sc; }
+      else o.state='side';
+    }else if(Array.isArray(e.score)&&e.score.length===2){ o.us=+e.score[0]; o.them=+e.score[1]; }
+    if(o.us!=null&&o.them!=null) o.res=o.us>o.them?'w':o.us<o.them?'l':'d';
+    return o; });
+  list.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return list;
+}
+
+// 우리 편 기록 범위: 타격 = 우리 공격 때 투구, 투구 = 우리 수비 때 투구
+function _teamScope(){
+  const T=_teamState(); const key=GAMES.length+'|'+(T.cfg?T.cfg.games.length:0);
+  if(T._scope&&T._scope.key===key) return T._scope;
+  const bat=[], pit=[], games=[];
+  _teamGames().forEach(g=>{ const our=_teamOurHalf(g); if(our==null) return; games.push({g,our});
+    g.pitches.forEach(d=>{ if(_isDummyPitch(d)) return; const h=+d.half; if(h===our){ if(d.bName&&String(d.bName)!=='0') bat.push(d); } else if(d.pName&&String(d.pName)!=='0') pit.push(d); }); });
+  T._scope={key,bat,pit,games};
+  return T._scope;
+}
+function _teamBatLine(arr){
+  const s=_calcStandardStats(arr), tb=_totalBases(arr); let d2=0,d3=0;
+  arr.forEach(d=>{ if(_isHit(d)&&+d.result!==4){ if(+d._hitBase===2) d2++; else if(+d._hitBase===3) d3++; } });
+  const dn=s.ab+s.bb+s.hbp, obp=dn?(s.hits+s.bb+s.hbp)/dn:0, slg=s.ab?tb/s.ab:0;   // 장타율은 2·3루타를 반영한 총루타 기준(카드와 동일)
+  return {g:new Set(arr.map(d=>d._gameId)).size,pa:arr.filter(d=>d._paEnd).length,ab:s.ab,h:s.hits,d2,d3,hr:s.hr,bb:s.bb,hbp:s.hbp,k:s.ks,ba:s.ab?s.hits/s.ab:0,obp,slg,ops:obp+slg,maxEV:s.maxEV||0,n:arr.length};
+}
+function _teamBatLines(){
+  const by={}; _teamScope().bat.forEach(d=>{ (by[d.bName]||(by[d.bName]=[])).push(d); });
+  return Object.keys(by).map(n=>({name:n,member:_teamIsMember(n),..._teamBatLine(by[n])}));
+}
+function _teamPitLines(){
+  const map={};
+  _teamScope().games.forEach(({g,our})=>{
+    const box=calcPitcherGameStats(g.pitches); const mine={};
+    g.pitches.forEach(d=>{ if(_isDummyPitch(d)||+d.half===our||!d.pName||String(d.pName)==='0') return; const m=mine[d.pName]||(mine[d.pName]={spd:0}); const v=+d.spdK; if(v>m.spd) m.spd=v; });
+    Object.keys(mine).forEach(n=>{ const b=box[n]; if(!b) return;
+      const m=map[n]||(map[n]={name:n,member:_teamIsMember(n),g:0,outs:0,h:0,hr:0,k:0,bb:0,r:0,np:0,spd:0,bestK:0,bestKGame:null});
+      m.g++; m.outs+=b.outs||0; m.h+=b.hits||0; m.hr+=b.hrs||0; m.k+=b.ks||0; m.bb+=b.bbs||0; m.r+=b.runs||0; m.np+=b.pitches||0; if(mine[n].spd>m.spd) m.spd=mine[n].spd;
+      if((b.ks||0)>m.bestK){ m.bestK=b.ks; m.bestKGame=g; } }); });
+  return Object.values(map);
+}
+const _teamIP=outs=>Math.floor(outs/3)+'.'+(outs%3);
+const _teamF3=v=>(v==null||isNaN(v))?'-':(v>=1?v.toFixed(3):v.toFixed(3).replace(/^0/,''));
+function _teamDateTxt(d){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')) return _esc(d||'');
+  const dt=new Date(d+'T00:00:00'); return (+d.slice(5,7))+'/'+(+d.slice(8,10))+' ('+_tt('days')[dt.getDay()]+')';
+}
+
+// ── 시작: 팀 정보와 팀 경기 불러오기 ──
+async function _teamBoot(k){
+  const T=_teamState(); T.key=k.key; T.base='team/'+encodeURIComponent(k.key)+'/'; T.loading=true; T.err=null; T.fail=[];
+  try{ const lg=localStorage.getItem('wbd_team_lang'); if(lg==='ja'||lg==='ko') T.lang=lg; else if(/^ja/i.test(navigator.language||'')) T.lang='ja'; }catch(e){}
+  if(TEAM_PAGES.includes(k.page)){ T.page=k.page; T.gname=k.a||''; T.who=k.b||''; }
+  _teamFonts(); _teamShow(true); _teamRender();
+  try{
+    const res=await fetch(T.base+'team.json?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    T.cfg=_teamNormCfg(await res.json(),T.base);
+    const files=T.cfg.games.filter(g=>g.file).map(g=>({name:g.name,path:T.base+g.file,category:'team',categoryName:'팀 경기',groupId:'team',groupName:T.cfg.name,source:'server'}));
+    if(files.length){
+      const results=await _fetchServerFilesIndividually(files,{auto:true},0,files.length);
+      results.forEach(r=>{
+        if(!r||!r.ok){ T.fail.push(r?r.label:'?'); return; }
+        try{ addGame(r.text,r.label,{...r.meta,path:r.path,source:'server'}); }
+        catch(e){ if(!(e&&e.code==='DUPLICATE')){ console.error('[team csv]',r.label,e); T.fail.push(r.label); } }
+      });
+      if(GAMES.length) _finishBulkLoad();
+    }
+    T.ready=true;
+  }catch(e){ console.warn('[team mode]',e); T.err=e; }
+  T.loading=false;
+  if(T.site){ try{ history.pushState({zw:T.page,g:T.gname,w:T.who},'',_teamHash(T.page)); }catch(e){} }
+  _teamRender();
+}
+// 일반 서버 경기 로드가 끝난 뒤: 기본 활성 범위(최근 3개월) + 팀 경기 전부 활성
+function _teamAfterGeneralLoad(){
+  const T=_teamState(); if(!T.key) return; T.generalDone=true;
+  const tg=_teamGames();
+  if(GAMES.length>tg.length){ if(_setRecentDaysActive(90,GAMES.filter(g=>g.category!=='team'))){ tg.forEach(g=>activeGameIds.add(g.id)); _runAfterActiveChange(); } }   // 일반 접속과 같은 기본 범위 + 팀 경기 전부
+  _teamRender();
+}
+function _teamFonts(){
+  if(document.getElementById('zw-fonts')) return;
+  const l=document.createElement('link'); l.id='zw-fonts'; l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap';
+  document.head.appendChild(l);
+}
+function _teamShow(on){
+  const T=_teamState(); T.site=!!on;
+  const el=document.getElementById('zw-site'), bk=document.getElementById('zw-back');
+  if(el) el.classList.toggle('on',!!on);
+  if(bk){ bk.classList.toggle('on',!on&&!!T.key); bk.textContent=_tt('back_btn'); }
+  document.body.style.overflow=on?'hidden':'';
+}
+function _teamGo(page,a,b){
+  const T=_teamState(); T.page=page; if(a!=null) T.gname=a; if(b!=null) T.who=b; _teamShow(true);
+  try{ history.pushState({zw:page,g:T.gname,w:T.who},'',_teamHash(page)); }catch(e){}
+  _teamRender(); const el=document.getElementById('zw-site'); if(el) el.scrollTop=0;
+}
+function _teamToAnalyzer(){
+  _teamShow(false);
+  if(document.getElementById('app').style.display==='none') return;   // 아직 경기가 없으면 첫 화면 그대로
+  showPage('home');
+}
+function _teamOpenReport(gameId){
+  _teamShow(false);
+  if(window._gameReportState) window._gameReportState.gameId=gameId;
+  showPage('gamereport');
+}
+function _teamSetLang(lg){
+  const T=_teamState(); T.lang=lg; try{ localStorage.setItem('wbd_team_lang',lg); }catch(e){}
+  _teamRender(); const bk=document.getElementById('zw-back'); if(bk) bk.textContent=_tt('back_btn');
+}
+function _teamSort(tbl,key){ const T=_teamState(); T.sort[tbl]=key; _teamRender(); }
+function _teamMonth(delta){
+  const T=_teamState(); const [y,m]=T.month.split('-').map(Number); const d=new Date(y,m-1+delta,1);
+  T.month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); _teamRender();
+}
+window.addEventListener('popstate',e=>{
+  const T=window.TEAM; if(!T||!T.key) return;
+  if(e.state&&e.state.zw){ T.page=e.state.zw; if(e.state.g!=null) T.gname=e.state.g; if(e.state.w!=null) T.who=e.state.w; _teamShow(true); _teamRender(); }
+  else if(e.state&&e.state.page) _teamShow(false);
+});
+
+// ── 화면 ──
+function _teamH2(eyebrow,title,right){ return `<div class="zw-h2w"><div><div class="zw-h2e">${_esc(eyebrow)}</div><h2 class="zw-h2">${_esc(title)}</h2></div>${right||''}</div>`; }
+function _teamTile(label,val,sub,note,unit){ return `<div class="zw-tile"><div class="l">${_esc(label)}</div><div><span class="v zw-num">${_esc(val)}</span>${unit?` <span class="u">${_esc(unit)}</span>`:''}</div><div class="s">${_esc(sub||'')}</div>${note?`<div class="n">${_esc(note)}</div>`:''}</div>`; }
+function _teamNameParts(){
+  const c=_teamState().cfg; const nm=c?c.name:'TEAM', ac=c?c.nameAccent:'';
+  if(ac&&nm.toUpperCase().endsWith(ac.toUpperCase())) return [nm.slice(0,nm.length-ac.length).trim(),ac];
+  return [nm,''];
+}
+function _teamGameCard(o){
+  const side=o.our==null?'':(o.our===0?_tt('home_game'):_tt('away_game'));
+  const tag=o.res?`<span class="zw-tag ${o.res==='w'?'':o.res}">${_tt(o.res==='w'?'win':o.res==='l'?'lose':'draw')}</span>`:'';
+  const sub=o.state==='ok'?_tt('hits_n',{n:o.our===1?o.sc.hA:o.sc.hB}):o.state==='nocsv'?_tt('no_csv'):o.state==='fail'?_tt('load_fail'):'';
+  const score=o.us!=null?`<span class="zw-num" style="font-size:44px;line-height:1">${o.us} : ${o.them}</span>`:'';
+  const btn=o.state==='ok'?`<button class="zw-btn" onclick="_teamGo('game','${_esc(o.g.name).replace(/'/g,'&#39;')}')">${_tt('feedback')}</button>`:'';
+  return `<div class="zw-game"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="zw-mut" style="font-weight:700">${_teamDateTxt(o.date)}${side?' · '+side:''}</span>${tag}</div><div style="font-size:19px;font-weight:800;overflow-wrap:anywhere">vs ${_esc(o.opp||'?')}</div><div class="zw-mut" style="font-size:14px">${_esc(sub)}</div></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">${score}${btn}</div></div>`;
+}
+function _teamTops(lines,f){ if(!lines.length) return []; const m=Math.max(...lines.map(f)); return m>0?lines.filter(x=>Math.abs(f(x)-m)<1e-9):[]; }
+function _teamHome(){
+  const T=_teamState(), c=T.cfg, sch=_teamSchedule(); const [n1,n2]=_teamNameParts();
+  const w=sch.filter(o=>o.res==='w').length, l=sch.filter(o=>o.res==='l').length, d=sch.filter(o=>o.res==='d').length;
+  const rf=sch.reduce((a,o)=>a+(o.us||0),0), ra=sch.reduce((a,o)=>a+(o.them||0),0);
+  const rec=(v,t)=>`<div><span class="zw-num" style="font-size:40px;line-height:1">${v}</span><span> ${t}</span></div>`;
+  const hero=`<section class="zw-hero"><div style="display:flex;flex-direction:column;gap:10px;flex:1 1 380px;min-width:0">${c.slogan?`<div class="zw-slogan">${_esc(c.slogan)}</div>`:''}<div class="zw-hero-t">${_esc(n1)}${n2?` <b>${_esc(n2)}</b>`:''}</div>${c.sub?`<div style="font-size:15px;color:#d1d1d1">${_esc(typeof c.sub==='object'?(c.sub[T.lang]||c.sub.ko||''):c.sub)}</div>`:''}<div class="zw-rec">${rec(w,_tt('w'))}${rec(l,_tt('l'))}${d?rec(d,_tt('d')):''}${rec(rf,_tt('rf'))}${rec(ra,_tt('ra'))}</div></div>${c.poster?`<div class="zw-poster"><img src="${_esc(c.poster)}" alt="" onerror="this.parentNode.style.display='none'"></div>`:''}</section>`;
+  const recent=sch.slice(0,4).map(_teamGameCard).join('')||`<div class="zw-mut">${_tt('no_games')}</div>`;
+  const bat=_teamBatLines().filter(x=>x.member), pit=_teamPitLines().filter(x=>x.member), ng=_teamScope().games.length;
+  const lead=(label,f,val,note,unit)=>{ const tp=_teamTops(bat,f); if(!tp.length) return ''; return _teamTile(label,val(tp[0]),tp.map(x=>x.name).join(' · '),tp.length>1?_tt('tie',{n:tp.length}):note(tp[0]),unit); };
+  let leaders=lead(_tt('ld_ba'),x=>x.ba,x=>_teamF3(x.ba),x=>_tt('ab_h',{ab:x.ab,h:x.h}))
+    +lead(_tt('ld_ops'),x=>x.ops,x=>x.ops.toFixed(3),x=>_tt('ab_h',{ab:x.ab,h:x.h}))
+    +lead(_tt('ld_h'),x=>x.h,x=>String(x.h),x=>_tt('ab_only',{ab:x.ab}))
+    +lead(_tt('ld_xbh'),x=>x.d2+x.d3+x.hr,x=>String(x.d2+x.d3+x.hr),()=>_tt('xbh_note'))
+    +lead(_tt('ld_ev'),x=>x.maxEV,x=>String(Math.round(x.maxEV)),()=>'',_tt('kmh'));
+  const kt=_teamTops(pit,x=>x.k); if(kt.length) leaders+=_teamTile(_tt('ld_k'),String(kt[0].k),kt.map(x=>x.name).join(' · '),kt.length>1?_tt('tie',{n:kt.length}):_tt('ip_r',{ip:_teamIP(kt[0].outs),r:kt[0].r}));
+  const nav=[['schedule',_tt('menu_schedule'),_tt('nav_schedule_s')],['roster',_tt('menu_roster'),_tt('nav_roster_s')],['records',_tt('menu_records'),_tt('nav_records_s')],['analysis',_tt('menu_analysis'),_tt('nav_analysis_s')]].map(([p,t,s])=>`<button class="zw-tile" style="text-align:left;cursor:pointer;padding:16px 18px;min-height:44px" onclick="_teamGo('${p}')"><span style="font-size:16px;font-weight:800">${_esc(t)}</span><span class="zw-mut">${_esc(s)}</span></button>`).join('');
+  return hero+`<section class="zw-card">${_teamH2('RECENT',_tt('recent'),`<button class="zw-btn dark" onclick="_teamGo('schedule')">${_tt('all_schedule')}</button>`)}<div style="display:flex;flex-direction:column;gap:12px">${recent}</div></section>`
+    +(leaders?`<section class="zw-card">${_teamH2('TEAM LEADERS',_tt('leaders'),`<div class="zw-mut">${_tt('leaders_note',{g:ng})}</div>`)}<div class="zw-grid">${leaders}</div></section>`:'')
+    +`<div class="zw-grid">${nav}</div>`;
+}
+function _teamSchedulePage(){
+  const T=_teamState(), sch=_teamSchedule();
+  if(!T.month){ const d=(sch.find(o=>/^\d{4}-\d{2}/.test(o.date))||{}).date; const now=new Date(); T.month=d?d.slice(0,7):(now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')); }
+  const [y,m]=T.month.split('-').map(Number); const first=new Date(y,m-1,1).getDay(), last=new Date(y,m,0).getDate();
+  const now=new Date(), todayStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const byDay={}; sch.forEach(o=>{ if(String(o.date).slice(0,7)===T.month) (byDay[+o.date.slice(8,10)]||(byDay[+o.date.slice(8,10)]=[])).push(o); });
+  const cells=[]; for(let i=0;i<first;i++) cells.push(null); for(let d=1;d<=last;d++) cells.push(d); while(cells.length%7) cells.push(null);
+  const cell=d=>{ if(d==null) return `<div class="zw-day e"></div>`;
+    const ds=T.month+'-'+String(d).padStart(2,'0'), gs=byDay[d], today=ds===todayStr; const top=`<span>${d}${today?' · '+_tt('today'):''}</span>`;
+    if(!gs) return `<div class="zw-day${today?' t':''}">${top}</div>`;
+    const o=gs[0]; const inner=gs.map(x=>`<small>vs ${_esc(x.opp||'?')}</small>${x.us!=null?`<span class="zw-num" style="font-size:20px;line-height:1">${x.us} : ${x.them} ${x.res?_tt(x.res==='w'?'win':x.res==='l'?'lose':'draw'):''}</span>`:`<small>${_tt('no_csv')}</small>`}`).join('');
+    return o.state==='ok'?`<button class="zw-day g${today?' t':''}" onclick="_teamGo('game','${_esc(o.g.name).replace(/'/g,'&#39;')}')">${top}<span style="display:flex;flex-direction:column;gap:3px">${inner}</span></button>`:`<div class="zw-day g${today?' t':''}" style="cursor:default">${top}<span style="display:flex;flex-direction:column;gap:3px">${inner}</span></div>`; };
+  const ms=sch.filter(o=>String(o.date).slice(0,7)===T.month);
+  const head=`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:14px;font-weight:800">${_tt('month_sum',{g:ms.length,w:ms.filter(o=>o.res==='w').length,l:ms.filter(o=>o.res==='l').length})}</span><span class="zw-pill">${_tt('cal_legend')}</span><button class="zw-btn line" onclick="_teamMonth(-1)" aria-label="${_tt('cal_prev')}">←</button><button class="zw-btn line" onclick="_teamMonth(1)" aria-label="${_tt('cal_next')}">→</button></div>`;
+  const cal=`<section class="zw-card">${_teamH2('SCHEDULE',_tt('cal_title',{y,m}),head)}<div class="zw-scroll"><div class="zw-cal"><div class="zw-cal-r">${_tt('days').map(x=>`<div class="zw-cal-h">${x}</div>`).join('')}</div><div class="zw-cal-r">${cells.map(cell).join('')}</div></div></div></section>`;
+  const list=`<section class="zw-card">${_teamH2('GAMES',_tt('list_title'),`<div class="zw-mut">${_tt('list_note')}</div>`)}<div style="display:flex;flex-direction:column;gap:12px">${sch.map(_teamGameCard).join('')||`<div class="zw-mut">${_tt('no_games')}</div>`}</div></section>`;
+  return cal+list;
+}
+function _teamRecordsPage(){
+  const T=_teamState(), sc=_teamScope(); const ng=sc.games.length;
+  const who=x=>`<th scope="row">${_esc(x.name)}${x.member?'':` <span class="zw-pill">${_tt('guest')}</span>`}</th>`;
+  const th=(tbl,key,label)=>`<th scope="col"><button class="${T.sort[tbl]===key?'on':''}" onclick="_teamSort('${tbl}','${key}')">${_esc(label)}</button></th>`;
+  const bk=T.sort.bat; const bat=_teamBatLines().sort((a,b)=>((b[bk]||0)-(a[bk]||0))||(b.ops-a.ops)||(b.pa-a.pa));
+  const bcols=[['g','c_g'],['pa','c_pa'],['ab','c_ab'],['h','c_h'],['d2','c_2b'],['d3','c_3b'],['hr','c_hr'],['bbh','c_bb'],['k','c_k'],['ba','c_ba'],['ops','c_ops'],['maxEV','c_ev']];
+  bat.forEach(x=>{ x.bbh=x.bb+x.hbp; });
+  const brow=x=>`<tr>${who(x)}<td>${x.g}</td><td>${x.pa}</td><td>${x.ab}</td><td>${x.h}</td><td>${x.d2}</td><td>${x.d3}</td><td>${x.hr}</td><td>${x.bbh}</td><td>${x.k}</td><td style="font-weight:800">${_teamF3(x.ba)}</td><td style="font-weight:800">${x.ops.toFixed(3)}</td><td>${x.maxEV?Math.round(x.maxEV):'-'}</td></tr>`;
+  const pk=T.sort.pit; const pit=_teamPitLines().sort((a,b)=>((b[pk]||0)-(a[pk]||0))||(b.outs-a.outs));
+  const pcols=[['g','c_g'],['outs','c_ip'],['np','c_np'],['h','c_ha'],['r','c_r'],['k','c_so'],['bb','c_bbp'],['spd','c_spd']];
+  const prow=x=>`<tr>${who(x)}<td>${x.g}</td><td>${_teamIP(x.outs)}</td><td>${x.np}</td><td>${x.h}</td><td>${x.r}</td><td>${x.k}</td><td>${x.bb}</td><td>${x.spd?Math.round(x.spd):'-'}</td></tr>`;
+  // 팀 경기 기록
+  const gi={}; sc.games.forEach(x=>{ gi[x.g.id]=x.g; }); const gdate=id=>{ const d=(_parseGameName(gi[id].name)||{}).date||''; return d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):''; };
+  let ev=null; sc.bat.forEach(d=>{ if(+d.ev>0&&+d.result!==3&&(!ev||+d.ev>+ev.ev)) ev=d; });
+  const perGame={}; sc.bat.forEach(d=>{ if(_isHit(d)){ const k=d._gameId+'|'+d.bName; perGame[k]=(perGame[k]||0)+1; } });
+  const hm=Math.max(0,...Object.values(perGame)); const hk=Object.keys(perGame).filter(k=>perGame[k]===hm);
+  const pl=_teamPitLines().filter(x=>x.bestK>0).sort((a,b)=>b.bestK-a.bestK)[0];
+  let longest=null, cur=0; sc.bat.forEach(d=>{ cur++; if(d._paEnd){ if(!longest||cur>longest.n) longest={n:cur,d}; cur=0; } });
+  const tiles=(ev?_teamTile(_tt('tg_ev'),String(Math.round(+ev.ev)),ev.bName+' · '+gdate(ev._gameId)+' '+_tt('inn_n',{n:ev.inn}),'',_tt('kmh')):'')
+    +(hm>0?_teamTile(_tt('tg_hits'),String(hm),[...new Set(hk.map(k=>k.split('|').slice(1).join('|')))].join(', ')+' · '+[...new Set(hk.map(k=>gdate(k.split('|')[0])))].join(', '),''):'')
+    +(pl?_teamTile(_tt('tg_k'),String(pl.bestK),pl.name+' · '+gdate(pl.bestKGame.id),''):'')
+    +(longest?_teamTile(_tt('tg_pa'),String(longest.n),longest.d.bName+' · '+gdate(longest.d._gameId)+' '+_tt('inn_n',{n:longest.d.inn}),'',_tt('pitch_unit')):'');
+  return `<div class="zw-note">${_tt('rec_note',{g:ng})}</div>`
+    +`<section class="zw-card">${_teamH2('BATTING',_tt('bat_title'),`<div class="zw-mut">${_tt('sort_note')}</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:860px"><thead><tr><th scope="col">${_tt('c_player')}</th>${bcols.map(([k,l])=>th('bat',k,_tt(l))).join('')}</tr></thead><tbody>${bat.map(brow).join('')}</tbody></table></div></section>`
+    +`<section class="zw-card">${_teamH2('PITCHING',_tt('pit_title'))}<div class="zw-scroll"><table class="zw-t" style="min-width:660px"><thead><tr><th scope="col">${_tt('c_player')}</th>${pcols.map(([k,l])=>th('pit',k,_tt(l))).join('')}</tr></thead><tbody>${pit.map(prow).join('')}</tbody></table></div></section>`
+    +(tiles?`<section class="zw-card">${_teamH2('TEAM GAME RECORDS',_tt('tg_title'),`<div class="zw-mut">${_tt('tg_note')}</div>`)}<div class="zw-grid zw-g4">${tiles}</div></section>`:'');
+}
+function _teamRender(){
+  const T=_teamState(), el=document.getElementById('zw-site'); if(!el||!T.key) return;
+  el.setAttribute('lang',T.lang);
+  const c=T.cfg; const [n1,n2]=_teamNameParts();
+  const menu=[['home','menu_home',1],['schedule','menu_schedule',1],['roster','menu_roster',1],['records','menu_records',1],['analysis','menu_analysis',1],['scout','menu_scout',1]]
+    .map(([p,k,on])=>{ const act=(T.page===p)||(p==='schedule'&&['game','batter','pitcher'].includes(T.page))||(p==='roster'&&T.page==='player'); return on?`<button class="${act?'on':''}" ${act?'aria-current="page"':''} onclick="_teamGo('${p}')">${_tt(k)}</button>`:`<button disabled>${_tt(k)}<span class="zw-soon">${_tt('soon')}</span></button>`; }).join('');
+  const side=`<aside class="zw-side">${c&&c.logo?`<div class="zw-logo"><img src="${_esc(c.logo)}" alt="" onerror="this.parentNode.style.display='none'"></div>`:''}<div class="zw-mark">${_esc(n1)}${n2?` <b>${_esc(n2)}</b>`:''}</div><nav class="zw-menu">${menu}</nav><div class="zw-go"><span>${_tt('go_note')}</span><button onclick="_teamToAnalyzer()">${_tt('go_btn')}</button></div><div class="zw-foot">${_tt('foot')}</div></aside>`;
+  const title={home:'menu_home',schedule:'menu_schedule',records:'menu_records',game:'feedback',batter:'t_batter',pitcher:'t_pitcher',roster:'menu_roster',player:'t_player',analysis:'menu_analysis',scout:'menu_scout'}[T.page]||'menu_home';
+  let body='';
+  if(T.err) body=`<section class="zw-card"><h2 class="zw-h2">${_tt('err_title')}</h2><div class="zw-mut" style="font-size:14px">${_tt('err_body')}</div><div><button class="zw-btn dark" onclick="_teamToAnalyzer()">${_tt('go_btn')}</button></div></section>`;
+  else if(T.loading||!T.ready) body=`<section class="zw-card"><div style="font-size:15px;font-weight:700">${_tt('loading')}</div></section>`;
+  else{
+    const warn=[]; if(T.fail.length) warn.push(_tt('fail_files',{list:T.fail.map(_esc).join(', ')}));
+    const su=_teamSchedule().filter(o=>o.state==='side').map(o=>_esc(o.e.file)); if(su.length) warn.push(_tt('side_unknown',{list:su.join(', ')}));
+    body=warn.map(w=>`<div class="zw-warn">${w}</div>`).join('')+(T.page==='schedule'?_teamSchedulePage():T.page==='records'?_teamRecordsPage():T.page==='game'?_teamGamePage():T.page==='batter'?_teamBatterPage():T.page==='pitcher'?_teamPitcherPage():T.page==='roster'?_teamRosterPage():T.page==='player'?_teamPlayerPage():T.page==='analysis'?_teamAnalysisPage():T.page==='scout'?_teamScoutPage():_teamHome())+`<div class="zw-note">${_tt('data_note')}</div>`;
+  }
+  el.innerHTML=`<div class="zw-shell">${side}<main class="zw-main"><div class="zw-top"><div><div class="zw-eyebrow">${_esc(c?c.name:'')} · ${_tt('eyebrow')}</div><h1 class="zw-h1">${_tt(title)}</h1></div><div class="zw-lang" role="group" aria-label="Language"><button class="${T.lang==='ko'?'on':''}" onclick="_teamSetLang('ko')">한국어</button><button class="${T.lang==='ja'?'on':''}" onclick="_teamSetLang('ja')">日本語</button></div></div>${body}</main></div>`;
+}
+
+/* ══════ V12.8 팀 페이지 2단계: 경기 피드백 (CSV 기반 자동 생성, 한국어/일본어) ══════
+   - 재료는 전부 분석기 기존 함수: _calcStandardStats, _isSwing, _isWhiff, _isHit, _isK, _isLookK, _isInZone, _isOutZone,
+     _isInPlay, _atkLoc, _atkPitchClass, _precisionClass, _edgeStats, pitchGroup, _paResultCode, calcPitcherGameStats, _computeInningScores
+   - 약점은 본인 평소 기록 대비. 분모가 작으면 "표본 적음" 표시. targetX/Y 미사용. 루킹/헛스윙은 스윙 여부로 구분.
+   - "평소" = 기본 리그전 + 팀 경기(우리 편으로 뛴 것, 이 경기 제외). 버튼으로 팀 경기만 / 전체로 바꿀 수 있음. */
+const _fB=(ko,ja)=>({ko,ja});
+const _fL=o=>o[_teamState().lang]||o.ko;
+const TEAM_GJA={'포심':'フォーシーム','투심':'ツーシーム','커터':'カッター','슬라이더':'スライダー','커브':'カーブ','스크류':'スクリュー','스플리터':'スプリット','싱커':'シンカー','패스트볼':'ストレート','너클볼':'ナックル','라이징':'ライジング','체인지업':'チェンジアップ','기타':'その他'};
+const TEAM_LJA={'바깥 볼':'外のボール球','몸쪽 볼':'内のボール球','높은 볼':'高めのボール球','낮은 볼':'低めのボール球','높은 몸쪽':'内角高め','높은 가운데':'真ん中高め','높은 바깥':'外角高め','중간 몸쪽':'内角','중간 가운데':'真ん中','중간 바깥':'外角','낮은 몸쪽':'内角低め','낮은 가운데':'真ん中低め','낮은 바깥':'外角低め'};
+const TEAM_RKO={'1B':'안타','2B':'2루타','3B':'3루타','HR':'홈런','K':'삼진','BB':'볼넷','HBP':'사구','FO':'뜬공 아웃','OUT':'땅볼 아웃','FC':'야수선택','E':'실책 출루'};
+const TEAM_RJA={'1B':'ヒット','2B':'二塁打','3B':'三塁打','HR':'本塁打','K':'三振','BB':'四球','HBP':'死球','FO':'フライアウト','OUT':'ゴロアウト','FC':'野選','E':'エラー出塁'};
+const _fG=x=>_fB(x.g||'?',TEAM_GJA[x.g]||x.g||'?'), _fLoc=x=>_fB(x.loc||'',TEAM_LJA[x.loc]||x.loc||''), _fRes=c=>_fB(TEAM_RKO[c]||c||'',TEAM_RJA[c]||c||'');
+const _fGN=k=>_teamState().lang==='ja'?(TEAM_GJA[k]||k):k, _fLN=k=>_teamState().lang==='ja'?(TEAM_LJA[k]||k||''):(k||'');
+const _fJosa=(w,a,b)=>{ w=String(w); const c=w.charCodeAt(w.length-1); const jong=(c>=0xAC00&&c<=0xD7A3)?(c-0xAC00)%28:0; return w+(jong?a:b); };
+const _fPct=(a,b)=>b>0?Math.round(a/b*100):null;
+const _fR0=v=>(v==null||isNaN(v))?null:Math.round(v);
+const _fMmss=t=>{ const s=Math.max(0,Math.round(t)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), ss=s%60; return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(ss).padStart(2,'0'); };
+function _fSit(x){ const o=x.out, rs=[x.r1,x.r2,x.r3], n=rs.filter(Boolean).length; let ko,ja;
+  if(n===0){ko='주자 없음';ja='走者なし';} else if(n===3){ko='만루';ja='満塁';} else { const k=[],j=[],jn=['一','二','三']; rs.forEach((r,i)=>{ if(r){k.push(i+1);j.push(jn[i]);} }); ko=k.join('·')+'루'; ja=j.join('')+'塁'; }
+  return _fB(`${['무사','1사','2사'][o]||o+'사'} ${ko}`,`${['無死','1死','2死'][o]||o+'死'}${ja}`); }
+function _fOutcome(x){ if(x.call===3) return _fB('몸에 맞는 공','死球'); if(x.ev&&x.paEnd&&x.res!==3) return _fRes(x.code); if(x.sw&&x.ev) return _fB('파울','ファウル'); if(x.sw) return _fB('헛스윙','空振り'); if(x.call===0) return _fB('스트라이크','見逃し'); return _fB('볼','ボール'); }
+function _fKind(x){ if(x.ev&&x.paEnd&&x.res!==3) return 'play'; if(x.sw&&x.ev) return 'foul'; if(x.sw) return 'whiff'; if(x.call===0) return 'called'; return 'ball'; }
+
+// ── 집계 (타자 관점 / 투수 관점)
+function _fSB(arr){
+  if(!arr.length) return {n:0,pa:0,ab:0,h:0,k:0,sw:0,wh:0,inZ:0,outZ:0,bip:0,hh:0,fp:{n:0,sw:0,zTake:0,z:0},cls:{},gb:0,ld:0,fb:0,laN:0};
+  const s=_calcStandardStats(arr), r1=v=>(v==null||isNaN(v))?null:Math.round(v*10)/10;
+  const o={n:arr.length,pa:arr.filter(d=>d._paEnd).length,ab:s.ab,h:s.hits,hr:s.hr,bb:s.bb,hbp:s.hbp,k:s.ks,ba:s.ab?s.hits/s.ab:null,sw:s.sw,wh:s.wh,whPct:r1(s.whPct),inZ:s.inZ,zSw:r1(s.zSwing),outZ:s.outZ,ozSw:s.outZSw,chase:r1(s.chase),bip:s.batted,avgEV:r1(s.avgEV),maxEV:s.maxEV||null,hh:s.hh,hhPct:r1(s.hhPct)};
+  const fp=arr.filter(d=>+d.ball===0&&+d.strk===0); o.fp={n:fp.length,sw:fp.filter(_isSwing).length,zTake:fp.filter(d=>!_isSwing(d)&&_isInZone(d)).length,z:fp.filter(_isInZone).length};
+  const la=arr.filter(d=>_isInPlay(d)&&d.ldeg!=null&&!isNaN(+d.ldeg));
+  o.gb=la.filter(d=>+d.ldeg<10).length; o.ld=la.filter(d=>+d.ldeg>=10&&+d.ldeg<=25).length; o.fb=la.filter(d=>+d.ldeg>25).length; o.laN=la.length;
+  o.cls={}; arr.forEach(d=>{ const c=_atkPitchClass(d); if(!c) return; const g=o.cls[c]||(o.cls[c]={n:0,sw:0,wh:0,h:0}); g.n++; if(_isSwing(d)){g.sw++; if(_isWhiff(d))g.wh++;} if(_isHit(d))g.h++; });
+  return o;
+}
+function _fSP(arr){
+  if(!arr.length) return {n:0,bf:0,h:0,k:0,bb:0,hbp:0,sw:0,wh:0,inZ:0,outZ:0,prec:{},mix:{},fpN:0};
+  const s=_calcStandardStats(arr), r1=v=>(v==null||isNaN(v))?null:Math.round(v*10)/10, pc=(a,b)=>b>0?Math.round(a/b*1000)/10:null;
+  const o={n:arr.length,bf:arr.filter(d=>d._paEnd).length,h:s.hits,hr:s.hr,k:s.ks,bb:s.bb,hbp:s.hbp,sw:s.sw,wh:s.wh,whPct:r1(s.whPct),inZ:s.inZ,outZ:s.outZ,ozSw:s.outZSw,zone:pc(s.inZ,s.inZ+s.outZ),chase:r1(s.chase),bip:s.batted};
+  const fp=arr.filter(d=>+d.ball===0&&+d.strk===0); o.fpN=fp.length; o.fpS=fp.filter(d=>+d.call===0||+d.call===4||+d.call===2).length; o.fps=pc(o.fpS,o.fpN);
+  const e=_edgeStats(arr); o.edge=r1(e.pct); o.edgeN=e.loc;
+  o.prec={}; arr.forEach(d=>{ const c=_precisionClass(d); if(c!=null) o.prec[c]=(o.prec[c]||0)+1; });
+  o.mix={}; arr.forEach(d=>{ const g=pitchGroup(d.pType,d); if(!g) return; const m=o.mix[g]||(o.mix[g]={n:0,spd:0,spdN:0,inZ:0,loc:0,sw:0,wh:0,h:0,k:0}); m.n++; if(+d.spdK>0){m.spd+=+d.spdK;m.spdN++;} if(_isInZone(d)){m.inZ++;m.loc++;} else if(_isOutZone(d)) m.loc++; if(_isSwing(d)){m.sw++; if(_isWhiff(d))m.wh++;} if(_isHit(d))m.h++; if(_isK(d))m.k++; });
+  for(const g in o.mix){ const m=o.mix[g]; m.spd=m.spdN?m.spd/m.spdN:null; }
+  return o;
+}
+// 평소 기록용 색인: 선수별 투구(일반 경기는 기준 선택에 따라, 팀 경기는 우리 편으로 뛴 것만)
+function _teamBaseIndex(){
+  const T=_teamState(), mode=T.baseMode||'lgteam', key=mode+'|'+GAMES.length; if(T._bidx&&T._bidx.key===key) return T._bidx;
+  const bat={}, pit={}, add=(m,n,d)=>{ if(n&&String(n)!=='0') (m[n]||(m[n]=[])).push(d); };
+  if(mode!=='team') GAMES.forEach(g=>{ if(g.category==='team') return; if(mode==='lgteam'&&(g.category||'')!=='league') return; g.pitches.forEach(d=>{ if(_isDummyPitch(d)) return; add(bat,d.bName,d); add(pit,d.pName,d); }); });
+  const sc=_teamScope(); sc.bat.forEach(d=>add(bat,d.bName,d)); sc.pit.forEach(d=>add(pit,d.pName,d));
+  T._bidx={key,bat,pit}; return T._bidx;
+}
+function _teamBaseArr(name,role,gid){ return ((_teamBaseIndex()[role]||{})[name]||[]).filter(d=>d._gameId!==gid); }
+function _teamSetBase(m){ const T=_teamState(); T.baseMode=m; T._fb=null; _teamRender(); }
+function _teamParseTime(v){ if(v==null||v==='') return 0; const p=String(v).split(':').map(Number); if(p.some(isNaN)) return 0; return p.reduce((a,b)=>a*60+b,0); }
+
+// ── 한 경기의 피드백 재료 + 규칙
+function _teamFb(g){
+  const T=_teamState(), key=g.id+'|'+(T.baseMode||'lgteam')+'|'+GAMES.length; if(T._fb&&T._fb.key===key) return T._fb;
+  const our=_teamOurHalf(g), rows=g.pitches, P=[];
+  rows.forEach((d,i)=>{ if(_isDummyPitch(d)||!d.bName||String(d.bName)==='0') return; const l=_atkLoc(d);
+    P.push({i,d,inn:+d.inn,half:+d.half,b:d.bName,p:d.pName,bh:d.bZone||null,ph:d.pHand||null,ball:+d.ball||0,strk:+d.strk||0,out:+d.out||0,r1:+d.b1||0,r2:+d.b2||0,r3:+d.b3||0,
+      g:pitchGroup(d.pType,d)||null,cls:_atkPitchClass(d),spd:+d.spdK||null,zx:typeof d.zoneX==='number'?d.zoneX:null,zy:typeof d.zoneY==='number'?d.zoneY:null,inZ:_isInZone(d)?1:(_isOutZone(d)?0:null),prec:_precisionClass(d),loc:l?(l.inZone?l.cell:l.ball):null,
+      call:+d.call,sw:_isSwing(d)?1:0,ev:+d.ev>0?Math.round(+d.ev):null,la:(+d.ev>0&&d.ldeg!=null)?+d.ldeg:null,res:+d.result||0,paEnd:d._paEnd?1:0,code:d._paEnd?_paResultCode(d):null,hit:_isHit(d)?1:0,base:+d._hitBase||null,k:_isK(d)?1:0,look:_isLookK(d)?1:0,t:(d.pSec!=null&&!isNaN(+d.pSec))?+d.pSec:null,run:0}); });
+  const byI={}; P.forEach(x=>{ byI[x.i]=x; });
+  for(let i=0;i<rows.length-1;i++){ const x=byI[i]; if(!x||!x.paEnd) continue; const a=rows[i], n=rows[i+1]; const dv=((+n.scoreA||0)-(+a.scoreA||0))+((+n.scoreB||0)-(+a.scoreB||0)); if(dv>0) x.run=dv; }
+  const pasOf=f=>{ const out=[]; let cur=[]; for(const x of P){ if(!f(x)) continue; cur.push(x); if(x.paEnd){ out.push(cur); cur=[]; } } return out; };
+  const sc=_computeInningScores(rows), box=calcPitcherGameStats(rows);
+  const info=_parseGameName(g.name), e=(T.cfg.games.find(x=>x.name===g.name))||{};
+  const fb={key,g,our,P,pasOf,sc,box,e,date:e.date||info.date||'',opp:e.opp||(our===1?info.teamB:info.teamA)||'?',us:our===1?sc.totalA:sc.totalB,them:our===1?sc.totalB:sc.totalA,hUs:our===1?sc.hA:sc.hB,hThem:our===1?sc.hB:sc.hA,firstT:(P.find(x=>x.t!=null)||{}).t||0};
+  fb.hasBase=false;
+  // 우리 타자 (타순대로)
+  const ord={}; P.forEach(x=>{ if(x.half===our&&ord[x.b]==null) ord[x.b]=Object.keys(ord).length; });
+  fb.batters=Object.keys(ord).map(n=>_teamFbBatter(fb,n,ord[n]+1));
+  if(fb.batters.some(f=>f.base.n>0)) fb.hasBase=true;
+  // 투수: 우리 / 상대
+  const mk=(n,mine)=>{ const today=rows.filter(d=>!_isDummyPitch(d)&&d.pName===n&&d.bName&&String(d.bName)!=='0'); const base=mine?_teamBaseArr(n,'pit',g.id):((_teamBaseIndex().pit[n]||[]).filter(d=>d._category!=='team'));
+    return {name:n,mine,hand:(today[0]||{}).pHand,today:_fSP(today),base:_fSP(base),box:box[n]||{outs:0,runs:0,hits:0,ks:0,bbs:0,pitches:today.length},pk:P.filter(x=>x.p===n)}; };
+  const pn={}; P.forEach(x=>{ if(x.p&&String(x.p)!=='0'){ const k=(x.half!==our?'m|':'o|')+x.p; pn[k]=(pn[k]||0)+1; } });
+  fb.pitchers=Object.keys(pn).filter(k=>k[0]==='m').sort((a,b)=>pn[b]-pn[a]).map(k=>mk(k.slice(2),true));
+  fb.oppPitchers=Object.keys(pn).filter(k=>k[0]==='o').sort((a,b)=>pn[b]-pn[a]).map(k=>mk(k.slice(2),false));
+  fb.pitchers.forEach(p=>{ const r=_teamFbPitcher(fb,p); p.good=r.good; p.next=r.next; });
+  _teamFbTeam(fb);
+  T._fb=fb; return fb;
+}
+function _teamFbBatter(fb,name,order){
+  const g=fb.g, our=fb.our, today=g.pitches.filter(d=>!_isDummyPitch(d)&&+d.half===our&&d.bName===name);
+  const t=_fSB(today), b=_fSB(_teamBaseArr(name,'bat',g.id)), hb=b.n>0, f3=_teamF3, B=_fB;
+  const pas=fb.pasOf(x=>x.half===our&&x.b===name), ends=pas.map(p=>p[p.length-1]), hits=ends.filter(x=>x.hit), ks=ends.filter(x=>x.k);
+  const xbh=hits.filter(x=>x.base>=2).length, good=[], next=[];
+  const G=x=>_fG(x), LC=x=>_fLoc(x), RS=c=>_fRes(c);
+  ends.forEach(x=>{ if(x.hit&&x.run){ const s=_fSit(x); good.push({s:6,t:B(`${x.inn}회 적시타`,`${x.inn}回にタイムリー`),e:B(`${s.ko}에서 ${_fJosa(G(x).ko,'을','를')} 쳐 ${_fJosa(RS(x.code).ko,'으로','로')} 득점을 만들었습니다.`,`${s.ja}から${G(x).ja}を打って${RS(x.code).ja}、得点につなげました。`)}); } });
+  if(t.h>=2) good.push({s:4+t.h,t:B(`안타 ${t.h}개`+(xbh?` · 장타 ${xbh}개`:''),`${t.h}安打`+(xbh?`（長打${xbh}本）`:'')),e:B(`${t.ab}타수 ${t.h}안타.`+(hb&&b.ab?` 평소 타율은 ${f3(b.ba)}입니다.`:''),`${t.ab}打数${t.h}安打。`+(hb&&b.ab?`普段の打率は${f3(b.ba)}です。`:''))});
+  const best=ends.filter(x=>x.ev).sort((a,c)=>c.ev-a.ev)[0];
+  if(best&&best.ev>=110) good.push({s:2+(best.ev-110)/8,t:B(`강한 타구 ${best.ev}km/h`,`強い打球 ${best.ev}km/h`),e:B(`${best.inn}회 ${LC(best).ko} ${_fJosa(G(best).ko,'을','를')} 받아쳤습니다(${RS(best.code).ko}).`+(hb&&b.avgEV?` 평소 평균 타구속도는 ${_fR0(b.avgEV)}km/h입니다.`:''),`${best.inn}回、${LC(best).ja}の${G(best).ja}を捉えました（${RS(best.code).ja}）。`+(hb&&b.avgEV?`普段の平均打球速度は${_fR0(b.avgEV)}km/hです。`:''))});
+  const long=pas.find(p=>p.length>=7&&p[p.length-1].hit);
+  if(long){ const two=long.findIndex(x=>x.strk===2), after=two>=0?long.length-1-two:0, e=long[long.length-1]; good.push({s:5,t:B(`${e.inn}회 ${long.length}구 승부 끝에 안타`,`${e.inn}回、${long.length}球粘ってヒット`),e:B(`2스트라이크 이후 ${after}구를 더 버텨 ${_fJosa(RS(e.code).ko,'을','를')} 만들었습니다.`,`2ストライクからさらに${after}球粘り、${RS(e.code).ja}にしました。`)}); }
+  if(t.k===0&&t.pa>=3) good.push({s:hb&&b.pa&&b.k/b.pa>=0.15?3:2,t:B('삼진 없음','三振なし'),e:B(`${t.pa}타석에서 삼진이 없었습니다.`+(hb&&b.pa?` 평소 삼진 비율은 ${_fPct(b.k,b.pa)}%입니다.`:''),`${t.pa}打席で三振がありませんでした。`+(hb&&b.pa?`普段の三振率は${_fPct(b.k,b.pa)}%です。`:''))});
+  if(t.sw>=5&&t.wh===0) good.push({s:3,t:B(`헛스윙 0 (스윙 ${t.sw}번)`,`空振り0（スイング${t.sw}回）`),e:B('휘두른 공을 전부 맞혔습니다.'+(hb&&b.sw?` 평소 헛스윙률은 ${_fR0(b.whPct)}%입니다.`:''),'振った球はすべて当てました。'+(hb&&b.sw?`普段の空振り率は${_fR0(b.whPct)}%です。`:''))});
+  if(hb&&b.outZ>=20&&t.outZ>=6&&b.chase-t.chase>=15) good.push({s:3.5,t:B('존 밖 공을 평소보다 잘 골랐음','ボール球を普段より見極めた'),e:B(`존 밖 공 ${t.outZ}개 중 스윙 ${t.ozSw}번(${_fR0(t.chase)}%). 평소는 ${_fR0(b.chase)}%입니다.`,`ボール球${t.outZ}球のうちスイング${t.ozSw}回（${_fR0(t.chase)}%）。普段は${_fR0(b.chase)}%です。`)});
+  if(t.ld>=2) good.push({s:2.5,t:B(`라인드라이브 타구 ${t.ld}개`,`ライナー性の打球${t.ld}本`),e:B(`발사각 10~25° 타구가 ${t.laN}개 중 ${t.ld}개였습니다.`,`打球${t.laN}本のうち${t.ld}本が打球角度10〜25°でした。`)});
+  const fpHits=pas.filter(p=>p.length===1&&p[0].hit).length;
+  if(fpHits>=2) good.push({s:3,t:B(`초구 공략 안타 ${fpHits}개`,`初球を打ってヒット${fpHits}本`),e:B('초구부터 노리는 공을 놓치지 않았습니다.','初球から狙い球を逃しませんでした。')});
+  const oneHit=hits.length===1&&!good.some(x=>x.s>=5)?hits[0]:null;
+  if(oneHit){ const pa=pas.find(p=>p[p.length-1]===oneHit), prevWh=pa.length>1&&pa[pa.length-2].sw&&!pa[pa.length-2].ev; good.push({s:2.2,t:B(`${oneHit.inn}회 ${RS(oneHit.code).ko}`,`${oneHit.inn}回に${RS(oneHit.code).ja}`),e:B(`${oneHit.ball}-${oneHit.strk}에서 ${LC(oneHit).ko} ${_fJosa(G(oneHit).ko,'을','를')} 쳐서 만들었습니다${prevWh?' (직전 공 헛스윙 뒤 바로 대응)':''}.`,`${oneHit.ball}-${oneHit.strk}から${LC(oneHit).ja}の${G(oneHit).ja}を打ちました${prevWh?'（直前の空振りのあとすぐに対応）':''}。`)}); }
+  if(!good.length){ if(best) good.push({s:1,t:B(`가장 강한 타구 ${best.ev}km/h`,`最も強い打球 ${best.ev}km/h`),e:B(`${best.inn}회 ${_fJosa(G(best).ko,'을','를')} 맞혔습니다(${RS(best.code).ko}).`,`${best.inn}回、${G(best).ja}を打ちました（${RS(best.code).ja}）。`)}); else good.push({s:0,t:B('이 경기는 인플레이 타구가 없었습니다','この試合はインプレーの打球がありませんでした'),e:B('타석별 기록에서 볼카운트 흐름을 확인해 보세요.','打席ごとの記録でカウントの流れを確認してみてください。')}); }
+  // 다음 경기 포인트
+  const kOut=ks.filter(x=>x.sw&&x.inZ===0), kLook=ks.filter(x=>x.look);
+  const grp={}; ks.filter(x=>x.sw).forEach(x=>{ const k=x.g+'|'+x.loc; (grp[k]=grp[k]||[]).push(x); });
+  const top=Object.values(grp).sort((a,c)=>c.length-a.length)[0]; let usedSame=false;
+  if(top&&top.length>=2){ usedSame=true; const x=top[0], inns=top.map(y=>y.inn).join('·'), innsJa=top.map(y=>y.inn).join('・'), allOut=top.every(y=>y.inZ===0), cnt=top.every(y=>y.ball===x.ball&&y.strk===x.strk)?`${x.ball}-${x.strk}`:null;
+    next.push({s:8+top.length,t:B(`${LC(x).ko} ${G(x).ko}에 헛스윙 삼진 ${top.length}번`,`${LC(x).ja}の${G(x).ja}で空振り三振${top.length}回`),e:B(`${inns}회 타석이 같은 공으로 끝났습니다${cnt?` (전부 ${cnt}에서)`:''}. ${allOut?`${top.length}개 모두 존 밖이었으니, 2스트라이크에서도 이 코스 ${G(x).ko}는 버리는 공으로 보세요.`:'2스트라이크에서 이 공이 다시 올 것을 준비하세요.'}`,`${innsJa}回の打席が同じ球で終わりました${cnt?`（すべて${cnt}から）`:''}。${allOut?`${top.length}球ともボール球だったので、2ストライクでもこのコースの${G(x).ja}は見送る球と考えましょう。`:'2ストライクでこの球がまた来ると準備しましょう。'}`)}); }
+  if(kOut.length>=2&&!(usedSame&&top.every(y=>y.inZ===0)&&top.length===kOut.length)) next.push({s:6+kOut.length,t:B(`삼진 ${ks.length}개 중 ${kOut.length}개가 존 밖 공 헛스윙`,`三振${ks.length}個のうち${kOut.length}個がボール球の空振り`),e:B(kOut.map(y=>`${y.inn}회 ${LC(y).ko} ${G(y).ko}`).join(', ')+'. 2스트라이크 이후 존을 좁혀서 보세요.',kOut.map(y=>`${y.inn}回 ${LC(y).ja}の${G(y).ja}`).join('、')+'。2ストライク後はゾーンを絞って見ましょう。')});
+  if(kLook.length>=2) next.push({s:6,t:B(`루킹 삼진 ${kLook.length}개`,`見逃し三振${kLook.length}個`),e:B('2스트라이크에서 존 안 공은 커트한다는 생각으로 대응하세요.','2ストライクではゾーン内の球はカットする意識で対応しましょう。')});
+  const swT=_fPct(t.sw,t.n), swB=_fPct(b.sw,b.n);
+  if(hb&&b.n>=60&&t.n>=8&&swT-swB>=25) next.push({s:5.5,t:B('스윙이 평소보다 많았음','普段よりスイングが多かった'),e:B(`본 공 ${t.n}개 중 ${t.sw}번 스윙(${swT}%). 평소는 ${swB}%입니다.`+(t.outZ?` 존 밖 공 스윙도 ${_fR0(t.chase)}%(평소 ${_fR0(b.chase)}%)였습니다.`:''),`${t.n}球のうち${t.sw}回スイング（${swT}%）。普段は${swB}%です。`+(t.outZ?`ボール球スイングも${_fR0(t.chase)}%（普段${_fR0(b.chase)}%）でした。`:''))});
+  else if(hb&&b.outZ>=20&&t.outZ>=5&&t.chase-b.chase>=20) next.push({s:(t.h>=2?3:5)+(t.chase-b.chase)/40,t:B(`존 밖 공 ${t.outZ}개 중 ${t.ozSw}개에 스윙`,`ボール球${t.outZ}球のうち${t.ozSw}球をスイング`),e:B(`이 경기 ${_fR0(t.chase)}%, 평소 ${_fR0(b.chase)}%입니다.${t.h>=2?' 결과는 좋았지만, 같은 공이 헛스윙이 되기 쉬운 코스입니다.':''}`,`この試合は${_fR0(t.chase)}%、普段は${_fR0(b.chase)}%です。${t.h>=2?'結果は出ましたが、空振りになりやすいコースです。':''}`)});
+  const p02=pas.filter(p=>p.some(x=>x.ball===0&&x.strk===2));
+  if(p02.length>=2){ const early=[]; p02.forEach(p=>p.forEach(x=>{ if(x.strk<2&&x.ball===0&&x.inZ===1&&!(x.sw&&x.ev)) early.push(x); })); const tk=early.filter(x=>!x.sw).length, wh=early.filter(x=>x.sw).length;
+    next.push({s:5,t:B(`0-2로 몰린 타석 ${p02.length}번`,`0-2に追い込まれた打席が${p02.length}回`),e:B(early.length?`그 타석들의 초구·2구에 존 안 공이 ${early.length}개 왔는데 ${wh===0?'모두 지켜봤습니다':tk===0?'모두 헛스윙했습니다':`${tk}개는 지켜보고 ${wh}개는 헛스윙했습니다`}. 존 안 공은 0-2가 되기 전에 승부를 보세요.`:'0-2가 되기 전에 승부할 공을 정해 두세요.',early.length?`その打席の初球・2球目にゾーン内の球が${early.length}球来ましたが、${wh===0?'すべて見送りました':tk===0?'すべて空振りでした':`${tk}球は見送り、${wh}球は空振りでした`}。ゾーン内の球は0-2になる前に勝負しましょう。`:'0-2になる前に勝負する球を決めておきましょう。')}); }
+  if(hb&&b.sw>=30&&t.sw>=6&&t.whPct-b.whPct>=25) next.push({s:usedSame?3:4.5,t:B(`헛스윙률 ${_fR0(t.whPct)}% (평소 ${_fR0(b.whPct)}%)`,`空振り率${_fR0(t.whPct)}%（普段${_fR0(b.whPct)}%）`),e:B(`스윙 ${t.sw}번 중 ${t.wh}번이 헛스윙이었습니다.`,`スイング${t.sw}回のうち${t.wh}回が空振りでした。`)});
+  if(t.fp.zTake>=3&&t.k>=2) next.push({s:5,t:B(`초구 스트라이크를 ${t.fp.zTake}번 지켜봄`,`初球のストライクを${t.fp.zTake}回見送り`),e:B(`${t.pa}타석 중 ${t.fp.zTake}타석을 0-1로 시작했습니다. 노리는 공이면 초구부터 치세요.`,`${t.pa}打席のうち${t.fp.zTake}打席が0-1からのスタートでした。狙い球なら初球から打ちましょう。`)});
+  const rispK=ks.filter(x=>x.r2||x.r3);
+  if(rispK.length>=2) next.push({s:4,t:B(`득점권 삼진 ${rispK.length}개`,`得点圏で三振${rispK.length}個`),e:B(`${rispK.map(y=>y.inn).join('·')}회, 주자가 2루나 3루에 있을 때 삼진이었습니다. 인플레이만 만들어도 득점 기회가 됩니다.`,`${rispK.map(y=>y.inn).join('・')}回、走者が二塁か三塁にいる場面での三振でした。インプレーにするだけでも得点のチャンスになります。`)});
+  if(t.laN>=3&&t.gb/t.laN>=0.75) next.push({s:t.h>=2?2.5:4,t:B(`타구 ${t.laN}개 중 ${t.gb}개가 땅볼`,`打球${t.laN}本のうち${t.gb}本がゴロ`),e:B('발사각 10° 미만 타구가 많았습니다.'+(hb&&b.laN>=10?` 평소 땅볼 비율은 ${_fPct(b.gb,b.laN)}%입니다.`:''),'打球角度10°未満の打球が多くなりました。'+(hb&&b.laN>=10?`普段のゴロ率は${_fPct(b.gb,b.laN)}%です。`:''))});
+  if(hb&&b.bip>=20&&t.bip>=3&&b.avgEV-t.avgEV>=12&&t.hh===0) next.push({s:3,t:B(`타구속도 평균 ${_fR0(t.avgEV)}km/h (평소 ${_fR0(b.avgEV)})`,`平均打球速度${_fR0(t.avgEV)}km/h（普段${_fR0(b.avgEV)}）`),e:B('정타가 적었습니다. 타이밍을 영상으로 확인해 보세요.','芯で捉えた打球が少なめでした。タイミングを映像で確認してみてください。')});
+  if(!next.length) next.push({s:0,none:true,t:B('이 경기는 짚을 점이 없습니다','この試合は特に指摘する点がありません'),e:B('같은 접근을 유지하세요.','同じアプローチを続けましょう。')});
+  good.sort((a,c)=>c.s-a.s); next.sort((a,c)=>c.s-a.s);
+  return {name,order,member:_teamIsMember(name),hand:(today[0]||{}).bZone,today:t,base:b,pas,good:good.slice(0,3),next:next.slice(0,3)};
+}
+function _teamFbPitcher(fb,p){
+  const a=p.today, z=p.base, hb=z.n>=60, pk=p.pk, B=_fB, ends=pk.filter(x=>x.paEnd), ks=ends.filter(x=>x.k), hs=ends.filter(x=>x.hit), bx=p.box, good=[], next=[];
+  const ip=_teamIP(bx.outs||0), mid=a.prec.middle||0, midP=_fPct(mid,a.inZ), zmidP=_fPct(z.prec.middle||0,z.inZ), kOutN=ks.filter(x=>x.sw&&x.inZ===0).length, kTypes=[...new Set(ks.map(x=>x.g))];
+  if((bx.outs||0)>=15||((bx.outs||0)>=9&&a.bb===0)) good.push({s:5+((bx.runs||0)<=1?2:0)+(a.bb===0?1:0),t:B(`${ip}이닝 ${bx.runs||0}실점`+(a.bb===0?', 볼넷 0':''),`${ip}回${bx.runs||0}失点`+(a.bb===0?'、四球0':'')),e:B(`타자 ${a.bf}명을 ${a.n}구로 상대했습니다(타자당 ${(a.n/Math.max(1,a.bf)).toFixed(1)}구). 초구 스트라이크는 ${a.fpN}타석 중 ${a.fpS}번이었습니다.`,`打者${a.bf}人を${a.n}球で抑えました（1人あたり${(a.n/Math.max(1,a.bf)).toFixed(1)}球）。初球ストライクは${a.fpN}打席中${a.fpS}回でした。`)});
+  if(a.outZ>=15&&(hb?a.chase-z.chase>=8:a.chase>=62)) good.push({s:4.5,t:B(`존 밖 공에 스윙 유도 ${_fR0(a.chase)}%`+(hb?` (평소 ${_fR0(z.chase)}%)`:''),`ボール球でスイングを誘った：${_fR0(a.chase)}%`+(hb?`（普段${_fR0(z.chase)}%）`:'')),e:B(`존 밖 ${a.outZ}개 중 ${a.ozSw}개에 스윙이 나왔습니다.`+(ks.length?` 삼진 ${ks.length}개 중 ${kOutN}개가 존 밖 공 헛스윙이었습니다.`:'')+(kTypes.length>=3?` 결정구도 ${kTypes.length}개 구종으로 나뉘었습니다.`:''),`ボール球${a.outZ}球のうち${a.ozSw}球でスイングを奪いました。`+(ks.length?`三振${ks.length}個のうち${kOutN}個がボール球の空振りでした。`:'')+(kTypes.length>=3?`決め球も${kTypes.length}球種に分かれました。`:''))});
+  if(a.inZ>=15&&(hb&&zmidP!=null?zmidP-midP>=4:midP<=8)) good.push({s:3.5,t:B(`한가운데 실투 ${mid}개`,`真ん中への失投${mid}球`),e:B(`존 안 ${a.inZ}개 중 ${midP}%.`+(hb&&zmidP!=null?` 평소는 ${zmidP}%입니다.`:''),`ゾーン内${a.inZ}球のうち${midP}%。`+(hb&&zmidP!=null?`普段は${zmidP}%です。`:''))});
+  if(ks.length>=6){ const kc={}; ks.forEach(x=>{ kc[x.g]=(kc[x.g]||0)+1; }); const lst=Object.entries(kc).sort((x,y)=>y[1]-x[1]); good.push({s:3+ks.length/4,t:B(`삼진 ${ks.length}개`,`奪三振${ks.length}個`),e:B('결정구: '+lst.map(([k,n])=>`${k} ${n}`).join(', ')+'.','決め球：'+lst.map(([k,n])=>`${TEAM_GJA[k]||k} ${n}`).join('、')+'。')}); }
+  if(hb&&z.sw>=60&&a.sw>=20&&a.whPct-z.whPct>=8) good.push({s:3,t:B(`헛스윙률 ${_fR0(a.whPct)}% (평소 ${_fR0(z.whPct)}%)`,`空振り率${_fR0(a.whPct)}%（普段${_fR0(z.whPct)}%）`),e:B(`스윙 ${a.sw}번 중 ${a.wh}번이 헛스윙이었습니다.`,`スイング${a.sw}回のうち${a.wh}回が空振りでした。`)});
+  if(!good.length) good.push({s:0,t:B(`초구 스트라이크 ${a.fpS}/${a.fpN}`,`初球ストライク ${a.fpS}/${a.fpN}`),e:B(`타자 ${a.bf}명을 ${a.n}구로 상대했습니다.`,`打者${a.bf}人に${a.n}球を投げました。`)});
+  const xb=hs.filter(x=>x.base>=2||x.res===4);
+  if(xb.length>=2){ const allFb=xb.every(x=>x.cls==='직구'), allBr=xb.every(x=>x.cls==='변화구'), side=w=>xb.every(x=>String(x.loc||'').indexOf(w)>=0), inS=side('몸쪽'), outS=side('바깥'), minEV=Math.min(...xb.map(x=>x.ev||0));
+    const whereKo=(inS?'몸쪽 ':outS?'바깥 ':'')+(allFb?'직구 계열':allBr?'변화구':''), whereJa=(inS?'内角の':outS?'外角の':'')+(allFb?'速球系':allBr?'変化球':'');
+    next.push({s:6+xb.length,t:B(whereKo?`장타 ${xb.length}개가 모두 ${whereKo}`:`장타 ${xb.length}개 허용`,whereJa?`長打${xb.length}本はすべて${whereJa}`:`長打${xb.length}本を許した`),e:B(xb.map(x=>`${x.inn}회 ${x.g}(${x.loc||'?'})`).join(', ')+'.'+(minEV>=110?` 모두 타구속도 ${minEV}km/h 이상이었습니다.`:''),xb.map(x=>`${x.inn}回 ${TEAM_GJA[x.g]||x.g}（${TEAM_LJA[x.loc]||x.loc||'?'}）`).join('、')+'。'+(minEV>=110?`すべて打球速度${minEV}km/h以上でした。`:''))}); }
+  const ahead=hs.filter(x=>x.strk===2&&x.ball<=1);
+  if(ahead.length>=1&&(ahead.some(x=>x.base>=2||x.run)||ahead.length>=3)){ const inZ=ahead.filter(x=>x.inZ===1).length; next.push({s:4.5+ahead.length/2,t:B(`유리한 카운트(0-2·1-2)에서 맞은 안타 ${ahead.length}개`,`有利なカウント（0-2・1-2）で打たれたヒット${ahead.length}本`),e:B(ahead.map(x=>`${x.inn}회 ${x.ball}-${x.strk} ${x.g}(${x.loc||'?'}) → ${TEAM_RKO[x.code]||x.code}`).join(', ')+'.'+(inZ?` 그중 ${inZ}개가 존 안 공이었습니다. 유리한 카운트에서는 존 밖 공을 먼저 쓰세요.`:''),ahead.map(x=>`${x.inn}回 ${x.ball}-${x.strk} ${TEAM_GJA[x.g]||x.g}（${TEAM_LJA[x.loc]||x.loc||'?'}）→ ${TEAM_RJA[x.code]||x.code}`).join('、')+'。'+(inZ?`うち${inZ}本がゾーン内の球でした。有利なカウントではボール球を先に使いましょう。`:''))}); }
+  if(a.inZ>=15&&hb&&zmidP!=null&&midP-zmidP>=5) next.push({s:4.5,t:B(`한가운데 실투 ${mid}개 (존 안의 ${midP}%, 평소 ${zmidP}%)`,`真ん中への失投${mid}球（ゾーン内の${midP}%、普段${zmidP}%）`),e:B('가운데로 몰린 공이 평소보다 많았습니다.','真ん中に集まった球が普段より多くなりました。')});
+  if(a.bb>=3) next.push({s:5+a.bb/2,t:B(`볼넷 ${a.bb}개`,`四球${a.bb}個`),e:B(`존 투구율 ${_fR0(a.zone)}%`+(hb?` (평소 ${_fR0(z.zone)}%)`:'')+`, 초구 스트라이크 ${a.fpS}/${a.fpN}.`,`ゾーン投球率${_fR0(a.zone)}%`+(hb?`（普段${_fR0(z.zone)}%）`:'')+`、初球ストライク ${a.fpS}/${a.fpN}。`)});
+  if(a.fpN>=12&&a.fps<50&&a.bb<3) next.push({s:4,t:B(`초구 스트라이크 ${a.fpS}/${a.fpN}`,`初球ストライク ${a.fpS}/${a.fpN}`),e:B('불리한 카운트로 시작한 타석이 많았습니다.'+(hb&&z.fps!=null?` 평소는 ${_fR0(z.fps)}%입니다.`:''),'不利なカウントから始まる打席が多くなりました。'+(hb&&z.fps!=null?`普段は${_fR0(z.fps)}%です。`:''))});
+  const fbs=pk.filter(x=>x.cls==='직구'), fsw=fbs.filter(x=>x.sw).length, fwh=fbs.filter(x=>x.sw&&!x.ev).length, fh=fbs.filter(x=>x.paEnd&&x.hit).length;
+  if(fsw>=15&&fwh/fsw<=0.15&&fh>=2) next.push({s:3,t:B(`직구 계열은 스윙 ${fsw}번 중 헛스윙 ${fwh}번`,`速球系はスイング${fsw}回で空振り${fwh}回`),e:B(`직구 계열이 전체의 ${_fPct(fbs.length,pk.length)}%였고 피안타 ${hs.length}개 중 ${fh}개가 여기서 나왔습니다. 맞혀 잡는 공으로 쓰되 몰리지 않게 하세요.`,`速球系は全体の${_fPct(fbs.length,pk.length)}%で、被安打${hs.length}本のうち${fh}本がここから出ました。打たせて取る球として使い、甘く入らないようにしましょう。`)});
+  const inn={}; pk.forEach(x=>{ inn[x.inn]=(inn[x.inn]||0)+1; }); const big=Object.entries(inn).sort((x,y)=>y[1]-x[1])[0];
+  if(big&&big[1]>=25) next.push({s:2.5,t:B(`${big[0]}회에 ${big[1]}구`,`${big[0]}回に${big[1]}球`),e:B('한 이닝 투구 수가 많았습니다.','1イニングの球数が多くなりました。')});
+  if(!next.length) next.push({s:0,none:true,t:B('이 경기는 짚을 점이 없습니다','この試合は特に指摘する点がありません'),e:B('같은 접근을 유지하세요.','同じアプローチを続けましょう。')});
+  good.sort((x,y)=>y.s-x.s); next.sort((x,y)=>y.s-x.s);
+  return {good:good.slice(0,3),next:next.slice(0,3)};
+}
+function _teamFbTeam(fb){
+  const FB=fb.batters, sum=f=>FB.reduce((s,x)=>s+(f(x)||0),0), B=_fB, f3=_teamF3, our=fb.our;
+  const T={ab:sum(f=>f.today.ab),h:sum(f=>f.today.h),k:sum(f=>f.today.k),pa:sum(f=>f.today.pa),n:sum(f=>f.today.n),sw:sum(f=>f.today.sw),wh:sum(f=>f.today.wh),outZ:sum(f=>f.today.outZ),ozSw:sum(f=>f.today.ozSw),bip:sum(f=>f.today.bip),evSum:sum(f=>f.today.bip*(f.today.avgEV||0)),hh:sum(f=>f.today.hh)};
+  const TB={ab:sum(f=>f.base.ab),h:sum(f=>f.base.h),k:sum(f=>f.base.k),pa:sum(f=>f.base.pa),n:sum(f=>f.base.n),sw:sum(f=>f.base.sw),wh:sum(f=>f.base.wh),outZ:sum(f=>f.base.outZ),ozSw:sum(f=>f.base.ozSw),bip:sum(f=>f.base.bip),evSum:sum(f=>f.base.bip*(f.base.avgEV||0)),hh:sum(f=>f.base.hh)};
+  const hb=TB.pa>=50, ends=fb.P.filter(x=>x.half===our&&x.paEnd), pas=fb.pasOf(x=>x.half===our);
+  const risp=ends.filter(x=>x.r2||x.r3), RISP={pa:risp.length,h:risp.filter(x=>x.hit).length,k:risp.filter(x=>x.k).length};
+  const xbh=ends.filter(x=>x.hit&&(x.base>=2||x.res===4)).length, twoS=pas.filter(p=>p.some(x=>x.strk===2)), TWO={pa:twoS.length,h:twoS.filter(p=>p[p.length-1].hit).length,k:twoS.filter(p=>p[p.length-1].k).length};
+  const hitsEarly=ends.filter(x=>x.hit&&(x.ball+x.strk)<=1).length, hitsFB=ends.filter(x=>x.hit&&x.cls==='직구').length;
+  const ourK=ends.filter(x=>x.k), kOut=ourK.filter(x=>x.sw&&x.inZ===0), kOutBrk=kOut.filter(x=>x.cls==='변화구').length, kOutFb=kOut.filter(x=>x.cls==='직구').length;
+  const chT=_fPct(T.ozSw,T.outZ), chB=_fPct(TB.ozSw,TB.outZ), whT=_fPct(T.wh,T.sw), whB=_fPct(TB.wh,TB.sw);
+  Object.assign(fb,{T,TB,RISP,TWO,xbh,hitsEarly,hitsFB,kOut,kOutBrk,kOutFb,chT,chB,whT,whB,teamHasBase:hb});
+  const good=[], next=[], ace=fb.pitchers[0], op=fb.oppPitchers[0];
+  if(T.h>=6) good.push({s:4+T.h/3,t:B(`안타 ${T.h}개`+(xbh?`, 그중 장타 ${xbh}개`:''),`${T.h}安打`+(xbh?`、うち長打${xbh}本`:'')),e:B(`${T.ab}타수 ${T.h}안타(${f3(T.h/T.ab)}).`+(hb?` 타자 ${FB.length}명의 평소 합산 타율은 ${f3(TB.h/TB.ab)}입니다.`:'')+` 안타 ${T.h}개 중 ${hitsEarly}개가 2구 이내, ${hitsFB}개가 직구 계열이었습니다.`,`${T.ab}打数${T.h}安打（${f3(T.h/T.ab)}）。`+(hb?`打者${FB.length}人の普段の合算打率は${f3(TB.h/TB.ab)}です。`:'')+`${T.h}安打のうち${hitsEarly}本が2球以内、${hitsFB}本が速球系でした。`)});
+  if(ace&&ace.good[0]&&ace.good[0].s>=5){ const a=ace.today; good.push({s:ace.good[0].s,t:B(`${ace.name} ${ace.good[0].t.ko}`,`${ace.name} ${ace.good[0].t.ja}`),e:B(`${a.n}구로 타자 ${a.bf}명을 상대해 피안타 ${a.h}, 삼진 ${a.k}.`+(a.outZ>=15?` 존 밖 공에 스윙을 ${_fR0(a.chase)}% 끌어냈습니다`+(ace.base.n>=60?`(평소 ${_fR0(ace.base.chase)}%).`:'.'):''),`${a.n}球で打者${a.bf}人と対戦し、被安打${a.h}、奪三振${a.k}。`+(a.outZ>=15?`ボール球で${_fR0(a.chase)}%スイングさせました`+(ace.base.n>=60?`（普段${_fR0(ace.base.chase)}%）。`:'。'):''))}); }
+  const rh=ends.filter(x=>x.hit&&x.run);
+  if(rh.length) good.push({s:3+rh.length,t:B(`적시타 ${rh.length}개`,`タイムリー${rh.length}本`),e:B(rh.map(x=>`${x.inn}회 ${x.b}`).join(', ')+`. 이 안타들로 ${rh.reduce((s,x)=>s+x.run,0)}점을 냈습니다.`,rh.map(x=>`${x.inn}回 ${x.b}`).join('、')+`。これらのヒットで${rh.reduce((s,x)=>s+x.run,0)}点を取りました。`)});
+  if(T.pa>=20&&T.k/T.pa<=0.12) good.push({s:3,t:B(`삼진 ${T.k}개 (타석의 ${_fPct(T.k,T.pa)}%)`,`三振${T.k}個（打席の${_fPct(T.k,T.pa)}%）`),e:B('대부분의 타석을 인플레이로 끝냈습니다.'+(hb?` 평소는 ${_fPct(TB.k,TB.pa)}%입니다.`:''),'ほとんどの打席をインプレーで終えました。'+(hb?`普段は${_fPct(TB.k,TB.pa)}%です。`:''))});
+  if(hb&&T.outZ>=20&&chB-chT>=8) good.push({s:3,t:B(`존 밖 공 스윙 ${chT}% (평소 ${chB}%)`,`ボール球スイング${chT}%（普段${chB}%）`),e:B('존 밖 공을 평소보다 잘 골랐습니다.','ボール球を普段より見極めました。')});
+  if(!good.length) good.push({s:0,t:B(`안타 ${T.h}개`,`${T.h}安打`),e:B(`${T.ab}타수 ${T.h}안타.`,`${T.ab}打数${T.h}安打。`)});
+  if(RISP.pa>=4&&RISP.k>=2&&RISP.k>=RISP.h) next.push({s:6+RISP.k/2,t:B(`득점권 ${RISP.pa}타석에서 삼진 ${RISP.k}개`,`得点圏${RISP.pa}打席で三振${RISP.k}個`),e:B(`득점권 안타는 ${RISP.h}개였습니다.`+(T.h>=8&&fb.us<=T.h/3?` 안타 ${T.h}개에 ${fb.us}득점으로 끝난 이유입니다.`:''),`得点圏でのヒットは${RISP.h}本でした。`+(T.h>=8&&fb.us<=T.h/3?`${T.h}安打で${fb.us}得点に終わった理由です。`:''))});
+  if(TWO.pa>=6&&TWO.k/TWO.pa>=0.5) next.push({s:5+TWO.k/4,t:B(`2스트라이크 이후 ${TWO.pa}타석: 안타 ${TWO.h}, 삼진 ${TWO.k}`,`2ストライク後の${TWO.pa}打席：${TWO.h}安打、${TWO.k}三振`),e:B(`삼진 ${T.k}개 중 ${kOut.length}개가 존 밖 공 헛스윙이었습니다(변화구 ${kOutBrk}, 직구 ${kOutFb}).`,`三振${T.k}個のうち${kOut.length}個がボール球の空振りでした（変化球${kOutBrk}、速球${kOutFb}）。`)});
+  if(hb&&T.outZ>=20&&chT-chB>=10) next.push({s:4+(chT-chB)/10,t:B(`존 밖 공 스윙 ${chT}% (평소 ${chB}%)`,`ボール球スイング${chT}%（普段${chB}%）`),e:B(`존 밖 공 ${T.outZ}개 중 ${T.ozSw}개에 스윙이 나왔습니다.`+(op&&op.today.fpN>=10&&op.today.fps>=70?` 상대 투수가 초구를 ${op.today.fpN}타석 중 ${op.today.fpS}번 스트라이크로 잡아 불리한 카운트가 많았습니다.`:''),`ボール球${T.outZ}球のうち${T.ozSw}球をスイングしました。`+(op&&op.today.fpN>=10&&op.today.fps>=70?`相手投手は初球を${op.today.fpN}打席中${op.today.fpS}回ストライクにし、不利なカウントが多くなりました。`:''))});
+  if(hb&&T.sw>=30&&whT-whB>=10) next.push({s:3.5+(whT-whB)/10,t:B(`헛스윙률 ${whT}% (평소 ${whB}%)`,`空振り率${whT}%（普段${whB}%）`),e:B(`스윙 ${T.sw}번 중 ${T.wh}번이 헛스윙이었습니다.`,`スイング${T.sw}回のうち${T.wh}回が空振りでした。`)});
+  if(T.pa>=20&&T.k/T.pa>=0.3&&!next.some(x=>/2스트라이크/.test(x.t.ko))) next.push({s:4.5,t:B(`삼진 ${T.k}개 (타석의 ${_fPct(T.k,T.pa)}%)`,`三振${T.k}個（打席の${_fPct(T.k,T.pa)}%）`),e:B(hb?`평소는 ${_fPct(TB.k,TB.pa)}%입니다.`:'삼진으로 끝난 타석이 많았습니다.',hb?`普段は${_fPct(TB.k,TB.pa)}%です。`:'三振で終わる打席が多くなりました。')});
+  if(ace&&ace.next[0]&&!ace.next[0].none&&ace.next[0].s>=6) next.push({s:ace.next[0].s-1,t:B(`${ace.name}: ${ace.next[0].t.ko}`,`${ace.name}：${ace.next[0].t.ja}`),e:ace.next[0].e});
+  if(!next.length) next.push({s:0,none:true,t:B('이 경기는 짚을 점이 없습니다','この試合は特に指摘する点がありません'),e:B('같은 접근을 유지하세요.','同じアプローチを続けましょう。')});
+  good.sort((x,y)=>y.s-x.s); next.sort((x,y)=>y.s-x.s); fb.good=good.slice(0,3); fb.next=next.slice(0,3);
+  // 상대 투수 정리
+  if(op){ const o=op.today, ob=op.base, L=[], R=[];
+    if(o.fpN>=10) L.push({t:B(`초구 스트라이크 ${o.fpS}/${o.fpN}`,`初球ストライク ${o.fpS}/${o.fpN}`),e:B((o.fps>=75?'거의 모든 타석을 0-1로 시작했습니다.':o.fps<=50?'초구는 볼이 많았습니다.':'초구 스트라이크 비율은 보통이었습니다.')+(ob.fpN>=30?` 평소 초구 스트라이크 비율은 ${_fR0(ob.fps)}%입니다.`:''),(o.fps>=75?'ほぼすべての打席が0-1から始まりました。':o.fps<=50?'初球はボールが多めでした。':'初球ストライク率は普通でした。')+(ob.fpN>=30?`普段の初球ストライク率は${_fR0(ob.fps)}%です。`:''))});
+    if(T.h>=3||T.k>=3) L.push({t:B(T.h?`안타 ${T.h}개 중 ${hitsFB}개가 직구 계열`:`삼진 ${T.k}개`,T.h?`${T.h}安打のうち${hitsFB}本が速球系`:`三振${T.k}個`),e:B(`삼진 ${T.k}개 중 ${kOut.length}개가 존 밖 공 헛스윙이었습니다(변화구 ${kOutBrk}, 직구 ${kOutFb}).`,`三振${T.k}個のうち${kOut.length}個がボール球の空振りでした（変化球${kOutBrk}、速球${kOutFb}）。`)});
+    const topMix=Object.entries(o.mix).sort((x,y)=>y[1].n-x[1].n)[0];
+    if(T.h>=4&&hitsEarly/T.h>=0.5) R.push({t:B('다음에 만나면: 이른 카운트를 노린다','次に対戦するとき：早いカウントを狙う'),e:B(`안타 ${T.h}개 중 ${hitsEarly}개가 초구나 2구째였습니다.`+(kOutBrk>=2?' 2스트라이크가 되면 존 밖으로 빠지는 변화구는 버리고 존 안 공만 커트합니다.':''),`${T.h}安打のうち${hitsEarly}本が初球か2球目でした。`+(kOutBrk>=2?'2ストライクになったらボールゾーンに逃げる変化球は見送り、ゾーン内の球だけカットします。':''))});
+    else if(kOut.length>=3) R.push({t:B('다음에 만나면: 2스트라이크 이후 존을 좁힌다','次に対戦するとき：2ストライク後はゾーンを絞る'),e:B(`삼진 ${T.k}개 중 ${kOut.length}개가 존 밖 공이었습니다.`,`三振${T.k}個のうち${kOut.length}個がボール球でした。`)});
+    else if(topMix) R.push({t:B(`다음에 만나면: ${topMix[0]}(${_fPct(topMix[1].n,o.n)}%)부터 준비`,`次に対戦するとき：${TEAM_GJA[topMix[0]]||topMix[0]}（${_fPct(topMix[1].n,o.n)}%）から準備`),e:B('가장 많이 던진 구종입니다.','最も多く投げた球種です。')});
+    fb.oppL=L; fb.oppR=R; }
+}
+
+// ── 경기 피드백 화면 (경기 / 타자 / 투수)
+function _teamFbList(items,dark){ const lg=_teamState().lang; return `<div class="zw-fb">`+items.map((x,i)=>`<div class="zw-fbi"><div class="zw-fbn${dark?' d':''}">${i+1}</div><div><div class="zw-fbt">${_esc(x.t[lg]||x.t.ko)}</div><div class="zw-fbe">${_esc(x.e[lg]||x.e.ko)}</div></div></div>`).join('')+`</div>`; }
+function _teamCmpRow(label,today,base,count,small,hasBase,va,vb){ const al=_teamState()._cmpA||_fL(_fB('이 경기','この試合')); const tw=Math.max(0,Math.min(100,today||0)), bw=Math.max(0,Math.min(100,base||0));
+  return `<div class="zw-cmp"><div class="zw-cmph"><div style="font-weight:700">${_esc(label)}${small?` <span class="zw-pill">${_fL(_fB('표본 적음','サンプル少'))}</span>`:''}</div><div class="zw-mut" style="font-size:14px"><b style="color:#171717">${al} ${va||((today==null?'-':today)+'%')}</b> ${_esc(count||'')}${hasBase?` · ${_fL(_fB('평소','普段'))} ${vb||((base==null?'-':base)+'%')}`:''}</div></div><div class="zw-bar"><i style="width:${tw}%"></i>${hasBase&&base!=null?`<b style="left:calc(${bw}% - 2px)"></b>`:''}</div></div>`; }
+function _teamBaseSel(){ const T=_teamState(), m=T.baseMode||'lgteam', o=[['lgteam',_fB('리그전 + 팀 경기','リーグ戦＋チーム')],['team',_fB('팀 경기만','チームの試合のみ')],['all',_fB('전체(스크림 포함)','全試合（スクリム含む）')]];
+  return `<div role="group" aria-label="${_fL(_fB('평소 기준','普段の基準'))}" class="zw-seg"><span class="zw-mut" style="font-weight:700">${_fL(_fB('평소 기준','普段の基準'))}</span>`+o.map(([k,t])=>`<button type="button" aria-pressed="${m===k}" class="${m===k?'on':''}" onclick="_teamSetBase('${k}')">${_fL(t)}</button>`).join('')+`</div>`; }
+function _teamBaseNote(n,unit){ const T=_teamState(), m=T.baseMode||'lgteam', nm={lgteam:_fB('리그전 + 팀 경기','リーグ戦＋チームの試合'),team:_fB('팀 경기','チームの試合'),all:_fB('전체 경기','全試合')}[m];
+  if(!T.generalDone&&m!=='team') return _fL(_fB('평소 기록을 불러오는 중입니다. 잠시 뒤 자동으로 채워집니다.','普段の記録を読み込んでいます。まもなく自動で表示されます。'));
+  return n>0?_fL(_fB(`지금 기준: ${nm.ko} 누적 ${n.toLocaleString()}${unit.ko}, 이 경기 제외.`,`現在の基準：${nm.ja}の累計${n.toLocaleString()}${unit.ja}、この試合を除く。`)):_fL(_fB(`지금 기준(${nm.ko})에는 이 경기 말고 기록이 없어 비교를 생략합니다.`,`現在の基準（${nm.ja}）にはこの試合以外の記録がないため、比較を省略します。`)); }
+function _teamVideoUrl(fb,t){ const v=fb.e.video; if(!v) return ''; try{ const u=new URL(v); if(u.protocol!=='https:'&&u.protocol!=='http:') return ''; if(t!=null&&/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(u.hostname)){ const s=Math.max(0,Math.round(_teamParseTime(fb.e.videoStart)+(t-fb.firstT)-5)); u.searchParams.set('t',s+'s'); } return u.toString(); }catch(e){ return ''; } }
+function _teamHand(h,bat){ return _fL(bat?(h==='L'?_fB('좌타','左打ち'):_fB('우타','右打ち')):(h==='L'?_fB('좌투','左投げ'):_fB('우투','右投げ'))); }
+function _teamFbGame(){ const T=_teamState(); const g=_teamGames().find(x=>x.name===T.gname); return (g&&_teamOurHalf(g)!=null)?g:null; }
+function _teamGameTitle(fb){ return (fb.date?(+fb.date.slice(5,7))+'/'+(+fb.date.slice(8,10))+' ':'')+'vs '+fb.opp; }
+function _teamFbHero(fb){
+  const T=_teamState(), [n1,n2]=_teamNameParts(), sc=fb.sc, inns=sc.innings||[], our=fb.our, rA=sc.runsA||{}, rB=sc.runsB||{};
+  const lastOur=Math.max(0,...fb.P.filter(x=>x.half===our).map(x=>x.inn)), lastOpp=Math.max(0,...fb.P.filter(x=>x.half!==our).map(x=>x.inn));
+  const row=(half,isUs)=>inns.map(i=>`<td>${i>(isUs?lastOur:lastOpp)?'–':((half===1?rA:rB)[i]??0)}</td>`).join('');
+  const usRow=`<tr><th scope="row" style="text-align:left;padding-left:14px;font-weight:800;color:#ffcf00">${_esc(T.cfg.name)}</th>${row(our,true)}<td style="font-weight:800;color:#ffcf00">${fb.us}</td><td>${fb.hUs}</td></tr>`;
+  const opRow=`<tr><th scope="row" style="text-align:left;padding-left:14px;font-weight:700">${_esc(fb.opp)}</th>${row(our===1?0:1,false)}<td style="font-weight:800">${fb.them}</td><td>${fb.hThem}</td></tr>`;
+  const res=fb.us>fb.them?'w':fb.us<fb.them?'l':'d', v=_teamVideoUrl(fb,null), ace=fb.pitchers[0];
+  const sub=[fb.date,our===0?_fL(_fB('홈(말 공격)','ホーム（後攻）')):_fL(_fB('원정(초 공격)','ビジター（先攻）')),_fL(_fB(`${inns.length}이닝`,`${inns.length}回`)),_fL(_fB(`${fb.P.length}구`,`${fb.P.length}球`)),ace?_fL(_fB(`선발 ${ace.name}`,`先発 ${ace.name}`)):''].filter(Boolean).join(' · ');
+  return `<section class="zw-hero" style="flex-direction:column;align-items:stretch;gap:18px;padding:24px 26px 22px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><div class="zw-slogan" style="font-size:17px">MATCH REPORT</div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="zw-tag ${res==='w'?'':res}">${_tt(res==='w'?'win':res==='l'?'lose':'draw')}</span>${v?`<a class="zw-btn" style="min-height:36px" href="${_esc(v)}" target="_blank" rel="noopener">${_fL(_fB('경기 영상','試合映像'))}</a>`:''}<button class="zw-btn line" style="min-height:36px" onclick="_teamOpenReport('${_esc(fb.g.id)}')">${_fL(_fB('분석기 경기 리포트','分析ツールの試合レポート'))}</button></div></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 34px">
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:1 1 220px;text-align:right"><div class="zw-hero-t" style="font-size:34px;line-height:1">${_esc(n1)}${n2?` <b>${_esc(n2)}</b>`:''}</div><div style="font-size:13px;color:#d1d1d1">${_fL(_fB(`우리 팀 · ${fb.hUs}안타`,`自チーム · ${fb.hUs}安打`))}</div></div>
+<div class="zw-num" style="font-size:84px;line-height:.9;white-space:nowrap">${fb.us} <span style="color:#ffcf00">:</span> ${fb.them}</div>
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1 1 220px"><div class="zw-hero-t" style="font-size:34px;line-height:1">${_esc(fb.opp)}</div><div style="font-size:13px;color:#d1d1d1">${_fL(_fB(`상대 팀 · ${fb.hThem}안타`,`相手チーム · ${fb.hThem}安打`))}</div></div></div>
+<div style="font-size:13px;color:#d1d1d1;text-align:center">${_esc(sub)}</div>
+<div class="zw-scroll"><table class="zw-d" style="min-width:560px"><thead><tr><th scope="col" style="text-align:left;padding-left:14px">${_fL(_fB('팀','チーム'))}</th>${inns.map(i=>`<th scope="col">${i}</th>`).join('')}<th scope="col">R</th><th scope="col">H</th></tr></thead><tbody>${our===1?usRow+opRow:opRow+usRow}</tbody></table></div></section>`;
+}
+function _teamGamePage(){
+  const g=_teamFbGame(); if(!g) return `<section class="zw-card"><div>${_tt('no_games')}</div><div><button class="zw-btn dark" onclick="_teamGo('schedule')">${_tt('menu_schedule')}</button></div></section>`;
+  const fb=_teamFb(g), T=fb.T, TB=fb.TB, hb=fb.teamHasBase, f3=_teamF3, RISP=fb.RISP, L=_fL, B=_fB;
+  const usual=(ko,ja)=>hb?L(B(ko,ja)):'';
+  const tiles=`<div class="zw-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">`
+   +_teamTile(L(B('팀 타율','チーム打率')),f3(T.ab?T.h/T.ab:0),L(B(`${T.ab}타수 ${T.h}안타`,`${T.ab}打数${T.h}安打`)),usual(`평소 ${f3(TB.h/TB.ab)}`,`普段 ${f3(TB.h/TB.ab)}`))
+   +_teamTile(L(B('삼진','三振')),String(T.k),L(B(`타석의 ${_fPct(T.k,T.pa)}%`,`打席の${_fPct(T.k,T.pa)}%`)),usual(`평소 ${_fPct(TB.k,TB.pa)}%`,`普段 ${_fPct(TB.k,TB.pa)}%`))
+   +_teamTile(L(B('득점권','得点圏')),`${RISP.h}/${RISP.pa}`,L(B(`안타 ${RISP.h} · 삼진 ${RISP.k}`,`${RISP.h}安打 · ${RISP.k}三振`)),L(B('주자 2루 또는 3루','走者二塁または三塁')))
+   +_teamTile(L(B('존 밖 스윙률','ボール球スイング率')),(fb.chT==null?'-':fb.chT+'%'),L(B(`${T.outZ}개 중 ${T.ozSw}개`,`${T.outZ}球中${T.ozSw}球`)),usual(`평소 ${fb.chB}%`,`普段 ${fb.chB}%`))
+   +_teamTile(L(B('헛스윙률','空振り率')),(fb.whT==null?'-':fb.whT+'%'),L(B(`스윙 ${T.sw}번 중 ${T.wh}번`,`スイング${T.sw}回中${T.wh}回`)),usual(`평소 ${fb.whB}%`,`普段 ${fb.whB}%`))
+   +_teamTile(L(B('평균 타구속도','平均打球速度')),T.bip?String(_fR0(T.evSum/T.bip)):'-',L(B(`타구 ${T.bip}개`,`打球${T.bip}本`)),usual(`평소 ${_fR0(TB.evSum/Math.max(1,TB.bip))}km/h`,`普段 ${_fR0(TB.evSum/Math.max(1,TB.bip))}km/h`),'km/h')+`</div>`;
+  const lg=_teamState().lang, gn=_esc(g.name).replace(/'/g,'&#39;');
+  const rows=fb.batters.map(f=>{ const t=f.today, b=f.base; const ch=t.outZ>=1?`${_fR0(t.chase)}% <span class="zw-mut">(${t.ozSw}/${t.outZ})</span>${b.outZ>=20?`<div class="zw-mut" style="font-size:12px">${L(B('평소','普段'))} ${_fR0(b.chase)}%</div>`:''}`:'-';
+    return `<tr><td class="zw-num" style="font-size:20px">${f.order}</td><th scope="row" style="white-space:normal"><button class="zw-link" onclick="_teamGo('batter','${gn}','${_esc(f.name).replace(/'/g,'&#39;')}')">${_esc(f.name)}</button>${f.member?'':` <span class="zw-pill">${_tt('guest')}</span>`}<div class="zw-mut" style="font-size:12px;font-weight:400">${_teamHand(f.hand,true)}</div></th><td><b>${L(B(`${t.ab}타수 ${t.h}안타`,`${t.ab}打数${t.h}安打`))}</b><div class="zw-mut" style="font-size:12px">${L(B(`삼진 ${t.k}`,`三振${t.k}`))}</div></td><td>${ch}</td><td style="white-space:normal">${_esc(f.good[0].t[lg])}</td><td style="white-space:normal;font-weight:700">${_esc(f.next[0].t[lg])}</td></tr>`; }).join('');
+  const batTable=`<div class="zw-scroll"><table class="zw-t" style="min-width:760px"><thead><tr><th scope="col" style="width:6%">${L(B('타순','打順'))}</th><th scope="col" style="width:18%">${L(B('선수','選手'))}</th><th scope="col" style="width:13%">${L(B('이 경기','この試合'))}</th><th scope="col" style="width:13%">${L(B('존 밖 스윙','ボール球スイング'))}</th><th scope="col" style="width:22%">${L(B('좋았던 점','良かった点'))}</th><th scope="col" style="width:28%">${L(B('다음 경기 포인트','次の試合で意識すること'))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const pitCards=fb.pitchers.map(p=>{ const a=p.today, bx=p.box; return `<div style="display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid #e1e1e1"><div style="display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between"><div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline"><span style="font-size:20px;font-weight:800">${_esc(p.name)}</span><span style="font-size:15px;font-weight:700">${L(B(`${_teamIP(bx.outs||0)}이닝 ${a.n}구 · 피안타 ${a.h} · ${bx.runs||0}실점 · 삼진 ${a.k} · 볼넷 ${a.bb}`,`${_teamIP(bx.outs||0)}回 ${a.n}球 · 被安打${a.h} · ${bx.runs||0}失点 · 奪三振${a.k} · 四球${a.bb}`))}</span></div><button class="zw-btn" onclick="_teamGo('pitcher','${gn}','${_esc(p.name).replace(/'/g,'&#39;')}')">${L(B('투수 피드백 보기','投手フィードバックを見る'))}</button></div><div class="zw-two">${_teamFbList(p.good.slice(0,1),false)}${_teamFbList(p.next.slice(0,1),true)}</div></div>`; }).join('');
+  let oppCard=''; const op=fb.oppPitchers[0];
+  if(op){ const o=op.today, bx=op.box; const mixRows=Object.entries(o.mix).sort((x,y)=>y[1].n-x[1].n).filter(([k,m])=>m.n>=3).map(([k,m])=>`<tr><th scope="row">${_esc(_fGN(k))}</th><td>${m.n} <span class="zw-mut">(${_fPct(m.n,o.n)}%)</span></td><td>${m.spd?_fR0(m.spd)+' km/h':'-'}</td><td>${m.loc?_fPct(m.inZ,m.loc)+'%':'-'}</td><td>${m.sw?`${m.wh}/${m.sw}`:'-'}</td><td>${m.h}</td><td>${m.k}</td></tr>`).join('');
+    oppCard=`<section class="zw-card">${_teamH2('OPPONENT',L(B('상대 투수 정리','相手投手のまとめ')))}<div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline"><span style="font-size:20px;font-weight:800">${_esc(op.name)}</span><span style="font-size:15px;font-weight:700">${L(B(`${_teamIP(bx.outs||0)}이닝 ${o.n}구 · 피안타 ${o.h} · ${bx.runs||0}실점 · 삼진 ${o.k} · 볼넷 ${o.bb}`,`${_teamIP(bx.outs||0)}回 ${o.n}球 · 被安打${o.h} · ${bx.runs||0}失点 · 奪三振${o.k} · 四球${o.bb}`))}</span><span class="zw-mut">${_teamHand(op.hand,false)}</span></div><div class="zw-two">${_teamFbList(fb.oppL||[],false)}${_teamFbList(fb.oppR||[],true)}</div><div class="zw-scroll"><table class="zw-t" style="min-width:640px"><thead><tr><th scope="col">${L(B('구종','球種'))}</th><th scope="col">${L(B('구 수','球数'))}</th><th scope="col">${L(B('평균 구속','平均球速'))}</th><th scope="col">${L(B('존 안','ゾーン内'))}</th><th scope="col">${L(B('헛스윙/스윙','空振り/スイング'))}</th><th scope="col">${L(B('안타','安打'))}</th><th scope="col">${L(B('삼진','三振'))}</th></tr></thead><tbody>${mixRows}</tbody></table></div></section>`; }
+  return `<button class="zw-back" onclick="_teamGo('schedule')">← ${_tt('menu_schedule')}</button>${_teamFbHero(fb)}
+<div class="zw-two c">${`<section class="zw-card">${_teamH2('GOOD',L(B('좋았던 점','良かった点')))}${_teamFbList(fb.good,false)}</section>`}${`<section class="zw-card">${_teamH2('NEXT',L(B('다음 경기 포인트','次の試合で意識すること')))}${_teamFbList(fb.next,true)}</section>`}</div>
+${tiles}
+<section class="zw-card">${_teamH2('BATTING',L(B('타자별 피드백','打者ごとのフィードバック')),`<div class="zw-mut">${L(B('이름을 누르면 타석별 기록으로 이동','名前を押すと打席ごとの記録へ'))}</div>`)}${batTable}<div class="zw-note">${_teamBaseNote(TB.n,B('구','球'))}</div></section>
+<section class="zw-card">${_teamH2('PITCHING',L(B('투수','投手')),_teamBaseSel())}${pitCards}</section>
+${_teamRVCard(fb)}${_teamDefCard(fb)}${oppCard}`;
+}
+const TEAM_KIND={play:{fill:'#ffcf00',stroke:'#171717',text:'#101010',t:_fB('인플레이','インプレー')},foul:{fill:'#ffffff',stroke:'#171717',text:'#171717',dash:1,t:_fB('파울','ファウル')},whiff:{fill:'#171717',stroke:'#171717',text:'#ffffff',t:_fB('헛스윙','空振り')},called:{fill:'#7a7a7a',stroke:'#7a7a7a',text:'#ffffff',t:_fB('스트라이크(지켜봄)','見逃しストライク')},ball:{fill:'#ffffff',stroke:'#8f8f8f',text:'#171717',t:_fB('볼','ボール')}};
+function _teamZoneSvg(pa,hand){ const W=150,H=150,cx=75,cy=75,u=27, cl=v=>Math.max(-2.3,Math.min(2.3,v));
+  const dots=pa.map((x,i)=>{ if(x.zx==null||x.zy==null) return ''; const k=TEAM_KIND[_fKind(x)], X=(cx+cl(x.zx)*u).toFixed(1), Y=(cy-cl(x.zy)*u).toFixed(1); return `<circle cx="${X}" cy="${Y}" r="9" fill="${k.fill}" stroke="${k.stroke}" stroke-width="1.5"${k.dash?' stroke-dasharray="3 2"':''}></circle><text x="${X}" y="${(+Y+3.6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${k.text}">${i+1}</text>`; }).join('');
+  const bx=hand==='L'?6:W-11;   // 투수 시점: 우타자는 오른쪽, 좌타자는 왼쪽에 섬
+  return `<svg role="img" aria-label="${_fL(_fB('투구 위치 (투수 시점)','投球位置（投手視点）'))}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="flex:0 0 auto;background:#f7f7f7;border:1px solid #e1e1e1;border-radius:10px"><rect x="${bx}" y="${cy-u-8}" width="5" height="${2*u+16}" rx="2.5" fill="#bdbdbd"></rect><rect x="${cx-u}" y="${cy-u}" width="${2*u}" height="${2*u}" fill="#ffffff" stroke="#171717" stroke-width="1.5"></rect>${dots}</svg>`; }
+function _teamPaCard(fb,pa,hand,i){ const L=_fL,B=_fB, e=pa[pa.length-1], f=pa[0], kd=e.k?(e.look?L(B('루킹 삼진','見逃し三振')):L(B('헛스윙 삼진','空振り三振'))):L(_fOutcome(e)), v=f.t!=null?_teamVideoUrl(fb,f.t):'';
+  const rows=pa.map((x,j)=>{ const k=TEAM_KIND[_fKind(x)], zt=x.inZ===1?L(B('존 안','ゾーン内')):x.inZ===0?L(B('존 밖','ボール')):'';
+    return `<div class="zw-pr"><div class="zw-dot" style="background:${k.fill};border:1.5px ${k.dash?'dashed':'solid'} ${k.stroke};color:${k.text}">${j+1}</div><div style="flex:0 0 34px;font-weight:700;color:#5c5c5c">${x.ball}-${x.strk}</div><div style="flex:1 1 130px;font-weight:700">${_esc(_fGN(x.g||'?'))}${x.spd?` <span class="zw-mut" style="font-weight:500;font-size:14px">${Math.round(x.spd)}km/h</span>`:''}</div><div style="flex:1 1 150px">${_esc(_fLN(x.loc))}${zt?` <span class="zw-mut" style="font-size:14px">· ${zt}</span>`:''}</div><div style="flex:1 1 110px;font-weight:700">${_esc(L(_fOutcome(x)))}${x.ev?` <span class="zw-mut" style="font-weight:500;font-size:14px">${x.ev}km/h</span>`:''}</div></div>`; }).join('');
+  return `<div class="zw-pa"${i?'':' style="border-top:0"'}>${_teamZoneSvg(pa,hand)}<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px"><div style="font-size:20px;font-weight:800;line-height:1.1">${L(B(`${f.inn}회`,`${f.inn}回`))}</div><span class="zw-tag${(e.k||!e.hit)?' l':''}">${_esc(kd)}</span><div class="zw-mut" style="font-size:14px">${_esc(L(_fSit(e)))} · vs ${_esc(f.p||'')}</div>${v?`<a href="${_esc(v)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:800">${L(B('영상으로 보기','映像で見る'))}</a>`:''}</div><div style="display:flex;flex-direction:column">${rows}</div></div></div>`; }
+function _teamPaLegend(){ const it=k=>{ const s=TEAM_KIND[k]; return `<div style="display:flex;align-items:center;gap:6px"><span class="zw-dot" style="width:14px;height:14px;flex:0 0 14px;background:${s.fill};border:1.5px ${s.dash?'dashed':'solid'} ${s.stroke}"></span>${_fL(s.t)}</div>`; };
+  return `<div class="zw-mut" style="display:flex;flex-wrap:wrap;gap:6px 16px">${['play','foul','whiff','called','ball'].map(it).join('')}<div style="display:flex;align-items:center;gap:6px"><span style="width:5px;height:16px;border-radius:2.5px;background:#bdbdbd;display:inline-block"></span>${_fL(_fB('타자가 선 쪽 · 그림은 투수 시점','打者の立ち位置 · 図は投手視点'))}</div></div>`; }
+function _teamPHero(eyebrow,name,meta,line,chips){ return `<section class="zw-hero" style="align-items:flex-end;padding:24px 26px"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><div class="zw-slogan" style="font-size:17px">${_esc(eyebrow)}</div><div style="font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere">${_esc(name)}</div><div style="font-size:14px;color:#d1d1d1">${_esc(meta)}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div style="font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;text-align:right">${_esc(line)}</div><div style="font-size:14px;color:#d1d1d1;text-align:right">${_esc(chips)}</div></div></section>`; }
+function _teamBackToGame(fb){ return `<button class="zw-back" onclick="_teamGo('game','${_esc(fb.g.name).replace(/'/g,'&#39;')}')">← ${_esc(_teamGameTitle(fb))} ${_fL(_fB('경기 피드백','試合フィードバック'))}</button>`; }
+function _teamBatterPage(){
+  const g=_teamFbGame(); if(!g) return _teamGamePage(); const fb=_teamFb(g), T=_teamState(), f=fb.batters.find(x=>x.name===T.who)||fb.batters[0], t=f.today, b=f.base, hb=b.n>0, L=_fL, B=_fB;
+  const izSw=Math.round(t.inZ*(t.zSw||0)/100);
+  const cmp=[_teamCmpRow(L(B('존 밖 스윙률','ボール球スイング率')),_fR0(t.chase),_fR0(b.chase),`(${t.ozSw}/${t.outZ})`,t.outZ<10,hb&&b.outZ>0),
+    _teamCmpRow(L(B('헛스윙률 (스윙 중 헛스윙)','空振り率（スイング中の空振り）')),_fR0(t.whPct),_fR0(b.whPct),`(${t.wh}/${t.sw})`,t.sw<10,hb&&b.sw>0),
+    _teamCmpRow(L(B('존 안 스윙률','ゾーン内スイング率')),_fR0(t.zSw),_fR0(b.zSw),`(${izSw}/${t.inZ})`,t.inZ<10,hb&&b.inZ>0),
+    _teamCmpRow(L(B('초구 스윙률','初球スイング率')),_fPct(t.fp.sw,t.fp.n),_fPct(b.fp.sw,b.fp.n),`(${t.fp.sw}/${t.fp.n})`,true,hb&&b.fp.n>0)].join('');
+  const clsRows=['직구','변화구'].map(k=>{ const a=t.cls[k]||{n:0,sw:0,wh:0,h:0}, z=b.cls[k]||{n:0,sw:0,wh:0}; return `<tr><th scope="row">${k==='직구'?L(B('직구 계열','速球系')):L(B('변화구','変化球'))}</th><td>${a.n}</td><td>${a.sw}</td><td>${a.wh}</td><td>${a.sw?_fPct(a.wh,a.sw)+'%':'-'}</td><td>${z.sw?_fPct(z.wh,z.sw)+'%':'-'}</td><td>${a.h}</td></tr>`; }).join('');
+  return `${_teamBackToGame(fb)}${_teamPHero('BATTER FEEDBACK',f.name,L(B(`${f.order}번 타자 · ${_teamHand(f.hand,true)} · ${_teamGameTitle(fb)}`,`${f.order}番 · ${_teamHand(f.hand,true)} · ${_teamGameTitle(fb)}`)),L(B(`${t.ab}타수 ${t.h}안타`,`${t.ab}打数${t.h}安打`)),L(B(`삼진 ${t.k} · 본 공 ${t.n}개 · 스윙 ${t.sw}번`,`三振${t.k} · ${t.n}球 · スイング${t.sw}回`)))}
+<div class="zw-two c"><section class="zw-card">${_teamH2('GOOD',L(B('좋았던 점','良かった点')))}${_teamFbList(f.good,false)}</section><section class="zw-card">${_teamH2('NEXT',L(B('다음 경기 포인트','次の試合で意識すること')))}${_teamFbList(f.next,true)}</section></div>
+<section class="zw-card">${_teamH2('GAME vs USUAL',L(B('이 경기와 평소 비교','この試合と普段の比較')),_teamBaseSel())}<div class="zw-mut">${L(B('검은 막대 = 이 경기 · 노란 표시 = 이 선수의 평소','黒い棒 = この試合 · 黄色の印 = この選手の普段'))}</div><div class="zw-two" style="gap:20px 32px">${cmp}</div><div class="zw-note">${_teamBaseNote(b.n,B(`구 (${b.pa}타석)`,`球（${b.pa}打席）`))}</div></section>
+<section class="zw-card">${_teamH2('PLATE APPEARANCES',L(B('타석별 기록','打席ごとの記録')))}${_teamPaLegend()}<div style="display:flex;flex-direction:column">${f.pas.map((p,i)=>_teamPaCard(fb,p,f.hand,i)).join('')}</div></section>
+<section class="zw-card">${_teamH2('BY PITCH TYPE',L(B('직구와 변화구','速球と変化球')))}<div class="zw-scroll"><table class="zw-t" style="min-width:600px"><thead><tr><th scope="col">${L(B('구분','区分'))}</th><th scope="col">${L(B('본 공','球数'))}</th><th scope="col">${L(B('스윙','スイング'))}</th><th scope="col">${L(B('헛스윙','空振り'))}</th><th scope="col">${L(B('이 경기 헛스윙률','この試合の空振り率'))}</th><th scope="col">${L(B('평소 헛스윙률','普段の空振り率'))}</th><th scope="col">${L(B('안타','安打'))}</th></tr></thead><tbody>${clsRows}</tbody></table></div></section>`;
+}
+function _teamPitcherPage(){
+  const g=_teamFbGame(); if(!g) return _teamGamePage(); const fb=_teamFb(g), T=_teamState(), p=fb.pitchers.find(x=>x.name===T.who)||fb.pitchers[0]; if(!p) return _teamGamePage();
+  const a=p.today, z=p.base, hb=z.n>0, bx=p.box, pk=p.pk, ends=pk.filter(x=>x.paEnd), ks=ends.filter(x=>x.k), hs=ends.filter(x=>x.hit), L=_fL, B=_fB;
+  const mid=a.prec.middle||0, edgeN=Math.round((a.edge||0)*(a.edgeN||0)/100);
+  const cmp=[_teamCmpRow(L(B('초구 스트라이크','初球ストライク')),_fR0(a.fps),_fR0(z.fps),`(${a.fpS}/${a.fpN})`,a.fpN<10,hb),
+   _teamCmpRow(L(B('존 투구율','ゾーン投球率')),_fR0(a.zone),_fR0(z.zone),`(${a.inZ}/${a.inZ+a.outZ})`,a.n<30,hb),
+   _teamCmpRow(L(B('존 밖 스윙 유도','ボール球スイング誘発')),_fR0(a.chase),_fR0(z.chase),`(${a.ozSw}/${a.outZ})`,a.outZ<10,hb),
+   _teamCmpRow(L(B('헛스윙률','空振り率')),_fR0(a.whPct),_fR0(z.whPct),`(${a.wh}/${a.sw})`,a.sw<10,hb),
+   _teamCmpRow(L(B('한가운데 실투 (존 안 대비)','真ん中への失投（ゾーン内比）')),_fPct(mid,a.inZ),_fPct(z.prec.middle||0,z.inZ),`(${mid}/${a.inZ})`,a.inZ<10,hb),
+   _teamCmpRow(L(B('보더라인 승부율','ボーダーライン勝負率')),_fR0(a.edge),_fR0(z.edge),`(${edgeN}/${a.edgeN||0})`,a.n<30,hb)].join('');
+  const mixRows=Object.entries(a.mix).sort((x,y)=>y[1].n-x[1].n).map(([k,m])=>{ const bm=z.mix[k]; return `<tr><th scope="row">${_esc(_fGN(k))}</th><td>${m.n} <span class="zw-mut">(${_fPct(m.n,a.n)}%)</span></td><td>${bm&&z.n?_fPct(bm.n,z.n)+'%':'-'}</td><td>${m.spd?m.spd.toFixed(1):'-'}</td><td>${bm&&bm.spd?bm.spd.toFixed(1):'-'}</td><td>${m.loc?_fPct(m.inZ,m.loc)+'%':'-'}</td><td>${m.sw?`${m.wh}/${m.sw}`:'-'}</td><td>${m.h}</td><td>${m.k}</td></tr>`; }).join('');
+  const li=(x,kd)=>`<div style="display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #e1e1e1;font-size:14px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-weight:800"><div>${L(B(`${x.inn}회`,`${x.inn}回`))} · ${_esc(x.b)}</div><div>${_esc(kd(x))}</div></div><div class="zw-mut" style="font-size:14px">${x.ball}-${x.strk} · ${_esc(_fGN(x.g||'?'))}${x.spd?' '+Math.round(x.spd)+'km/h':''} · ${_esc(_fLN(x.loc))}</div></div>`;
+  const innList=[...new Set(pk.map(x=>x.inn))].sort((x,y)=>x-y), cnt=innList.map(i=>pk.filter(x=>x.inn===i).length), mx=Math.max(1,...cnt), runs=fb.our===1?fb.sc.runsB:fb.sc.runsA;
+  const bars=innList.map((i,j)=>{ const hot=(runs||{})[i]>0; return `<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="font-size:13px;font-weight:800">${cnt[j]}</div><div style="width:100%;max-width:44px;height:${Math.round(cnt[j]/mx*72)}px;border-radius:5px 5px 0 0;background:${hot?'#ffcf00':'#171717'};outline:${hot?'1.5px solid #171717':'0'}"></div><div class="zw-mut" style="font-size:12px">${L(B(`${i}회`,`${i}回`))}</div></div>`; }).join('');
+  return `${_teamBackToGame(fb)}${_teamPHero('PITCHER FEEDBACK',p.name,`${_teamHand(p.hand,false)} · ${_teamGameTitle(fb)}`,L(B(`${_teamIP(bx.outs||0)}이닝 ${bx.runs||0}실점`,`${_teamIP(bx.outs||0)}回${bx.runs||0}失点`)),L(B(`${a.n}구 · 피안타 ${a.h} · 삼진 ${a.k} · 볼넷 ${a.bb} · 사구 ${a.hbp}`,`${a.n}球 · 被安打${a.h} · 奪三振${a.k} · 四球${a.bb} · 死球${a.hbp}`)))}
+<div class="zw-two c"><section class="zw-card">${_teamH2('GOOD',L(B('좋았던 점','良かった点')))}${_teamFbList(p.good,false)}</section><section class="zw-card">${_teamH2('NEXT',L(B('다음 경기 포인트','次の試合で意識すること')))}${_teamFbList(p.next,true)}</section></div>
+<section class="zw-card">${_teamH2('GAME vs USUAL',L(B('이 경기와 평소 비교','この試合と普段の比較')),_teamBaseSel())}<div class="zw-mut">${L(B('검은 막대 = 이 경기 · 노란 표시 = 이 선수의 평소','黒い棒 = この試合 · 黄色の印 = この選手の普段'))}</div><div class="zw-two" style="gap:20px 32px">${cmp}</div><div class="zw-note">${_teamBaseNote(z.n,B(`구 (타자 ${z.bf}명)`,`球（打者${z.bf}人）`))}</div></section>
+<section class="zw-card">${_teamH2('PITCH MIX',L(B('구종별 기록','球種別の記録')))}<div class="zw-scroll"><table class="zw-t" style="min-width:760px"><thead><tr><th scope="col">${L(B('구종','球種'))}</th><th scope="col">${L(B('구 수','球数'))}</th><th scope="col">${L(B('평소 비율','普段の割合'))}</th><th scope="col">${L(B('평균 구속','平均球速'))}</th><th scope="col">${L(B('평소 구속','普段の球速'))}</th><th scope="col">${L(B('존 안','ゾーン内'))}</th><th scope="col">${L(B('헛스윙/스윙','空振り/スイング'))}</th><th scope="col">${L(B('피안타','被安打'))}</th><th scope="col">${L(B('삼진','三振'))}</th></tr></thead><tbody>${mixRows}</tbody></table></div></section>
+<div class="zw-two c" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))"><section class="zw-card">${_teamH2('STRIKEOUTS',L(B(`삼진 ${ks.length}개`,`奪三振${ks.length}個`)))}<div style="display:flex;flex-direction:column">${ks.map(x=>li(x,y=>y.look?L(B('루킹','見逃し')):L(B('헛스윙','空振り')))).join('')||'-'}</div></section><section class="zw-card">${_teamH2('HITS ALLOWED',L(B(`피안타 ${hs.length}개`,`被安打${hs.length}本`)))}<div style="display:flex;flex-direction:column">${hs.map(x=>li(x,y=>`${L(_fRes(y.code))}${y.ev?' '+y.ev+'km/h':''}`)).join('')||'-'}</div></section></div>
+<section class="zw-card">${_teamH2('PITCH COUNT',L(B('이닝별 투구 수','イニング別の球数')),`<div class="zw-mut">${L(B('노란 막대 = 실점한 이닝','黄色の棒 = 失点した回'))}</div>`)}<div style="display:flex;align-items:flex-end;gap:8px;padding-top:6px">${bars}</div></section>`;
+}
+
+/* ══════ V12.8 팀 페이지 3·4단계: 선수단 · 선수 · 팀 분석 · 상대 분석 ══════
+   능력치·유형은 "우리 편으로 뛴 팀 경기"만으로 계산한다(사용자 결정). 카드·유형 산식은 손대지 않고 그대로 호출:
+   리그전 경기(비교 분포) + 팀 경기 사본(우리 편 선수 이름에 표시를 붙인 것)만 잠깐 켠 상태에서
+   calcBatterCard / calcPitcherCard / _srProfileBatter / _srProfilePitcher 를 부른 뒤 원래 상태로 되돌린다. */
+const TEAM_POS={ko:['투수','포수','1루수','2루수','3루수','유격수','좌익수','중견수','우익수'],ja:['投手','捕手','一塁手','二塁手','三塁手','遊撃手','左翼手','中堅手','右翼手']};
+const TEAM_STAT_JA={'파워':'パワー','갭파워':'ギャップパワー','컨택':'コンタクト','선구':'選球','스윗스팟':'スイートスポット','구속':'球速','구위':'球威','제구':'制球','구변':'変化','탈삼진':'奪三振','구종':'球種','안정성':'安定性'};
+const TEAM_ARCH_JA={passive:['見極め型','スイング自体が少ない'],badball:['バッドボールヒッター','ゾーン付近なら何でも振る'],selective:['選球・選択型','ボールを見極めて自分の球だけ打つ'],guessFB:['速球狙い型','速球に絞って入る'],guessBRK:['変化球好み型','速球より変化球に手が出る'],firstPitch:['初球攻撃型','カウント勝負の前に決める'],slugger:['スラッガー','長打を狙う'],slap:['コンタクト型','当てるが打球は弱い'],allOrNothing:['オール・オア・ナッシング','三振か長打か'],balanced:['バランス型','偏りがない'],
+  power:['パワーピッチャー','球威で押す'],chaser:['誘い球型','ゾーンの外で勝負する'],zoneFiller:['ゾーン攻め型','打たせて取る'],mixer:['多球種ミックス型','読みにくく混ぜる'],fbHeavy:['速球中心','シンプルに力で'],velo:['剛速球型','球速で勝負'],brkHeavy:['変化球中心','落として取る'],twoPitch:['ツーピッチ型','2球種で勝負する']};
+const _teamAlias=n=>String(n)+'\u200b';
+const _teamClean=s=>String(s||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u200b]/gu,'').trim();
+function _teamArchTxt(a){ if(!a) return null; const p=_teamClean(a.name).split(' — '); if(_teamState().lang==='ja'&&TEAM_ARCH_JA[a.key]) return TEAM_ARCH_JA[a.key]; return [p[0],p[1]||'']; }
+const _teamStatName=k=>_teamState().lang==='ja'?(TEAM_STAT_JA[k]||k):k;
+const _teamPosName=i=>(i==null||isNaN(i)||!TEAM_POS.ko[i])?'':TEAM_POS[_teamState().lang==='ja'?'ja':'ko'][i];
+const _teamLeagueGames=()=>GAMES.filter(g=>(g.category||'')==='league');
+
+function _teamEval(){
+  const T=_teamState(), key=GAMES.length+'|'+(T.cfg?T.cfg.games.length:0); if(T._eval&&T._eval.key===key) return T._eval;
+  const sc=_teamScope(), lg=_teamLeagueGames(); if(!sc.games.length||!lg.length) return null;
+  const names={}; sc.bat.forEach(d=>{ (names[d.bName]||(names[d.bName]={})).b=1; }); sc.pit.forEach(d=>{ (names[d.pName]||(names[d.pName]={})).p=1; });
+  const vg=sc.games.map(({g,our})=>{ const id='zwv_'+g.id; const pitches=g.pitches.map(d=>{ const c=Object.assign({},d); c._gameId=id; if(+d.half===our){ if(c.bName&&String(c.bName)!=='0') c.bName=_teamAlias(c.bName); } else if(c.pName&&String(c.pName)!=='0') c.pName=_teamAlias(c.pName); return c; }); return Object.assign({},g,{id,pitches}); });
+  const G0=GAMES, A0=activeGameIds, out={key,by:{}};
+  try{
+    GAMES=lg.concat(vg); activeGameIds=new Set(GAMES.map(g=>g.id)); rebuildG();
+    const pick=c=>c?{OVR:c.OVR,stats:Object.assign({},c.stats),lowData:!!c.lowData}:null;
+    Object.keys(names).forEach(n=>{ const a=_teamAlias(n), o=out.by[n]={};
+      if(names[n].b){ try{ o.bcard=pick(calcBatterCard(a)); }catch(e){} try{ const R=_srProfileBatter(a); if(R&&R.arch) o.barch={key:R.arch.key,name:R.arch.name}; }catch(e){} }
+      if(names[n].p){ try{ o.pcard=pick(calcPitcherCard(a)); }catch(e){} try{ const R=_srProfilePitcher(a); if(R&&R.arch) o.parch={key:R.arch.key,name:R.arch.name}; }catch(e){} } });
+  }catch(e){ console.warn('[team eval]',e); }
+  finally{ GAMES=G0; activeGameIds=A0; rebuildG(); }
+  T._eval=out; return out;
+}
+// 화면에서 부르는 쪽: 리그전이 아직 안 불러와졌거나 계산 전이면 null (계산은 잠깐 뒤에 돌리고 다시 그림)
+function _teamEvalGet(){
+  const T=_teamState(); const key=GAMES.length+'|'+(T.cfg?T.cfg.games.length:0);
+  if(T._eval&&T._eval.key===key) return T._eval;
+  if(!T.generalDone||T._evalBusy) return null;
+  T._evalBusy=true; setTimeout(()=>{ try{ _teamEval(); }catch(e){ console.warn(e); } T._evalBusy=false; if(!T._eval) T._eval={key,by:{}}; _teamRender(); },60);
+  return null;
+}
+function _teamEvalNote(){ const T=_teamState(); return !T.generalDone?_fL(_fB('리그전 기록을 불러오는 중입니다. 다 불러오면 능력치가 계산됩니다.','リーグ戦の記録を読み込んでいます。読み込みが終わると能力値を計算します。')):_fL(_fB('능력치를 계산하는 중입니다…','能力値を計算しています…')); }
+// 선수별 조건(아바타 키·포지션): 팀 경기(우리 편) / 평소(리그전)
+function _teamCond(name){
+  const T=_teamState(), key=GAMES.length; if(!T._cond||T._cond.key!==key) T._cond={key,m:{}}; if(T._cond.m[name]) return T._cond.m[name];
+  const mode=arr=>{ const c={}; arr.forEach(v=>{ c[v]=(c[v]||0)+1; }); const e=Object.entries(c).sort((a,b)=>b[1]-a[1])[0]; return e?e[0]:null; };
+  const per=games=>{ const hs=[], ps=[]; games.forEach(({g,our})=>{ const d=g.pitches.find(x=>x.bName===name&&!_isDummyPitch(x)&&(our==null||+x.half===our)); if(!d) return; if(+d.bHCm>0) hs.push(Math.round(+d.bHCm/5)*5); if(d.bPos!=null&&d.bPos!==''&&!isNaN(+d.bPos)) ps.push(+d.bPos); }); const h=mode(hs), p=mode(ps); return hs.length?{h:+h,pos:p==null?null:+p,g:hs.length}:null; };
+  const r={team:per(_teamScope().games),usual:per(_teamLeagueGames().map(g=>({g,our:null})))}; r.diff=!!(r.team&&r.usual&&Math.abs(r.team.h-r.usual.h)>=10);
+  T._cond.m[name]=r; return r;
+}
+const _teamCondTxt=c=>c?(c.h+'cm'+(_teamPosName(c.pos)?' · '+_teamPosName(c.pos):'')):'-';
+function _teamPhoto(name,cls){ const c=_teamState().cfg, r=c.roster.find(x=>x.name===name), ph=r&&r.photo&&/^[A-Za-z0-9_\-./]+\.(png|jpe?g|webp)$/i.test(r.photo)&&r.photo.indexOf('..')<0?_teamState().base+r.photo:'';
+  return `<div class="zw-photo ${cls||''}">${ph?`<img src="${_esc(ph)}" alt="" onerror="this.remove()">`:''}<span>${_esc(String(name).replace(/^[_\-~\s]+/,'').slice(0,1).toUpperCase())}</span></div>`; }
+function _teamRosterPage(){
+  const T=_teamState(), c=T.cfg, L=_fL, B=_fB;
+  const cards=c.roster.map(r=>{ const cd=_teamCond(r.name), pos=cd.team?_teamPosName(cd.team.pos):'';
+    return `<button class="zw-pcard" onclick="_teamGo('player','','${_esc(r.name).replace(/'/g,'&#39;')}')">${_teamPhoto(r.name)}<span class="zw-pmeta">${pos?`<span class="zw-tag l">${_esc(pos)}</span>`:''}<span class="zw-pname">${_esc(r.name)}</span></span></button>`; }).join('');
+  return `<div class="zw-note">${L(B('선수를 누르면 팀 경기 기록과 자세한 분석이 열립니다.','選手を押すと、チーム試合の記録と詳しい分析が開きます。'))}</div><div class="zw-roster">${cards}</div>`;
+}
+function _teamBars(stats){ return `<div style="display:flex;flex-direction:column;gap:10px">`+Object.entries(stats).map(([k,v])=>`<div style="display:flex;align-items:center;gap:12px"><div style="flex:0 0 96px;font-size:14px;font-weight:700">${_esc(_teamStatName(k))}</div><div style="flex:1 1 auto;height:12px;border-radius:6px;background:#e6e6e6"><div style="width:${Math.min(100,v/110*100).toFixed(1)}%;height:12px;border-radius:6px;background:${v>=90?'#ffcf00':'#171717'};outline:${v>=90?'1.5px solid #171717':'0'}"></div></div><div class="zw-num" style="flex:0 0 34px;text-align:right;font-size:22px;line-height:1">${v}</div></div>`).join('')+`</div>`; }
+function _teamSmall(n,th,unit){ return n<th?` <span class="zw-pill">${_fL(_fB('표본 적음','サンプル少'))} · ${n}${_fL(unit)}</span>`:` <span class="zw-mut">${n}${_fL(unit)}</span>`; }
+function _teamSetTab(t){ _teamState().ptab=t; _teamRender(); }
+function _teamPlayerPage(){
+  const T=_teamState(), c=T.cfg, L=_fL, B=_fB, name=T.who||(c.roster[0]||{}).name, sc=_teamScope(), f3=_teamF3, lang=T.lang;
+  T._cmpA=L(B('팀 경기','チーム試合'));
+  const bp=sc.bat.filter(d=>d.bName===name), pp=sc.pit.filter(d=>d.pName===name), bl=bp.length?_teamBatLine(bp):null, pl=_teamPitLines().find(x=>x.name===name)||null, cd=_teamCond(name);
+  const hand=(bp[0]||{}).bZone, phand=(pp[0]||{}).pHand, tab=T.ptab||'team';
+  const st=(lab,v,sub)=>`<div class="zw-st"><span class="l">${_esc(lab)}</span><span class="zw-num v">${_esc(String(v))}</span>${sub?`<span class="l" style="font-weight:500">${_esc(sub)}</span>`:''}</div>`;
+  const meta=[cd.team?_teamPosName(cd.team.pos):'',hand?_teamHand(hand,true):'',phand?_teamHand(phand,false):'',cd.team?L(B(`아바타 ${cd.team.h}cm`,`アバター ${cd.team.h}cm`)):''].filter(Boolean).join(' · ');
+  const quick=(bl?`<div><span class="zw-num" style="font-size:36px;line-height:1;color:#ffcf00">${f3(bl.ba)}</span><span> ${L(B('팀 경기 타율','チーム試合打率'))}</span></div>`:'')+(pl?`<div><span class="zw-num" style="font-size:36px;line-height:1">${_teamIP(pl.outs)}</span><span> ${L(B('이닝','回'))}</span></div><div><span class="zw-num" style="font-size:36px;line-height:1">${pl.r}</span><span> ${L(B('실점','失点'))}</span></div><div><span class="zw-num" style="font-size:36px;line-height:1">${pl.k}</span><span> ${L(B('삼진','奪三振'))}</span></div>`:'');
+  const ev=_teamEvalGet(), E=ev?(ev.by[name]||{}):null, arch=E?(_teamArchTxt(E.barch)||_teamArchTxt(E.parch)):null;
+  const hero=`<section class="zw-hero" style="justify-content:flex-start;padding:24px 26px">${_teamPhoto(name,'big')}<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:8px"><div class="zw-slogan" style="font-size:17px">PLAYER</div><div style="font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere">${_esc(name)}</div><div style="font-size:15px;color:#e8e8e8">${_esc(meta)}</div>${arch?`<div style="font-size:14px;color:#d1d1d1">${_esc(arch[0])}${arch[1]?' — '+_esc(arch[1]):''}</div>`:''}<div class="zw-rec" style="padding-top:8px">${quick||`<span>${L(B('팀 경기 기록이 아직 없습니다','チーム試合の記録がまだありません'))}</span>`}</div></div></section>`;
+  const tabs=[['team',B('팀 경기 기록','チーム試合の記録')],['eval',B('능력치 · 유형','能力値・タイプ')],['zone',B('코스 · 구종','コース・球種')],['league',B('리그전 기록','リーグ戦の記録')]];
+  const tabbar=`<div class="zw-tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" onclick="_teamSetTab('${k}')">${L(t)}</button>`).join('')}</div>`;
+  let body='';
+  if(tab==='team'){
+    const games=sc.games.filter(({g})=>bp.some(d=>d._gameId===g.id)||pp.some(d=>d._gameId===g.id));
+    const rows=_teamSchedule().filter(o=>o.g&&games.some(x=>x.g===o.g)).map(o=>{ const gb=bp.filter(d=>d._gameId===o.g.id), l=gb.length?_teamBatLine(gb):null; const bx=pp.some(d=>d._gameId===o.g.id)?(calcPitcherGameStats(o.g.pitches)[name]||null):null;
+      return `<tr><th scope="row">${_teamDateTxt(o.date)}</th><td>${_esc(o.opp)}</td><td>${o.us} : ${o.them} ${o.res?_tt(o.res==='w'?'win':o.res==='l'?'lose':'draw'):''}</td><td>${l?L(B(`${l.ab}타수 ${l.h}안타`,`${l.ab}打数${l.h}安打`)):'-'}</td><td>${bx?L(B(`${_teamIP(bx.outs)}이닝 ${bx.runs}실점 · 삼진 ${bx.ks}`,`${_teamIP(bx.outs)}回${bx.runs}失点 · 奪三振${bx.ks}`)):'-'}</td><td><button class="zw-link" onclick="_teamGo('${l?'batter':'pitcher'}','${_esc(o.g.name).replace(/'/g,'&#39;')}','${_esc(name).replace(/'/g,'&#39;')}')">${_tt('feedback')}</button></td></tr>`; }).join('');
+    const baseB=(_teamBaseIndex().bat[name]||[]).filter(d=>d._category!=='team'), t=_fSB(bp), b=_fSB(baseB), hb=b.n>0;
+    const cmp=bp.length?[_teamCmpRow(L(B('스윙 비율','スイング率')),_fPct(t.sw,t.n),_fPct(b.sw,b.n),`(${t.sw}/${t.n})`,t.n<30,hb),_teamCmpRow(L(B('존 밖 스윙률','ボール球スイング率')),_fR0(t.chase),_fR0(b.chase),`(${t.ozSw}/${t.outZ})`,t.outZ<10,hb&&b.outZ>0),_teamCmpRow(L(B('헛스윙률','空振り率')),_fR0(t.whPct),_fR0(b.whPct),`(${t.wh}/${t.sw})`,t.sw<10,hb&&b.sw>0),_teamCmpRow(L(B('강한 타구 비율 (110km/h 이상)','強い打球の割合（110km/h以上）')),_fR0(t.hhPct),_fR0(b.hhPct),`(${t.hh}/${t.bip})`,t.bip<10,hb&&b.bip>0)].join(''):'';
+    body=`<div class="zw-two c">`+(bl?`<section class="zw-card">${_teamH2('BATTING',L(B('타격','打撃')),`<div class="zw-mut">${L(B(`팀 경기 ${bl.g}경기`,`チーム試合 ${bl.g}試合`))}</div>`)}<div class="zw-stg">${st(_tt('c_ba'),f3(bl.ba))+st('OPS',bl.ops.toFixed(3))+st(_tt('c_h'),bl.h,L(B(`${bl.ab}타수`,`${bl.ab}打数`)))+st(_tt('c_k'),bl.k)+st(_tt('c_bb'),bl.bb+bl.hbp)+st(_tt('c_ev'),bl.maxEV?Math.round(bl.maxEV):'-','km/h')}</div></section>`:'')
+      +(pl?`<section class="zw-card">${_teamH2('PITCHING',L(B('투구','投球')),`<div class="zw-mut">${L(B(`팀 경기 ${pl.g}경기`,`チーム試合 ${pl.g}試合`))}</div>`)}<div class="zw-stg">${st(_tt('c_ip'),_teamIP(pl.outs))+st(_tt('c_r'),pl.r)+st(_tt('c_so'),pl.k)+st(_tt('c_bbp'),pl.bb)+st(_tt('c_ha'),pl.h)+st(_tt('c_spd'),pl.spd?Math.round(pl.spd):'-','km/h')}</div></section>`:'')+`</div>`
+      +(rows?`<section class="zw-card">${_teamH2('GAME LOG',L(B('경기별 기록','試合ごとの記録')),`<div class="zw-mut">${_tt('list_note')}</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:720px"><thead><tr><th scope="col">${L(B('날짜','日付'))}</th><th scope="col">${L(B('상대','相手'))}</th><th scope="col">${L(B('결과','結果'))}</th><th scope="col">${L(B('타격','打撃'))}</th><th scope="col">${L(B('투구','投球'))}</th><th scope="col">${_tt('feedback')}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`:`<section class="zw-card"><div class="zw-mut">${L(B('우리 팀으로 뛴 팀 경기 기록이 아직 없습니다.','自チームで出場したチーム試合の記録がまだありません。'))}</div></section>`)
+      +(cmp?`<section class="zw-card">${_teamH2('VS USUAL',L(B('팀 경기와 평소 비교','チーム試合と普段の比較')),_teamBaseSel())}<div class="zw-mut">${L(B('검은 막대 = 팀 경기 · 노란 표시 = 평소(팀 경기를 뺀 기록)','黒い棒 = チーム試合 · 黄色の印 = 普段（チーム試合を除く記録）'))}</div><div class="zw-two" style="gap:20px 32px">${cmp}</div></section>`:'');
+  }else if(tab==='eval'){
+    const card=(ey,ti,cdt,n,th,unit)=>cdt?`<section class="zw-card">${_teamH2(ey,`${ti} · OVR ${cdt.OVR}`,`<div>${cdt.lowData?`<span class="zw-pill">${L(B('데이터 부족','データ不足'))} · ${n}${L(unit)}</span>`:_teamSmall(n,th,unit)}</div>`)}${cdt.lowData?`<div class="zw-warn">${L(B('팀 경기 표본이 너무 적어 분석기 기준으로 아직 믿을 수 없는 값입니다. 경기가 쌓이면 안정됩니다.','チーム試合のサンプルが少なすぎて、分析ツールの基準ではまだ信頼できない値です。試合が増えると安定します。'))}</div>`:''}${_teamBars(cdt.stats)}</section>`:'';
+    const ac=(ey,a)=>{ const x=_teamArchTxt(a); return x?`<section class="zw-card">${_teamH2(ey,x[0])}<div style="font-size:15px;font-weight:700">${_esc(x[1])}</div></section>`:''; };
+    body=`<div class="zw-note">${L(B('능력치와 유형은 우리 팀으로 뛴 팀 경기만으로 계산하고, 순위를 매기는 비교 대상은 리그전 선수들입니다. 경기가 적은 동안은 숫자가 크게 움직입니다.','能力値とタイプは自チームで出場したチーム試合だけで計算し、順位付けの比較対象はリーグ戦の選手です。試合数が少ないうちは数字が大きく動きます。'))} ${L(B('팀 경기 조건','チーム試合の条件'))} ${_teamCondTxt(cd.team)} · ${L(B('평소(리그전) 조건','普段（リーグ戦）の条件'))} ${_teamCondTxt(cd.usual)}${cd.diff?' · '+L(B('키가 다름','身長が違う')):''}</div>`
+      +(!ev?`<section class="zw-card"><div style="font-weight:700">${_teamEvalNote()}</div></section>`:(`<div class="zw-two c">${card('BATTING',L(B('타자 능력치','打者能力値')),E.bcard,bl?bl.pa:0,50,B('타석','打席'))}${card('PITCHING',L(B('투수 능력치','投手能力値')),E.pcard,pp.filter(d=>d._paEnd).length,100,B('타자','打者'))}</div><div class="zw-two c">${ac('BATTER TYPE',E.barch)}${ac('PITCHER TYPE',E.parch)}</div>`+((E.bcard||E.pcard)?'':`<section class="zw-card"><div class="zw-mut">${L(B('팀 경기 기록이 없어 능력치를 낼 수 없습니다.','チーム試合の記録がないため、能力値を出せません。'))}</div></section>`)+((bp.length&&!E.barch)||(pp.length&&!E.parch)?`<div class="zw-note">${L(B('유형은 표본이 더 쌓이면 표시됩니다(타자 20구, 투수 30구 이상).','タイプはサンプルが増えると表示されます（打者20球、投手30球以上）。'))}</div>`:'')));
+  }else if(tab==='zone'){
+    const cells=Array.from({length:25},()=>({ab:0,h:0})); bp.forEach(d=>{ if(typeof d.zoneX!=='number'||typeof d.zoneY!=='number') return; const rc=_zone5x5CellOf(d.zoneX,d.zoneY); if(!Array.isArray(rc)) return; const x=cells[rc[0]*5+rc[1]]; if(!x) return; if(_isHit(d)){x.h++;x.ab++;} else if(d._paEnd&&(+d.result===1||+d.result===2||_isK(d))) x.ab++; });
+    const heat=cells.map((x,i)=>{ const r=Math.floor(i/5), k=i%5, inz=r>=1&&r<=3&&k>=1&&k<=3, ba=x.ab?x.h/x.ab:null, bg=ba==null?'#f7f7f7':ba>=.5?'#ffcf00':ba>=.3?'#fff3bf':'#e3e3e3'; return `<div style="aspect-ratio:1/1;background:${bg};border:${inz?'2px solid #171717':'1px solid #e1e1e1'};border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#101010"><span style="font-size:15px;font-weight:800">${ba==null?'–':f3(ba)}</span><span style="font-size:12px;color:#5c5c5c">${x.ab?x.h+'/'+x.ab:''}</span></div>`; }).join('');
+    const grp={}; bp.forEach(d=>{ const g=pitchGroup(d.pType,d); if(!g) return; const m=grp[g]||(grp[g]={n:0,sw:0,wh:0,ab:0,h:0}); m.n++; if(_isSwing(d)){m.sw++; if(_isWhiff(d))m.wh++;} if(_isHit(d)){m.h++;m.ab++;} else if(d._paEnd&&(+d.result===1||+d.result===2||_isK(d))) m.ab++; });
+    const grows=Object.entries(grp).sort((a,b)=>b[1].n-a[1].n).map(([k,m])=>`<tr><th scope="row">${_esc(_fGN(k))}</th><td>${m.n}</td><td>${m.sw}</td><td>${m.wh}</td><td>${m.ab}</td><td>${m.h}</td><td style="font-weight:800">${m.ab?f3(m.h/m.ab):'-'}</td></tr>`).join('');
+    const mix=_fSP(pp).mix, mrows=Object.entries(mix).sort((a,b)=>b[1].n-a[1].n).map(([k,m])=>`<tr><th scope="row">${_esc(_fGN(k))}</th><td>${m.n} <span class="zw-mut">(${_fPct(m.n,pp.length)}%)</span></td><td>${m.spd?m.spd.toFixed(1):'-'}</td><td>${m.loc?_fPct(m.inZ,m.loc)+'%':'-'}</td><td>${m.sw?`${m.wh}/${m.sw}`:'-'}</td><td>${m.h}</td><td>${m.k}</td></tr>`).join('');
+    body=(bp.length?`<div class="zw-two c"><section class="zw-card">${_teamH2('ZONE',L(B('코스별 타율','コース別打率')),`<div class="zw-mut">${L(B('팀 경기 · 투수 시점 · 굵은 테두리 = 스트라이크존 · 안타/타수','チーム試合 · 投手視点 · 太枠 = ストライクゾーン · 安打/打数'))}</div>`)}<div style="width:100%;max-width:420px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px">${heat}</div></section><section class="zw-card">${_teamH2('VS PITCH',L(B('구종별 타격','球種別の打撃')))}<div class="zw-scroll"><table class="zw-t" style="min-width:480px"><thead><tr><th scope="col">${L(B('구종','球種'))}</th><th scope="col">${L(B('본 공','球数'))}</th><th scope="col">${L(B('스윙','スイング'))}</th><th scope="col">${L(B('헛스윙','空振り'))}</th><th scope="col">${_tt('c_ab')}</th><th scope="col">${_tt('c_h')}</th><th scope="col">${_tt('c_ba')}</th></tr></thead><tbody>${grows}</tbody></table></div></section></div>`:'')
+      +(pp.length?`<section class="zw-card">${_teamH2('REPERTOIRE',L(B('구종 구성','球種構成')),`<div class="zw-mut">${L(B(`팀 경기 ${pp.length}구`,`チーム試合 ${pp.length}球`))}</div>`)}<div class="zw-scroll"><table class="zw-t" style="min-width:640px"><thead><tr><th scope="col">${L(B('구종','球種'))}</th><th scope="col">${L(B('구 수','球数'))}</th><th scope="col">${L(B('평균 구속','平均球速'))}</th><th scope="col">${L(B('존 안','ゾーン内'))}</th><th scope="col">${L(B('헛스윙/스윙','空振り/スイング'))}</th><th scope="col">${L(B('피안타','被安打'))}</th><th scope="col">${L(B('삼진','三振'))}</th></tr></thead><tbody>${mrows}</tbody></table></div></section>`:'')
+      +((bp.length||pp.length)?'':`<section class="zw-card"><div class="zw-mut">${L(B('팀 경기 기록이 아직 없습니다.','チーム試合の記録がまだありません。'))}</div></section>`);
+  }else{
+    const lg=_teamLeagueGames(), lb=[]; let po={g:0,outs:0,h:0,r:0,k:0,bb:0};
+    lg.forEach(g=>{ let has=false; g.pitches.forEach(d=>{ if(_isDummyPitch(d)) return; if(d.bName===name) lb.push(d); if(d.pName===name) has=true; }); if(has){ const bx=(typeof _getCachedPitcherStats==='function'?_getCachedPitcherStats(g.id):calcPitcherGameStats(g.pitches))||{}; const s=bx[name]; if(s){ po.g++; po.outs+=s.outs||0; po.h+=s.hits||0; po.r+=s.runs||0; po.k+=s.ks||0; po.bb+=s.bbs||0; } } });
+    const l=lb.length?_teamBatLine(lb):null;
+    body=!T.generalDone?`<section class="zw-card"><div style="font-weight:700">${_teamEvalNote()}</div></section>`:(`<div class="zw-note">${L(B('참고용입니다. 리그전에서 다른 팀 소속으로 뛴 기록이고, 팀 기록에는 들어가지 않습니다.','参考用です。リーグ戦で他チーム所属として出場した記録で、チームの記録には含まれません。'))}</div>`
+      +(l?`<section class="zw-card">${_teamH2('LEAGUE · BATTING',L(B('리그전 타격','リーグ戦の打撃')))}<div class="zw-scroll"><table class="zw-t" style="min-width:760px"><thead><tr>${['c_g','c_pa','c_ab','c_h','c_2b','c_3b','c_hr','c_bb','c_k','c_ba','c_ops','c_ev'].map(k=>`<th scope="col">${_tt(k)}</th>`).join('')}</tr></thead><tbody><tr><td>${l.g}</td><td>${l.pa}</td><td>${l.ab}</td><td>${l.h}</td><td>${l.d2}</td><td>${l.d3}</td><td>${l.hr}</td><td>${l.bb+l.hbp}</td><td>${l.k}</td><td style="font-weight:800">${f3(l.ba)}</td><td style="font-weight:800">${l.ops.toFixed(3)}</td><td>${l.maxEV?Math.round(l.maxEV):'-'}</td></tr></tbody></table></div></section>`:'')
+      +(po.g?`<section class="zw-card">${_teamH2('LEAGUE · PITCHING',L(B('리그전 투구','リーグ戦の投球')))}<div class="zw-scroll"><table class="zw-t" style="min-width:560px"><thead><tr>${['c_g','c_ip','c_ha','c_r','c_so','c_bbp'].map(k=>`<th scope="col">${_tt(k)}</th>`).join('')}</tr></thead><tbody><tr><td>${po.g}</td><td>${_teamIP(po.outs)}</td><td>${po.h}</td><td>${po.r}</td><td>${po.k}</td><td>${po.bb}</td></tr></tbody></table></div></section>`:'')
+      +((l||po.g)?'':`<section class="zw-card"><div class="zw-mut">${L(B('리그전 기록이 없습니다.','リーグ戦の記録がありません。'))}</div></section>`));
+  }
+  T._cmpA=null;
+  return `<button class="zw-back" onclick="_teamGo('roster')">← ${_tt('menu_roster')}</button>${hero}${tabbar}${body}`;
+}
+function _teamAnalysisPage(){
+  const T=_teamState(), c=T.cfg, L=_fL, B=_fB, sc=_teamScope(), f3=_teamF3;
+  if(!sc.games.length) return `<section class="zw-card"><div class="zw-mut">${_tt('no_games')}</div></section>`;
+  const idx=_teamBaseIndex(), names=[...new Set(sc.bat.map(d=>d.bName))], baseAll=[]; names.forEach(n=>{ (idx.bat[n]||[]).forEach(d=>{ if(d._category!=='team') baseAll.push(d); }); });
+  const t=_fSB(sc.bat), b=_fSB(baseAll), hb=b.n>0; T._cmpA=L(B('팀 경기','チーム試合'));
+  const cmp=[_teamCmpRow(L(B('스윙 비율','スイング率')),_fPct(t.sw,t.n),_fPct(b.sw,b.n),`(${t.sw}/${t.n})`,false,hb),_teamCmpRow(L(B('존 밖 스윙률','ボール球スイング率')),_fR0(t.chase),_fR0(b.chase),`(${t.ozSw}/${t.outZ})`,false,hb),_teamCmpRow(L(B('헛스윙률','空振り率')),_fR0(t.whPct),_fR0(b.whPct),`(${t.wh}/${t.sw})`,false,hb),_teamCmpRow(L(B('삼진 비율','三振率')),_fPct(t.k,t.pa),_fPct(b.k,b.pa),`(${t.k}/${t.pa})`,false,hb),_teamCmpRow(L(B('강한 타구 비율 (110km/h 이상)','強い打球の割合（110km/h以上）')),_fR0(t.hhPct),_fR0(b.hhPct),`(${t.hh}/${t.bip})`,false,hb),_teamCmpRow(L(B('타율','打率')),Math.round((t.ba||0)*100),Math.round((b.ba||0)*100),`(${t.h}/${t.ab})`,false,hb,f3(t.ba),f3(b.ba))].join('');
+  T._cmpA=null;
+  const ev=_teamEvalGet(), lines=_teamBatLines().filter(x=>x.member), keys=['파워','갭파워','컨택','선구','스윗스팟'], shade=v=>v>=90?'#ffcf00':v>=80?'#ffe680':v>=70?'#fff3bf':'#e9e9e9';
+  let lineup=`<div style="font-weight:700">${_teamEvalNote()}</div>`, types='', staff='';
+  if(ev){ const rows=lines.map(x=>({x,e:ev.by[x.name]||{}})).filter(o=>o.e.bcard).sort((a,b)=>b.e.bcard.OVR-a.e.bcard.OVR);
+    lineup=rows.length?`<div class="zw-scroll"><table class="zw-t" style="min-width:900px"><thead><tr><th scope="col">${_tt('c_player')}</th>${keys.map(k=>`<th scope="col" style="text-align:center">${_esc(_teamStatName(k))}</th>`).join('')}<th scope="col" style="text-align:center">OVR</th><th scope="col" style="text-align:center">${L(B('평가 타석','評価打席'))}</th><th scope="col">${L(B('팀 경기 조건','チーム試合の条件'))}</th><th scope="col">${L(B('평소 조건','普段の条件'))}</th></tr></thead><tbody>${rows.map(({x,e})=>{ const cd=_teamCond(x.name); return `<tr><th scope="row">${_esc(x.name)}</th>${keys.map(k=>`<td style="background:${e.bcard.lowData?'#f3f3f3':shade(e.bcard.stats[k])};color:${e.bcard.lowData?'#6a6a6a':'#101010'};font-weight:700;text-align:center">${e.bcard.stats[k]??'-'}</td>`).join('')}<td style="text-align:center"><span class="zw-num" style="font-size:20px;color:${e.bcard.lowData?'#6a6a6a':'#171717'}">${e.bcard.OVR}</span>${e.bcard.lowData?`<div><span class="zw-pill">${L(B('데이터 부족','データ不足'))}</span></div>`:''}</td><td style="text-align:center">${x.pa}</td><td>${_esc(_teamCondTxt(cd.team))}${cd.diff?` <span class="zw-pill">${L(B('키 다름','身長が違う'))}</span>`:''}</td><td>${_esc(_teamCondTxt(cd.usual))}</td></tr>`; }).join('')}</tbody></table></div>`:`<div class="zw-mut">${L(B('팀 경기 기록이 쌓이면 표시됩니다.','チーム試合の記録が増えると表示されます。'))}</div>`;
+    const grp={}; lines.forEach(x=>{ const a=_teamArchTxt((ev.by[x.name]||{}).barch); if(a) (grp[a[0]]||(grp[a[0]]=[])).push(x.name); });
+    const gl=Object.entries(grp).sort((a,b)=>b[1].length-a[1].length).map(([a,ns])=>`<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0;border-top:1px solid #e1e1e1"><span class="zw-num" style="font-size:24px;line-height:1">${ns.length}</span><span style="flex:1 1 150px;font-weight:800">${_esc(a)}</span><span class="zw-mut" style="flex:2 1 220px;font-size:14px">${ns.map(_esc).join(' · ')}</span></div>`).join('');
+    types=`<section class="zw-card">${_teamH2('TYPES',L(B('타선 유형 분포','打線のタイプ分布')))}${gl||`<div class="zw-mut">${L(B('유형은 선수별로 팀 경기에서 20구 이상 본 뒤에 표시됩니다.','タイプは選手ごとにチーム試合で20球以上見たあとに表示されます。'))}</div>`}</section>`;
+    const pr=_teamPitLines().sort((a,b)=>b.outs-a.outs).map(p=>{ const e=ev.by[p.name]||{}, a=_teamArchTxt(e.parch), mix=_fSP(sc.pit.filter(d=>d.pName===p.name)), top=Object.entries(mix.mix).sort((x,y)=>y[1].n-x[1].n).slice(0,3).map(([k,m])=>`${_fGN(k)} ${_fPct(m.n,mix.n)}%`).join(' · ');
+      return `<tr><th scope="row">${_esc(p.name)}${p.member?'':` <span class="zw-pill">${_tt('guest')}</span>`}</th><td>${L(B(`${p.g}경기 · ${_teamIP(p.outs)}이닝 ${p.r}실점 · 삼진 ${p.k} · 볼넷 ${p.bb}`,`${p.g}試合 · ${_teamIP(p.outs)}回${p.r}失点 · 奪三振${p.k} · 四球${p.bb}`))}</td><td>${a?_esc(a[0]):'-'}</td><td>${_esc(top)}</td><td>${e.pcard?e.pcard.OVR:'-'}</td></tr>`; }).join('');
+    staff=`<section class="zw-card">${_teamH2('PITCHING STAFF',L(B('투수진','投手陣')))}<div class="zw-scroll"><table class="zw-t" style="min-width:720px"><thead><tr><th scope="col">${L(B('투수','投手'))}</th><th scope="col">${L(B('팀 경기 기록','チーム試合の記録'))}</th><th scope="col">${L(B('유형','タイプ'))}</th><th scope="col">${L(B('주 구종','主な球種'))}</th><th scope="col">OVR</th></tr></thead><tbody>${pr}</tbody></table></div></section>`; }
+  return `<section class="zw-card">${_teamH2('APPROACH',L(B('팀 타격 성향','チームの打撃傾向')),_teamBaseSel())}<div class="zw-mut">${L(B(`팀 경기 ${sc.games.length}경기(${t.pa}타석) · 노란 표시 = 같은 타자들의 평소(팀 경기를 뺀 기록)`,`チーム試合 ${sc.games.length}試合（${t.pa}打席） · 黄色の印 = 同じ打者の普段（チーム試合を除く記録）`))}</div><div class="zw-two" style="gap:20px 32px">${cmp}</div></section>
+<section class="zw-card">${_teamH2('LINEUP',L(B('타선 능력치','打線の能力値')),`<div class="zw-mut">${L(B('팀 경기 기준 · 진할수록 높음','チーム試合基準 · 濃いほど高い'))}</div>`)}${ev&&lines.some(x=>((ev.by[x.name]||{}).bcard||{}).lowData)?`<div class="zw-warn">${L(B('"데이터 부족" 표시가 붙은 선수는 팀 경기 타석이 너무 적어 분석기 기준으로 아직 믿을 수 없는 값입니다. 숫자가 100을 넘거나 한 경기 만에 크게 바뀔 수 있습니다.','「データ不足」の付いた選手は、チーム試合の打席が少なすぎて、分析ツールの基準ではまだ信頼できない値です。数字が100を超えたり、1試合で大きく変わることがあります。'))}</div>`:''}${lineup}</section>${types}${staff}`;
+}
+// ── 상대 분석: 분석기에서 켜진 경기 기준의 그 선수 전체 기록
+function _teamScoutPick(name,role){ const T=_teamState(); T.scout={name,role}; _teamRender(); const el=document.getElementById('zw-site'); if(el) el.scrollTop=0; }
+function _teamScoutList(q){
+  const sc=_teamScope(), seen={}, L=_fL, B=_fB; q=String(q||'').trim().toLowerCase();
+  const add=(n,role,recent)=>{ if(!n||String(n)==='0') return; const k=role+'|'+n; if(!seen[k]) seen[k]={name:n,role,recent:0}; if(recent) seen[k].recent++; };
+  sc.games.forEach(({g,our})=>g.pitches.forEach(d=>{ if(_isDummyPitch(d)) return; if(+d.half===our) add(d.pName,'pitcher',1); else add(d.bName,'batter',1); }));
+  if(q){ (window._cache.pitcherNames||[]).forEach(n=>add(n,'pitcher',0)); (window._cache.batterNames||[]).forEach(n=>add(n,'batter',0)); }
+  let list=Object.values(seen); if(q) list=list.filter(x=>String(x.name).toLowerCase().indexOf(q)>=0); else list=list.filter(x=>x.recent>0);
+  list.sort((a,b)=>(b.recent-a.recent)||String(a.name).localeCompare(String(b.name))); list=list.slice(0,30);
+  return list.map(x=>`<button class="zw-srow" onclick="_teamScoutPick('${_esc(x.name).replace(/'/g,'&#39;')}','${x.role}')"><span style="font-weight:800;overflow-wrap:anywhere">${_esc(x.name)}</span><span class="zw-mut">${x.role==='pitcher'?L(B('투수','投手')):L(B('타자','打者'))}</span></button>`).join('')||`<div class="zw-mut">${L(B('해당하는 선수가 없습니다.','該当する選手がいません。'))}</div>`;
+}
+function _teamScoutSearch(v){ const T=_teamState(); T.scoutQ=v; const el=document.getElementById('zw-scout-list'); if(el) el.innerHTML=_teamScoutList(v); }
+function _teamScoutPage(){
+  const T=_teamState(), c=T.cfg, L=_fL, B=_fB, sc=_teamScope(), s=T.scout, f3=_teamF3; let rep='';
+  if(s){ const n=s.name, isP=s.role==='pitcher'; let card=null, prof=null, A=null, D=null;
+    try{ card=isP?calcPitcherCard(n):calcBatterCard(n); }catch(e){} try{ prof=isP?_srProfilePitcher(n):_srProfileBatter(n); }catch(e){} try{ A=_atkEngine(n,s.role); }catch(e){} if(isP){ try{ D=_srPitcherDossier(n); }catch(e){} }
+    const arch=prof&&prof.arch?_teamArchTxt(prof.arch):null, ko=T.lang==='ko';
+    const items=(arr)=>arr.slice(0,3).map(x=>({t:B(_teamClean(x.title),_teamClean(x.title)),e:B(_teamClean(x.why||x.how||''),_teamClean(x.why||x.how||''))}));
+    const h2h=isP?sc.bat.filter(d=>d.pName===n):sc.pit.filter(d=>d.bName===n), hs=h2h.length?_calcStandardStats(h2h):null;
+    const rows=D&&D.rep?D.rep.slice(0,7).map(r=>`<tr><th scope="row">${_esc(_fGN(r.g))}</th><td>${_fR0(r.pct)}%</td><td>${r.velo!=null?r.velo.toFixed(1):'-'}</td><td>${r.zone!=null?_fR0(r.zone)+'%':'-'}</td><td>${r.whiff!=null?_fR0(r.whiff)+'%':'-'}</td><td>${r.baa!=null?f3(r.baa):'-'}</td></tr>`).join(''):'';
+    const note=(c.scout&&c.scout[n])||null, url=note&&note.url&&/^https?:\/\//.test(note.url)?note.url:'';
+    rep=`<section class="zw-hero" style="padding:22px 24px"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><div class="zw-slogan" style="font-size:17px">SCOUTING REPORT</div><div style="font-size:36px;font-weight:800;line-height:1.1;overflow-wrap:anywhere">${_esc(n)}</div><div style="font-size:14px;color:#d1d1d1">${isP?L(B('투수','投手')):L(B('타자','打者'))}${arch?' · '+_esc(arch[0])+(arch[1]?' — '+_esc(arch[1]):''):''}</div></div>${card?`<div style="display:flex;flex-direction:column;align-items:flex-end"><span class="zw-num" style="font-size:64px;line-height:.9;color:#ffcf00">${card.OVR}</span><span style="font-size:12px;color:#d1d1d1">OVR</span></div>`:''}</section>`
+     +(A?`<section class="zw-card">${_teamH2('HOW TO ATTACK',L(B('공략 포인트','攻略ポイント')),`<div class="zw-mut">${L(B('분석기에서 켜진 경기 기준','分析ツールで有効な試合が基準'))}</div>`)}${ko?'':`<div class="zw-note">分析ツールが作る文章のため、この部分は韓国語のまま表示されます。</div>`}${A.summary?`<div style="font-size:15px;font-weight:800;line-height:1.5">${_esc(_teamClean(A.summary))}</div>`:''}${A.weaknesses&&A.weaknesses.length?_teamFbList(items(A.weaknesses),true):`<div class="zw-mut">${L(B('표본이 적어 뚜렷한 약점이 잡히지 않았습니다.','サンプルが少なく、はっきりした弱点は出ていません。'))}</div>`}${A.strengths&&A.strengths.length?`<div style="font-size:13px;font-weight:800;color:#5c5c5c;padding-top:6px">${L(B(isP?'조심할 공':'잘 치는 공','注意する球'))}</div>${_teamFbList(items(A.strengths),false)}`:''}</section>`:`<section class="zw-card"><div class="zw-mut">${L(B('분석기에서 켜진 경기에 이 선수의 기록이 부족합니다. 분석기에서 데이터 범위를 넓히면 표시됩니다.','分析ツールで有効な試合に、この選手の記録が足りません。データ範囲を広げると表示されます。'))}</div></section>`)
+     +(rows?`<section class="zw-card">${_teamH2('REPERTOIRE',L(B('구종 구성','球種構成')))}<div class="zw-scroll"><table class="zw-t" style="min-width:560px"><thead><tr><th scope="col">${L(B('구종','球種'))}</th><th scope="col">${L(B('비율','割合'))}</th><th scope="col">${L(B('구속','球速'))}</th><th scope="col">${L(B('존 안','ゾーン内'))}</th><th scope="col">${L(B('헛스윙','空振り'))}</th><th scope="col">${L(B('피안타율','被打率'))}</th></tr></thead><tbody>${rows}</tbody></table></div></section>`:'')
+     +(hs?`<section class="zw-card">${_teamH2('VS US',L(B('우리 팀과의 맞대결','自チームとの対戦')))}<div style="font-size:16px;font-weight:800">${L(isP?B(`팀 경기에서 우리 타자 상대 ${hs.ab}타수 ${hs.hits}안타 · 삼진 ${hs.ks} · 볼넷 ${hs.bb}`,`チーム試合で自チーム打者に${hs.ab}打数${hs.hits}安打 · 奪三振${hs.ks} · 四球${hs.bb}`):B(`팀 경기에서 우리 투수 상대 ${hs.ab}타수 ${hs.hits}안타 · 삼진 ${hs.ks}`,`チーム試合で自チーム投手に${hs.ab}打数${hs.hits}安打 · 三振${hs.ks}`))}</div></section>`:'')
+     +(note?`<section class="zw-card">${_teamH2('DEEP DIVE',L(B('심층 분석 노트','詳細分析ノート')))}${note.note?`<div style="font-size:14px;line-height:1.7;white-space:pre-wrap">${_esc(note.note)}</div>`:''}${url?`<div><a class="zw-btn dark" href="${_esc(url)}" target="_blank" rel="noopener">${L(B('전체 분석 보기','分析の全文を見る'))}</a></div>`:''}</section>`:'');
+  }else rep=`<section class="zw-card"><div class="zw-mut" style="font-size:15px">${L(B('왼쪽에서 선수를 고르거나 이름으로 검색하세요. 최근 팀 경기에서 만난 선수가 먼저 나옵니다.','左で選手を選ぶか、名前で検索してください。最近のチーム試合で対戦した選手が先に表示されます。'))}</div></section>`;
+  return `<div class="zw-scout"><div style="display:flex;flex-direction:column;gap:10px;min-width:0"><label for="zw-scout-q" style="font-size:13px;font-weight:700">${L(B('선수 찾기','選手を探す'))}</label><input id="zw-scout-q" class="zw-input" type="search" value="${_esc(T.scoutQ||'')}" placeholder="${L(B('이름으로 검색','名前で検索'))}" oninput="_teamScoutSearch(this.value)"><div class="zw-mut">${L(B('최근 상대한 선수 · 검색하면 분석기에 있는 모든 선수','最近対戦した選手 · 検索すると分析ツール内の全選手'))}</div><div id="zw-scout-list" style="display:flex;flex-direction:column;gap:8px">${_teamScoutList(T.scoutQ)}</div></div><div style="display:flex;flex-direction:column;gap:16px;min-width:0">${rep}</div></div>`;
+}
+
+/* ══════ V12.8 팀 페이지 5단계: 경기별 기대 득점(RE24)과 수비 ══════
+   새 산식 없음. 분석기의 📊 분석(RE24) 엔진(getRunValueData, _rvGamePAs)과 수비 분석(_computeDefenseData의 타구별 기대 아웃 _xOut)을 그대로 씀. */
+function _teamGameRV(fb){
+  let d=null; try{ d=getRunValueData(); }catch(e){ return null; }
+  if(!d||!d.REget||!d.RE||Object.keys(d.RE).length<12) return null;
+  const pas=_rvGamePAs(fb.g.pitches,d.REget).filter(x=>x.b&&String(x.b)!=='0'&&!_isDummyPitch(x.first));
+  const our=pas.filter(x=>x.half===fb.our), opp=pas.filter(x=>x.half!==fb.our), by={}, pit={};
+  our.forEach(x=>{ const o=by[x.b]||(by[x.b]={name:x.b,rv:0,pa:0}); o.rv+=x.rv; o.pa++; });
+  opp.forEach(x=>{ const o=pit[x.p]||(pit[x.p]={name:x.p,rv:0,bf:0}); o.rv-=x.rv; o.bf++; });
+  return {games:d.games,our,opp,by:Object.values(by),pit:Object.values(pit),off:our.reduce((s,x)=>s+x.rv,0),def:-opp.reduce((s,x)=>s+x.rv,0)};
+}
+function _teamRVCard(fb){
+  const R=_teamGameRV(fb), L=_fL, B=_fB; if(!R||!R.our.length) return '';
+  const sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+  const line=x=>{ const f=x.first, s=_fSit({out:+f.out||0,r1:+f.b1||0,r2:+f.b2||0,r3:+f.b3||0}), code=x.last._paEnd?_paResultCode(x.last):null; return `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0;border-top:1px solid #e1e1e1;font-size:14px"><div><b>${L(B(`${f.inn}회`,`${f.inn}回`))} ${_esc(x.b)}</b> <span class="zw-mut" style="font-size:14px">· ${_esc(L(s))}${code?' → '+_esc(L(_fRes(code))):''}</span></div><div class="zw-num" style="font-size:18px">${sg(x.rv)}</div></div>`; };
+  const best=R.our.slice().sort((a,b)=>b.rv-a.rv).slice(0,3), worst=R.our.slice().sort((a,b)=>a.rv-b.rv).slice(0,3);
+  const rows=R.by.sort((a,b)=>b.rv-a.rv).map(o=>`<tr><th scope="row">${_esc(o.name)}</th><td>${o.pa}</td><td style="font-weight:800">${sg(o.rv)}</td></tr>`).join('');
+  const prow=R.pit.sort((a,b)=>b.bf-a.bf).map(o=>`<tr><th scope="row">${_esc(o.name)}</th><td>${o.bf}</td><td style="font-weight:800">${sg(o.rv)}</td></tr>`).join('');
+  return `<section class="zw-card">${_teamH2('RUN VALUE',L(B('기대 득점으로 본 타석','得点期待値で見た打席')),`<div class="zw-mut">${L(B(`분석기 📊 분석(RE24)과 같은 계산 · 켜진 ${R.games}경기로 만든 기대 득점표`,`分析ツールの📊分析（RE24）と同じ計算 · 有効な${R.games}試合で作った得点期待値表`))}</div>`)}
+<div class="zw-note">${L(B('타석 전과 후에 "이 이닝에 더 들어올 것으로 기대되는 점수"가 얼마나 바뀌었는지입니다. +는 득점 가능성을 올린 타석, −는 내린 타석입니다.','打席の前後で「この回にさらに入ると期待される得点」がどれだけ変わったかです。+は得点の可能性を上げた打席、−は下げた打席です。'))}</div>
+<div class="zw-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))">${_teamTile(L(B('우리 공격 합계','自チームの攻撃 合計')),sg(R.off),L(B(`${R.our.length}타석`,`${R.our.length}打席`)),'')}${_teamTile(L(B('우리 투수·수비 합계','自チームの投手・守備 合計')),sg(R.def),L(B(`상대 ${R.opp.length}타석`,`相手${R.opp.length}打席`)),L(B('+면 기대보다 덜 내줌','+なら期待より少なく抑えた')))}</div>
+<div class="zw-two c"><div><div style="font-size:14px;font-weight:800;padding-bottom:8px">${L(B('가장 도움이 된 타석','最も貢献した打席'))}</div>${best.map(line).join('')}</div><div><div style="font-size:14px;font-weight:800;padding-bottom:8px">${L(B('가장 아쉬운 타석','最も惜しかった打席'))}</div>${worst.map(line).join('')}</div></div>
+<div class="zw-two c"><div class="zw-scroll"><table class="zw-t" style="min-width:300px"><thead><tr><th scope="col">${L(B('타자','打者'))}</th><th scope="col">${_tt('c_pa')}</th><th scope="col">${L(B('기대 득점 변화','得点期待値の変化'))}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="zw-scroll"><table class="zw-t" style="min-width:300px"><thead><tr><th scope="col">${L(B('투수','投手'))}</th><th scope="col">${L(B('상대 타석','対戦打席'))}</th><th scope="col">${L(B('막은 기대 득점','防いだ得点期待値'))}</th></tr></thead><tbody>${prow}</tbody></table></div></div></section>`;
+}
+const TEAM_POSKEY={P:0,C:1,'1B':2,'2B':3,'3B':4,SS:5,LF:6,CF:7,RF:8};
+function _teamDefCard(fb){
+  const L=_fL, B=_fB; try{ _computeDefenseData(); }catch(e){ return ''; }
+  const plays=fb.g.pitches.filter(d=>!_isDummyPitch(d)&&+d.half!==fb.our&&d._pos&&d._xOut!=null&&d._cplr), by={};
+  plays.forEach(d=>{ const k=d._cplr+'|'+d._pos, o=by[k]||(by[k]={name:d._cplr,pos:d._pos,n:0,outs:0,x:0,hard:0}); o.n++; if(d._isOut) o.outs++; o.x+=+d._xOut||0; if(d._isOut&&d._xOut<0.5) o.hard++; });
+  const errs={}; (fb.g.errors||[]).forEach(e=>{ if(+e.half!==fb.our&&e.name) errs[e.name]=(errs[e.name]||0)+(+e.delta||1); });
+  const list=Object.values(by).sort((a,b)=>(b.outs-b.x)-(a.outs-a.x)); Object.keys(errs).forEach(n=>{ if(!list.some(o=>o.name===n)) list.push({name:n,pos:null,n:0,outs:0,x:0,hard:0}); });
+  if(!list.length) return '';
+  const tot=list.reduce((s,o)=>({n:s.n+o.n,outs:s.outs+o.outs,x:s.x+o.x}),{n:0,outs:0,x:0}), sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
+  const rows=list.map(o=>`<tr><th scope="row">${_esc(o.name)}</th><td>${_esc(o.pos?_teamPosName(TEAM_POSKEY[o.pos]):'-')}</td><td>${o.n}</td><td>${o.outs}</td><td>${o.x.toFixed(1)}</td><td style="font-weight:800">${o.n?sg(o.outs-o.x):'-'}</td><td>${o.hard||'-'}</td><td>${errs[o.name]||'-'}</td></tr>`).join('');
+  return `<section class="zw-card">${_teamH2('DEFENSE',L(B('수비','守備')),`<div class="zw-mut">${L(B('분석기 🛡️ 수비 분석과 같은 계산 · 처리한 인플레이 타구 기준','分析ツールの🛡️守備分析と同じ計算 · 処理したインプレー打球が対象'))}</div>`)}
+<div class="zw-note">${L(B(`타구마다 "리그에서 아웃이 될 확률"을 매겨 더한 것이 기대 아웃입니다. 이 경기 우리 수비는 타구 ${tot.n}개 중 ${tot.outs}개를 아웃으로 만들었고 기대 아웃은 ${tot.x.toFixed(1)}개였습니다(${sg(tot.outs-tot.x)}). 한 경기는 타구 수가 적어 참고용입니다.`,`打球ごとに「リーグでアウトになる確率」を付けて足したものが期待アウトです。この試合の守備は打球${tot.n}本のうち${tot.outs}本をアウトにし、期待アウトは${tot.x.toFixed(1)}本でした（${sg(tot.outs-tot.x)}）。1試合は打球数が少ないので参考用です。`))}</div>
+<div class="zw-scroll"><table class="zw-t" style="min-width:680px"><thead><tr><th scope="col">${L(B('야수','野手'))}</th><th scope="col">${L(B('포지션','ポジション'))}</th><th scope="col">${L(B('타구','打球'))}</th><th scope="col">${L(B('아웃','アウト'))}</th><th scope="col">${L(B('기대 아웃','期待アウト'))}</th><th scope="col">${L(B('차이','差'))}</th><th scope="col">${L(B('어려운 타구 처리','難しい打球の処理'))}</th><th scope="col">${L(B('실책','失策'))}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="zw-mut">${L(B('어려운 타구 = 아웃 확률 50% 미만인 타구를 아웃으로 만든 수 · 실책은 기록원 기록','難しい打球 = アウト確率50%未満の打球をアウトにした数 · 失策は記録員の記録'))}</div></section>`;
+}
+
+/* ZW-JS-END */
 // 페이지 열릴 때 manifest를 읽고, 서버 CSV는 기본적으로 전체 자동 로드한다.
-initServerLibrary(false).then(()=>autoLoadAllServerFiles());
+// V12.7: 팀 링크(#team=열쇠)면 팀 경기를 먼저 불러와 팀 페이지를 띄우고, 이어서 일반 서버 경기를 불러온다.
+(function(){
+  const k=_teamKeyFromHash();
+  if(!k){ initServerLibrary(false).then(()=>autoLoadAllServerFiles()); return; }
+  _teamBoot(k).catch(e=>console.warn('[team mode]',e)).then(()=>initServerLibrary(false)).then(()=>autoLoadAllServerFiles()).then(()=>_teamAfterGeneralLoad()).catch(e=>console.warn('[team mode]',e));
+})();
 
 /* ══════════════════════════════════════
    NAVIGATION
@@ -4101,7 +5077,7 @@ function showPage(name,_internal){
       window._pageHistory.push(name);
       window._historyIndex=window._pageHistory.length-1;
       // 브라우저 history에도 push (뒤로가기 키 작동)
-      try{history.pushState({page:name,idx:window._historyIndex},'',`#${name}`);}catch(e){}
+      try{history.pushState({page:name,idx:window._historyIndex},'',(window.TEAM&&window.TEAM.key)?('#team='+window.TEAM.key+'/a/'+name):`#${name}`);}catch(e){}   // V12.7: 팀 링크로 들어온 경우 주소에 팀 표시 유지
     }
   }
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -5734,11 +6710,11 @@ function renderPitcherZone(){
     dot.addEventListener('click',()=>{
       const d=allData[+dot.dataset.gi];if(!d)return;
       document.getElementById('p-zone-detail').innerHTML=
-        `📌 ${PITCH_NAMES[d.pType]||d.pType} | ${d.spdK}km/h | ${CALL_NAMES[d.call]||''} | vs ${d.bName||'?'} | ${RESULT_NAMES[d.result]||''}`;
+        `📌 ${PITCH_NAMES[d.pType]||d.pType} | ${d.spdK}km/h | ${_callName(d)} | vs ${d.bName||'?'} | ${RESULT_NAMES[d.result]||''}`;
     });
     dot.addEventListener('mouseenter',e=>{
       const d=allData[+dot.dataset.gi];if(!d)return;
-      showTip(e,`${PITCH_NAMES[d.pType]||d.pType}<br>${d.spdK}km/h | ${CALL_NAMES[d.call]||''}<br>vs ${d.bName||'?'} | ${d.ball}-${d.strk}`);
+      showTip(e,`${PITCH_NAMES[d.pType]||d.pType}<br>${d.spdK}km/h | ${_callName(d)}<br>vs ${d.bName||'?'} | ${d.ball}-${d.strk}`);
     });
     dot.addEventListener('mousemove',moveTip);
     dot.addEventListener('mouseleave',hideTip);
@@ -5841,7 +6817,7 @@ function renderPitcherZoneGood(){
   const grid=_zone25Grid(getPitcherDataFiltered(), ()=>({total:0,whiffs:0,weakHits:0,calledK:0}), (g,d)=>{
     g.total++;
     if(d.bSwing&&(d.call===4||d.call===0))g.whiffs++;   // 헛스윙
-    if(d.call===0&&!d.bSwing)g.calledK++;               // 루킹 스트라이크
+    if(_isLookStrike(d))g.calledK++;                    // 루킹 스트라이크
     if(_isInPlay(d)&&+d.ev<90)g.weakHits++;             // 약한 타구
   });
   const maxGood=Math.max(...grid.map(c=>c.whiffs+c.calledK),1);
@@ -5945,7 +6921,7 @@ function renderCountGrid(){
           <td style="color:var(--muted)">${i+1}</td>
           <td style="color:${GROUP_COLORS[pitchGroup(d.pType,d)]}">${PITCH_NAMES[d.pType]||d.pType}</td>
           <td style="font-family:var(--mono)">${d.spdK||'-'}</td>
-          <td><span class="badge ${callBg[d.call]||'badge-out'}">${CALL_NAMES[d.call]||d.call}</span></td>
+          <td><span class="badge ${callBg[_callCode(d)]||'badge-out'}">${_callName(d)||d.call}</span></td>
           <td>${d.result>0?`<span class="badge ${resBg[d.result]||'badge-out'}">${RESULT_NAMES[d.result]}</span>`:'<span style="color:var(--muted)">-</span>'}</td>
           <td style="color:var(--muted)">${d.bName||'-'}</td>
         </tr>`;
@@ -6100,8 +7076,9 @@ function _finalOutcomeBadge(d){
   // 삼진 (2스트라이크에서 타석 종료 — 헛스윙/루킹)
   if(+d.strk===2 && !_isHit(d) && (+d.call===4 || +d.call===0) && r!==1 && r!==2){
     // 타석이 이 투구로 끝났을 때만 삼진 (연속 파울 아님)
-    if(+d.call===4) return '<span class="badge badge-out" style="background:rgba(255,69,96,0.22);color:#ff4560">삼진(헛)</span>';
-    if(+d.call===0) return '<span class="badge badge-out" style="background:rgba(255,136,68,0.22);color:#ff8844">삼진(루킹)</span>';
+    // V12.6: 헛/루킹은 스윙 여부로 구분 (존 안 헛스윙 삼진은 call=0으로 기록됨)
+    if(_isSwing(d)) return '<span class="badge badge-out" style="background:rgba(255,69,96,0.22);color:#ff4560">삼진(헛)</span>';
+    return '<span class="badge badge-out" style="background:rgba(255,136,68,0.22);color:#ff8844">삼진(루킹)</span>';
   }
   // 인플레이 타구: 안타 vs 아웃 + 타구종류 (실제 발사각 기준)
   const isInPlay=+d.ev>0 && r!==3;
@@ -6116,8 +7093,8 @@ function _finalOutcomeBadge(d){
   }
   // 그 외 (스윙 안 하고 진행중 등)
   if(+d.call===1) return '<span class="badge badge-ball">볼</span>';
+  if(_callCode(d)===4) return '<span class="badge badge-swing">헛스윙</span>';   // V12.6: 존 안 헛스윙(call=0 + 스윙) 포함
   if(+d.call===0) return '<span class="badge badge-strike">스트라이크</span>';
-  if(+d.call===4) return '<span class="badge badge-swing">헛스윙</span>';
   return '<span class="badge badge-out" style="opacity:.5">-</span>';
 }
 
@@ -6159,7 +7136,7 @@ function renderPitcherLog(){
   let html=`<thead><tr><th>#</th><th>이닝</th><th>타자</th><th>구종</th><th>구속</th><th>코스</th><th>B-S-O</th><th>판정</th><th>스윙</th><th title="타자 배트 접촉 위치 (0.5=중심)">피배트중심</th><th>결과</th><th>EV</th><th>발사각</th><th>피타구질</th><th title="리그 기대 아웃확률 · 🍀피안타인데 잡혔어야 💀잘맞았는데 아웃">xOut</th></tr></thead><tbody>`;
   slice.forEach((d,i)=>{
     const gi=_gIndexOf(d);
-    html+=`<tr onclick="showPitchModal(${gi})"><td style="color:var(--muted)">${d.id||''}</td><td>${d.inn}이닝${d.half===0?'말':'초'}</td><td>${d.bName||'-'}</td><td style="color:${GROUP_COLORS[pitchGroup(d.pType,d)]}">${PITCH_NAMES[d.pType]||d.pType}</td><td style="font-family:var(--mono)">${d.spdK||'-'}</td><td style="font-size:10px">${_pl_zone(d)}</td><td style="font-family:var(--mono)">${d.ball}-${d.strk}-${d.out}</td><td>${callBadge(d.call)}</td><td>${_pl_swing(d)}</td><td>${_pl_hpos(d)}</td><td>${_finalOutcomeBadge(d)}</td><td style="font-family:var(--mono)">${d.ev>0?d.ev:'-'}</td><td style="font-family:var(--mono)">${d.ldeg!=null&&d.ev>0?d.ldeg+'°':'-'}</td><td>${_pl_bbq(d)}</td><td>${_xoutBadge(d)}</td></tr>`;
+    html+=`<tr onclick="showPitchModal(${gi})"><td style="color:var(--muted)">${d.id||''}</td><td>${d.inn}이닝${d.half===0?'말':'초'}</td><td>${d.bName||'-'}</td><td style="color:${GROUP_COLORS[pitchGroup(d.pType,d)]}">${PITCH_NAMES[d.pType]||d.pType}</td><td style="font-family:var(--mono)">${d.spdK||'-'}</td><td style="font-size:10px">${_pl_zone(d)}</td><td style="font-family:var(--mono)">${d.ball}-${d.strk}-${d.out}</td><td>${callBadge(_callCode(d))}</td><td>${_pl_swing(d)}</td><td>${_pl_hpos(d)}</td><td>${_finalOutcomeBadge(d)}</td><td style="font-family:var(--mono)">${d.ev>0?d.ev:'-'}</td><td style="font-family:var(--mono)">${d.ldeg!=null&&d.ev>0?d.ldeg+'°':'-'}</td><td>${_pl_bbq(d)}</td><td>${_xoutBadge(d)}</td></tr>`;
   });
   html+='</tbody>';
   document.getElementById('pitcher-log-table').innerHTML=html;
@@ -7522,7 +8499,7 @@ function renderBatterLog(){
   slice.forEach(d=>{
     const gi=_gIndexOf(d);
     const _zc = d.zoneX!=null ? (_isInZone(d)?'<span style="color:#f5a623">존안</span>':'<span style="color:var(--muted)">존밖</span>') : '-';
-    html+=`<tr onclick="showPitchModal(${gi})"><td style="color:var(--muted)">${d.id||''}</td><td>${d.inn}이닝${d.half===0?'말':'초'}</td><td>${d.pName||'-'}</td><td style="color:${GROUP_COLORS[pitchGroup(d.pType,d)]}">${PITCH_NAMES[d.pType]||d.pType}</td><td style="font-family:var(--mono)">${d.spdK||'-'}</td><td style="font-size:10px">${_zc}</td><td>${cb(d.call)}</td><td>${sb(d)}</td><td>${hposBadge(d)}</td><td style="font-family:var(--mono);color:var(--muted)">${d.batSpd>0?d.batSpd:'-'}</td><td>${_finalOutcomeBadge(d)}</td><td style="font-family:var(--mono)">${d.ev>0?d.ev:'-'}</td><td style="font-family:var(--mono)">${d.ldeg!=null&&d.ev>0?d.ldeg+'°':'-'}</td><td>${bbqBadge(d)}</td><td>${_xoutBadge(d)}</td></tr>`;
+    html+=`<tr onclick="showPitchModal(${gi})"><td style="color:var(--muted)">${d.id||''}</td><td>${d.inn}이닝${d.half===0?'말':'초'}</td><td>${d.pName||'-'}</td><td style="color:${GROUP_COLORS[pitchGroup(d.pType,d)]}">${PITCH_NAMES[d.pType]||d.pType}</td><td style="font-family:var(--mono)">${d.spdK||'-'}</td><td style="font-size:10px">${_zc}</td><td>${cb(_callCode(d))}</td><td>${sb(d)}</td><td>${hposBadge(d)}</td><td style="font-family:var(--mono);color:var(--muted)">${d.batSpd>0?d.batSpd:'-'}</td><td>${_finalOutcomeBadge(d)}</td><td style="font-family:var(--mono)">${d.ev>0?d.ev:'-'}</td><td style="font-family:var(--mono)">${d.ldeg!=null&&d.ev>0?d.ldeg+'°':'-'}</td><td>${bbqBadge(d)}</td><td>${_xoutBadge(d)}</td></tr>`;
   });
   html+='</tbody>';
   document.getElementById('batter-log-table').innerHTML=html;
@@ -9619,6 +10596,13 @@ function _isContact(d){ return _isSwing(d) && +d.ev>0; }
 //   call=0 (Strike, 콜드/루킹) 또는 call=4 (Swing, 헛스윙) — bSwing은 노이즈 있어서 무시
 //   strk=2에서 위 둘 중 하나가 나오면 그게 3 스트라이크 = K
 function _isK(d){ return +d.strk===2 && (+d.call===0 || +d.call===4); }
+// V12.6: 루킹/헛스윙 구분은 판정 코드가 아니라 스윙 여부로.
+//   WBD는 존 안 공에 헛스윙하면 call=0(Strike) + bSwing=1로, 존 밖 헛스윙만 call=4(Swing)로 기록한다(2025-10부터 동일).
+//   call===0만 보면 존 안 헛스윙이 전부 "루킹"으로 세어지므로, 루킹 판정은 반드시 이 함수들을 쓴다.
+function _isLookStrike(d){ return +d.call===0 && !_isSwing(d); }        // 지켜본 스트라이크
+function _isLookK(d){ return _isK(d) && !_isSwing(d); }                // 루킹 삼진
+function _callCode(d){ return (+d.call===0 && _isSwing(d)) ? 4 : +d.call; }   // 표시용 판정: 존 안 헛스윙도 Swing으로
+function _callName(d){ return CALL_NAMES[_callCode(d)]||''; }
 // V11.6: 안타 판정을 기록실·헤더와 통일.
 //   ① 낫아웃 출루(1BSafe=1이지만 타구 없음 ev=0)는 안타 아님
 //   ② 야수선택(선행주자 포스아웃, _isFC)은 안타 아님 — MLB 규칙 10.05(b)(1)
@@ -10614,9 +11598,7 @@ function calcPitcherGameStats(gamePitches){
         }
       }
       
-      if(+p.ev>0&&(+p['1BSafe']===1||+p.result===4))s.hits++;
-      // result=2 + 1BSafe=1 도 안타로 (인플레이 안타)
-      if(+p['1BSafe']===1 && +p.ev>0 && +p.result!==4)s.hits=s.hits; // 이미 위에서 카운트
+      if(_isHit(p))s.hits++;   // V12.7: 타자 박스스코어와 같은 안타 정의(야수선택·기록원 취소 제외). 이전에는 1BSafe=1이면 전부 안타로 셈
       if(+p.result===4)s.hrs++;
       if(+p.strk===2 && (+p.call===0 || +p.call===4))s.ks++;
       if(+p.result===5)s.bbs++;
@@ -10939,7 +11921,7 @@ function showZoneDetailModal(col,row){
   const inZone=(col>=1&&col<=3&&row>=1&&row<=3);
   function agg(arr){
     const sw=arr.filter(_isSwing).length, wh=arr.filter(_isWhiff).length;
-    const looking=arr.filter(d=>!d.bSwing&&+d.call===0).length; // 루킹 스트라이크
+    const looking=arr.filter(_isLookStrike).length; // 루킹 스트라이크
     const foul=arr.filter(d=>+d.result===3).length;
     const ball=arr.filter(d=>+d.call===1||+d.result===5).length;
     const ip=arr.filter(_isInPlay);
@@ -14194,7 +15176,7 @@ function renderHighlightsPage(){
   const top=plays.slice(0,limit);
   if(top.length===0){el.innerHTML='<div class="card section" style="padding:40px;text-align:center;color:var(--muted)">조건에 맞는 플레이가 없어요</div>';return;}
 
-  const catLabel={hr:'⚾ 홈런',barrel:'🎯 배럴 타구',hardhit:'💪 강타',k:'🔥 헛스윙 삼진',walk:'✨ 볼넷',fast:'💪 최고 원본 구력'}[cat];
+  const catLabel={hr:'⚾ 홈런',barrel:'🎯 배럴 타구',hardhit:'💪 강타',k:'🔥 삼진',walk:'✨ 볼넷',fast:'💪 최고 원본 구력'}[cat];
   let html=`<div class="card section"><div class="card-title">${catLabel} · ${top.length}개</div>`;
   html+='<div class="tbl-wrap"><table class="data-table"><thead><tr><th>#</th><th>날짜</th><th>상황</th><th>투수</th><th>타자</th><th>구종/구속</th><th>디테일</th></tr></thead><tbody>';
   top.forEach((p,i)=>{
@@ -14933,7 +15915,7 @@ function renderMatchupPage(){
           <td style="font-family:var(--mono)">${d.ball}-${d.strk}-${d.out}</td>
           <td style="color:${GROUP_COLORS[pg]||'#888'}">${PITCH_NAMES[d.pType]||d.pType}</td>
           <td style="font-family:var(--mono)">${d.spdK||'-'}</td>
-          <td>${_isHit(d)?({4:'HomeRun',3:'3B',2:'2B'}[+d._hitBase]||'1B'):+d.result===0?(CALL_NAMES[d.call]||'-'):(RESULT_NAMES[d.result]||'-')}${_isK(d)?' (K)':''}</td>
+          <td>${_isHit(d)?({4:'HomeRun',3:'3B',2:'2B'}[+d._hitBase]||'1B'):+d.result===0?(_callName(d)||'-'):(RESULT_NAMES[d.result]||'-')}${_isK(d)?' (K)':''}</td>
           <td style="font-family:var(--mono)">${d.ev>0?d.ev:'-'}</td>
         </tr>`;
       });
@@ -15110,7 +16092,7 @@ function _renderH2HDuo(el, bName, pName){
   html+=`<div class="card section"><div class="card-title">투구 기록 <span style="font-size:10px;color:var(--muted);font-weight:400">(최근순 · ${srt.length}개)</span></div><div class="tbl-wrap" style="max-height:420px;overflow-y:auto"><table class="data-table" style="font-size:11px"><thead><tr><th>이닝</th><th>카운트</th><th>구종</th><th>구속</th><th>결과</th><th>EV</th><th>LA</th></tr></thead><tbody>`;
   srt.forEach(d=>{
     const pg=pitchGroup(d.pType,d);
-    const res=RESULT_NAMES[+d.result]||CALL_NAMES[+d.call]||'-';
+    const res=RESULT_NAMES[+d.result]||_callName(d)||'-';
     const resCol=+d.result===4?'#ff4560':_isHit(d)?'#39ff8a':_isWhiff(d)?'#ff8800':'var(--text)';
     html+=`<tr><td>${d.inn}${d.half===1?'초':'말'}</td><td style="font-family:var(--mono)">${d.ball||0}-${d.strk||0}</td><td style="color:${GROUP_COLORS[pg]||'#888'}">${(PITCH_NAMES&&PITCH_NAMES[d.pType])||d.pType}</td><td style="font-family:var(--mono)">${d.spdK||'-'}</td><td style="color:${resCol}">${res}</td><td style="font-family:var(--mono)">${+d.ev>0?d.ev:'-'}</td><td style="font-family:var(--mono)">${+d.ev>0&&d.ldeg!=null?(+d.ldeg).toFixed(0)+'°':'-'}</td></tr>`;
   });
@@ -15362,7 +16344,7 @@ function showH2HDetail(mode,self,opp,handF){
     <div class="tbl-wrap" style="max-height:300px;overflow-y:auto"><table class="data-table" style="font-size:11px"><thead><tr><th>이닝</th><th>카운트</th><th>구종</th><th>구속</th><th>결과</th><th>EV</th></tr></thead><tbody>`;
   srt.slice(0,40).forEach(d=>{
     const pg=pitchGroup(d.pType,d);
-    const res=RESULT_NAMES[+d.result]||CALL_NAMES[+d.call]||'-';
+    const res=RESULT_NAMES[+d.result]||_callName(d)||'-';
     const resCol = +d.result===4?'#ff4560':_isHit(d)?'#39ff8a':_isWhiff(d)?'#ff8800':'var(--text)';
     html+=`<tr>
       <td>${d.inn}${d.half===1?'초':'말'}</td>
@@ -15458,6 +16440,52 @@ function openThemeModal(){
 //   - 버저닝: V9.x (소수점) → 누적되면 V10
 //   - title은 한 줄 핵심 요약, changes는 항목별 (icon + text)
 const CHANGELOG = [
+  {
+    version: 'V12.8',
+    date: '2026-12',
+    title: '🟡 팀 페이지 2~5단계 — 경기 피드백 · 선수단 · 팀 분석 · 상대 분석 · 기대 득점 · 수비',
+    badge: '#ffcf00',
+    changes: [
+      {icon:'📝', text:'⭐⭐⭐ <b>경기 피드백 (자동 생성)</b> — 팀 링크의 경기 일정에서 경기를 누르면 열림. 팀 요약(좋았던 점 / 다음 경기 포인트), 타자별 한 줄 피드백, 투수, 상대 투수 정리. 타자 이름을 누르면 <b>타자 피드백</b>(타석별 투구 위치·결과, 이 경기와 평소 비교), 투수는 <b>투수 피드백</b>(구종별 기록, 삼진·피안타 목록, 이닝별 투구 수). 문장은 CSV에서 규칙으로 만들고 직접 쓰는 메모는 없음. 약점은 본인 평소 기록 대비, 분모가 작으면 "표본 적음" 표시, 루킹/헛스윙은 스윙 여부로 구분.'},
+      {icon:'📏', text:'⭐⭐ <b>"평소" 기준</b> — 기본은 리그전 + 팀 경기(우리 편으로 뛴 것, 그 경기 제외). 버튼으로 팀 경기만 / 전체(스크림 포함)로 바꿀 수 있음. 일반 서버 경기를 다 불러오기 전에는 비교를 생략하고, 불러오면 자동으로 채워짐.'},
+      {icon:'🎬', text:'<b>영상 링크</b> — 경기 목록 파일(<code>team.json</code>)의 그 경기 줄에 <code>video</code>(주소)와 <code>videoStart</code>(영상에서 첫 공이 나오는 시각)를 적으면 타석마다 "영상으로 보기"가 생김. 유튜브 주소는 그 타석 5초 전으로 이동. 안 적으면 표시 안 함.'},
+      {icon:'🧢', text:'⭐⭐ <b>선수단 · 선수 화면</b> — 선수단은 사진 카드(사진은 <code>team.json</code> 명단의 <code>photo</code>). 선수 화면의 기본은 팀 경기 기록(타격·투구 요약, 경기별 기록, 평소와 비교)이고 능력치·유형 / 코스·구종 / 리그전 기록은 탭으로 선택.'},
+      {icon:'📊', text:'⭐⭐ <b>능력치·유형은 팀 경기만으로 계산</b> — 선수 값은 우리 편으로 뛴 팀 경기에서, 순위를 매기는 비교 분포는 리그전 선수들에서 가져옴. 카드·유형 산식은 건드리지 않고 그대로 호출(리그전 경기와 팀 경기 사본만 잠깐 켠 상태에서 계산한 뒤 원래 상태로 되돌림). 팀 경기가 적은 동안은 분석기의 "데이터 부족" 표시가 붙고 값이 크게 움직임.'},
+      {icon:'🧭', text:'<b>팀 분석 · 상대 분석</b> — 팀 분석: 팀 타격 성향(팀 경기 대 평소), 타선 능력치와 조건(팀 경기에서 쓴 키·포지션 대 리그전에서 주로 쓴 키·포지션, 10cm 이상 다르면 표시), 유형 분포, 투수진. 상대 분석: 최근 팀 경기에서 만난 선수 목록과 이름 검색, 공략 포인트·구종 구성(분석기에서 켜진 경기 기준), 우리 팀과의 맞대결.'},
+      {icon:'🔢', text:'<b>경기별 기대 득점 · 수비</b> — 새 산식 없이 기존 엔진 사용. 기대 득점은 📊 분석(RE24)의 타석 계산을 <code>_rvGamePAs</code>로 분리해 경기 하나에도 적용(전체 집계 결과는 이전과 동일, 서버 630경기 확인). 수비는 🛡️ 수비 분석의 타구별 기대 아웃(<code>_xOut</code>)으로 야수별 아웃 − 기대 아웃을 보여 줌.'},
+      {icon:'🌐', text:'<b>일본어</b> — 팀 페이지의 메뉴·표·안내·경기 피드백 문장은 한국어/일본어 모두 지원. 상대 분석의 "공략 포인트" 문장만 분석기 본체가 만드는 한국어 문장이라 일본어에서도 한국어로 표시(분석기 전체 일본어화 때 함께 처리).'},
+      {icon:'🛡️', text:'<b>바뀌지 않는 것</b> — 일반 링크의 동작, 카드 능력치, 리그 집계, 내보내기 값(schema v26 그대로).'},
+    ]
+  },
+  {
+    version: 'V12.7',
+    date: '2026-12',
+    title: '🟡 팀 페이지 1단계 (팀 링크 전용) · 투수 박스스코어 피안타 기준 통일',
+    badge: '#ffcf00',
+    changes: [
+      {icon:'🟡', text:'⭐⭐⭐ <b>팀 링크 전용 팀 페이지 (1단계)</b> — 주소 뒤에 <code>#team=열쇠</code>가 붙은 팀 링크로 들어오면 팀 경기가 자동으로 불러와지고 팀 페이지가 열림. 이번 단계: <b>팀 홈</b>(전적·최근 경기·팀 리더), <b>경기 일정</b>(달력 + 목록, 경기를 누르면 경기 리포트), <b>팀 기록실</b>(타자·투수 기록, 팀 경기 기록). 한국어/일본어 전환. 선수단·팀 분석·상대 분석·경기 피드백은 다음 단계.'},
+      {icon:'🔒', text:'⭐⭐ <b>일반 링크에서는 팀 경기가 보이지 않음</b> — 팀 경기는 저장소의 <code>team/열쇠/</code> 폴더(<code>team.json</code> + CSV)에 두고 <code>data/manifest.json</code>에는 넣지 않음. 일반 링크로 들어오면 그 폴더를 요청하지도 않아 경기 목록·선수 기록에 나타나지 않음. (암호화는 하지 않음: 저장소를 직접 뒤지면 파일은 볼 수 있음.)'},
+      {icon:'🧢', text:'⭐⭐ <b>우리 편으로 뛴 기록만 집계</b> — 팀 페이지의 기록은 경기마다 우리 편이 초/말 중 어느 쪽인지로 걸러서, 타격은 우리 공격 때, 투구는 우리 수비 때 것만 셈. 팀원이 상대 편으로 나온 경기의 기록은 넣지 않고, 팀원이 아닌데 우리 편에서 뛴 선수는 "지원 선수"로 표시. 우리 편은 경기 목록의 <code>side</code>(home/away)로 정하고, 없으면 명단 선수가 더 많이 나온 쪽으로 자동 판별. 분석기 본체(선수 기준 집계)는 그대로.'},
+      {icon:'📂', text:'<b>"분석기로 가기"</b> — 팀 페이지에서 누르면 팀 경기가 전부 켜진 분석기로 이동(일반 경기는 평소처럼 최근 3개월). 분석기 오른쪽 위의 "팀 페이지" 버튼으로 돌아옴. 새로고침·뒤로가기를 해도 팀 링크 상태 유지.'},
+      {icon:'🔧', text:'⭐⭐ <b>투수 박스스코어 피안타 기준 통일</b> — 경기별 투수 기록이 <code>1BSafe=1</code>이면 전부 안타로 세고 있어 야수선택·기록원이 취소한 안타까지 피안타에 들어갔음(타자 쪽은 V11.6부터 제외). 타자와 같은 <code>_isHit</code>로 통일. 서버 630경기 중 41경기, 투수 경기 기록 2,961줄 중 <b>49줄</b>에서 피안타 합 <b>-53</b>. 이 값을 합산하는 투수 시즌 피안타·WHIP도 같이 내려감. 이닝·실점·삼진·볼넷은 그대로, <b>카드 능력치는 변화 없음</b>(투수 114명·타자 179명 전원 동일).'},
+      {icon:'📦', text:'<b>내보내기 schema v26</b> — <code>games[].pitcherStats[name].hits</code> 정의 변경(위 항목).'},
+    ]
+  },
+  {
+    version: 'V12.6',
+    date: '2026-12',
+    title: '🔎 루킹/헛스윙 구분 바로잡음 (루킹 삼진 비율 · 투구 로그 표시 · CSW%)',
+    badge: '#ff8844',
+    changes: [
+      {icon:'🔎', text:'⭐⭐⭐ <b>존 안 헛스윙이 "루킹"으로 세어지던 3곳 수정</b> — WBD는 존 안 공에 헛스윙하면 판정 코드를 <code>0</code>(Strike)으로, 존 밖 헛스윙만 <code>4</code>(Swing)로 기록함(2025-10부터 동일). 헛스윙률·존 차트·투구 결과 분류는 예전부터 스윙 여부(<code>bSwing</code>)로 구분하고 있었지만, 아래 3곳은 판정 코드만 보고 있었음. 루킹 판정을 공용 함수 <code>_isLookStrike</code>/<code>_isLookK</code>로 통일.'},
+      {icon:'🧘', text:'⭐⭐⭐ <b>선수 평가의 루킹 삼진 비율</b>(V12.0에서 추가된 항목) — 서버 630경기 삼진 8,169개 중 "루킹"으로 세던 3,822개(47%) 가운데 실제로 안 휘두른 삼진은 <b>1,734개(21%)</b>. 타자별 중앙값 46.7% → 20.0%, "삼진의 절반 이상이 루킹"인 타자 78명 → 7명. 유형(관망형 등) 판정 자체는 바뀐 선수 없음, 서술 문장의 숫자만 바뀜(179명 중 173명). 26 Summer 76경기 기준: 삼진 954개 중 388 → 197개, 중앙값 40.0% → 16.7%, 절반 이상 29명 → 8명.'},
+      {icon:'🏷️', text:'⭐⭐ <b>투구/타격 로그 「결과」 표시</b>(V12.0에서 추가) — 존 안 공 헛스윙 삼진이 "삼진(루킹)"으로, 존 안 헛스윙이 "스트라이크"로 나오던 것을 "삼진(헛)"·"헛스윙"으로. 「판정」 칸과 툴팁도 같은 공을 Strike 대신 <b>Swing</b>으로 표시(<code>_callName</code>).'},
+      {icon:'⚡', text:'⭐⭐ <b>구종별 CSW%</b>(V9.8 이전부터 있던 문제) — 존 안 헛스윙이 헛스윙과 루킹 스트라이크 양쪽에 두 번 들어가 값이 부풀어 있었음. 리그 전체 43.8% → <b>35.6%</b>(26 Summer 36.9% → 31.3%).'},
+      {icon:'✏️', text:'<b>기록 모음의 "🔥 헛스윙 삼진" 이름 수정</b> — 루킹 삼진도 같이 모으는 목록이라 "🔥 삼진"으로.'},
+      {icon:'🛡️', text:'<b>바뀌지 않는 것</b> — 삼진 수, 헛스윙률, 체이스율, 존 차트, 카드 능력치(투수 114명·타자 179명 전원 동일). 이 값들은 원래 스윙 여부 기준이었음.'},
+      {icon:'📦', text:'<b>내보내기 schema v25</b> — <code>scouting.batters[name].profile</code> 서술의 루킹 삼진 비율이 달라짐.'},
+    ]
+  },
   {
     version: 'V12.5',
     date: '2026-12',
@@ -17389,7 +18417,7 @@ function _aggregatePitchTypeStats(){
     if(d.bSwing && +d.call!==2){
       s.whiff++;
     }
-    if(+d.call===0)s.called++; // 콜드 스트라이크 판정 (단, bSwing=0이어야 진짜 콜드)
+    if(_isLookStrike(d))s.called++; // V12.6: 지켜본 스트라이크만. 이전에는 존 안 헛스윙(call=0)이 whiff와 called에 두 번 들어가 CSW%가 부풀었음
     // ※ V9.7 버그픽스: call===2는 인플레이 타구(컨택)이지 진짜 안타 아님
     // 진짜 안타 = 1BSafe===1 || result===4 → 아래 isHit로 처리
     if(+d.call===2) s.battedBall = (s.battedBall||0) + 1;  // 인플레이 컨택 별도 카운터
@@ -25737,7 +26765,7 @@ function _srProfileBatter__raw(name){
   const fi=inz.filter(x=>_atkPitchClass(x)==='직구'), bi=inz.filter(x=>_atkPitchClass(x)==='변화구');
   const fbBrkGap=(fi.length>=10&&bi.length>=10)?(fi.filter(_isSwing).length/fi.length*100-bi.filter(_isSwing).length/bi.length*100):null;
   const o2=oz.filter(x=>+x.strk===2); const s2Chase=o2.length>=8?o2.filter(_isSwing).length/o2.length*100:null;
-  const ks=d.filter(x=>_isK(x)&&!_isHit(x)); const lookK=ks.length>=5?ks.filter(x=>+x.call===0).length/ks.length*100:null;
+  const ks=d.filter(x=>_isK(x)&&!_isHit(x)); const lookK=ks.length>=5?ks.filter(_isLookK).length/ks.length*100:null;   // V12.6: 스윙 없는 삼진만
   const ahead=d.filter(x=>+x.ball>+x.strk); const aheadSw=ahead.length>=10?ahead.filter(_isSwing).length/ahead.length*100:null;
   const ct=_atkCountStats(name,'batter'), ps=_atkPitchStats(name,'batter'), cs=_atkCourseStats(name,'batter'), k2=D.k2||_atk2S(name,'batter');
   const cells=Object.entries(cs.cells).map(([k,b])=>({k,...b})).filter(c=>c.ab>=3);
@@ -32545,6 +33573,30 @@ function _gameHalves(ps){
   for(const p of ps){ const k=p.inn+'_'+p.half; if(!order.length||order[order.length-1]!==k)order.push(k); (hp[k]=hp[k]||[]).push(p); }
   return {order,hp};
 }
+// V12.8: 한 경기의 타석별 Run Value. RV = RE(끝 상태) − RE(시작 상태) + 그 타석에 난 점수. getRunValueData와 팀 페이지 경기 피드백이 함께 씀.
+function _rvGamePAs(ps, REget){
+  const out=[]; if(!ps||!ps.length) return out;
+  let finalA=0,finalB=0; for(const p of ps){ if(+p.scoreA>finalA)finalA=+p.scoreA; if(+p.scoreB>finalB)finalB=+p.scoreB; }
+  const {order,hp}=_gameHalves(ps);
+  order.forEach((hk,idx)=>{
+    const arr=hp[hk]; const half=+arr[0].half;
+    let endBat=null;
+    for(let j=idx+1;j<order.length;j++){ if(+hp[order[j]][0].half===half){ endBat=_bScore(hp[order[j]][0]); break; } }
+    if(endBat==null) endBat=half===1?finalA:finalB;
+    const pas=[]; let cur=null,prevB='\u0000';
+    for(const p of arr){ const bn=p.bName; if(cur==null||prevB!==bn){ cur={b:_canonPlayer(bn),p:_canonPlayer(p.pName),first:p,pitches:[p]}; pas.push(cur); prevB=bn; } else cur.pitches.push(p); }
+    for(let i=0;i<pas.length;i++){
+      const pa=pas[i]; const f=pa.first;
+      const [b1,b2,b3,o]=_baseOutState(f); if(o>=3)continue;
+      let s1,runs;
+      if(i+1<pas.length){ const nf=pas[i+1].first; s1=_baseOutState(nf); runs=Math.max(0,_bScore(nf)-_bScore(f)); }
+      else { s1=[0,0,0,3]; runs=Math.max(0,endBat-_bScore(f)); }
+      const rv=REget(s1[0],s1[1],s1[2],s1[3])-REget(b1,b2,b3,o)+runs;
+      out.push({b:pa.b,p:pa.p,half,first:f,last:pa.pitches[pa.pitches.length-1],rv,runs});
+    }
+  });
+  return out;
+}
 let _rvCache={gen:-1,key:'',data:null};
 function _rvKey(){ const gen=window._cache?window._cache.generation:-1; return gen+'::'+[...activeGameIds].sort().join(','); }
 function getRunValueData(){
@@ -32580,27 +33632,13 @@ function getRunValueData(){
   const bat={},pit={},cnt={}; // cnt: 카운트별 (투구 단위 접근 대신 PA RV를 시작카운트에 귀속)
   const addB=(n,rv)=>{ if(!n)return; (bat[n]=bat[n]||{rv:0,pa:0,pos:0,neg:0})&&(bat[n].rv+=rv,bat[n].pa++, rv>0?bat[n].pos+=rv:bat[n].neg+=rv); };
   const addP=(n,rv)=>{ if(!n)return; (pit[n]=pit[n]||{rv:0,bf:0})&&(pit[n].rv+= -rv, pit[n].bf++); };
-  for(const {order,hp,finalA,finalB} of halvesByGame){
-    order.forEach((hk,idx)=>{
-      const arr=hp[hk]; const half=+arr[0].half;
-      let endBat=null;
-      for(let j=idx+1;j<order.length;j++){ if(+hp[order[j]][0].half===half){ endBat=_bScore(hp[order[j]][0]); break; } }
-      if(endBat==null) endBat=half===1?finalA:finalB;
-      // PA 분할
-      const pas=[]; let cur=null,prevB='\u0000';
-      for(const p of arr){ const bn=p.bName; if(cur==null||prevB!==bn){ cur={b:_canonPlayer(bn),p:_canonPlayer(p.pName),first:p,pitches:[p]}; pas.push(cur); prevB=bn; } else cur.pitches.push(p); }
-      for(let i=0;i<pas.length;i++){
-        const pa=pas[i]; const f=pa.first;
-        const [b1,b2,b3,out]=_baseOutState(f); if(out>=3)continue;
-        let s1,runs;
-        if(i+1<pas.length){ const nf=pas[i+1].first; s1=_baseOutState(nf); runs=Math.max(0,_bScore(nf)-_bScore(f)); }
-        else { s1=[0,0,0,3]; runs=Math.max(0,endBat-_bScore(f)); }
-        const rv=REget(s1[0],s1[1],s1[2],s1[3])-REget(b1,b2,b3,out)+runs;
-        addB(pa.b,rv); addP(pa.p,rv);
-        // 카운트별: 시작 카운트(대개 0-0) 대신, 각 투구가 만든 "카운트 전이 가치"는 별도 — 여기선 결과를 2S/3B 등 '마지막 카운트'에 귀속
-        const last=pa.pitches[pa.pitches.length-1]; const ck=(+last.ball||0)+'-'+(+last.strk||0);
-        (cnt[ck]=cnt[ck]||{rv:0,n:0}).rv+=rv; cnt[ck].n++;
-      }
+  // V12.8: 타석별 계산을 _rvGamePAs로 분리(경기 하나만 따로 볼 때도 같은 계산을 쓰기 위해). 결과는 이전과 같음.
+  for(const {g} of halvesByGame){
+    _rvGamePAs(g.pitches,REget).forEach(x=>{
+      addB(x.b,x.rv); addP(x.p,x.rv);
+      // 카운트별: 결과를 '마지막 카운트'에 귀속
+      const ck=(+x.last.ball||0)+'-'+(+x.last.strk||0);
+      (cnt[ck]=cnt[ck]||{rv:0,n:0}).rv+=x.rv; cnt[ck].n++;
     });
   }
   const data={RE,REn,REget,bat,pit,cnt,
@@ -33109,7 +34147,7 @@ function renderHallOfFame(){
     const rank=i+1;
     const medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':rank;
     const pg=pitchGroup(d.pType,d);
-    const res=d.result===4?'홈런':RESULT_NAMES[d.result]||CALL_NAMES[d.call]||'—';
+    const res=d.result===4?'홈런':RESULT_NAMES[d.result]||_callName(d)||'—';
     html+=`<tr>
       <td style="text-align:center">${medal}</td>
       <td style="font-family:var(--mono);color:#39ff8a;font-size:18px;font-weight:900">${d.pPow}</td>
@@ -33441,9 +34479,18 @@ function exportAnalyticsBundle(opts){
   // 1) 메타 정보
   const meta={
     generatedAt:new Date().toISOString(),
-    appVersion:'V12.5',
-    schemaVersion:24,
+    appVersion:'V12.8',
+    schemaVersion:26,
     schemaChanges:{
+      v26_changes:[
+        '📌 투수 경기별 기록의 피안타(hits) 정의 통일: calcPitcherGameStats가 1BSafe=1이면 전부 안타로 세던 것을 타자 쪽과 같은 _isHit(야수선택·기록원이 취소한 안타 제외)로. games[].pitcherStats[name].hits와 이를 합산하는 투수 시즌 피안타·WHIP 계열 값이 v25보다 같거나 작아짐(서버 630경기 기준 투수 경기 기록 2,961줄 중 49줄, 피안타 합 -53). 이닝·실점·삼진·볼넷과 카드 능력치는 그대로.',
+        '📌 V12.8: 내보내기 값 변화 없음. 팀 페이지 화면이 늘었고, RE24 타석 계산을 _rvGamePAs로 분리했으나 runValue 결과는 동일(서버 630경기 확인).',
+        '📌 팀 링크 전용 팀 페이지 추가(화면 전용). 팀 링크로 들어와 내보내면 팀 경기(category "team")가 활성 경기에 포함됨. 일반 링크의 내보내기에는 영향 없음.'
+      ],
+      v25_changes:[
+        '📌 루킹/헛스윙 구분 수정: WBD는 존 안 헛스윙을 call=0 + bSwing=1로 기록하므로 루킹은 스윙 없는 경우만(_isLookStrike/_isLookK). scouting.batters[name].profile의 paras 서술에 들어가는 루킹 삼진 비율이 v24보다 낮아짐(타자 중앙값 46.7% → 20.0%). 유형(arch)·tags는 동일.',
+        '📌 화면 전용 변경(내보내기 값 영향 없음): 투구 로그 결과 표시, 구종별 CSW%.'
+      ],
       v24_changes:[
         '📌 WBD CSV 스키마 75 대응. 이름 열의 "="(앞 줄과 같음)가 투수·타자·야수·포구자 이름까지 확대돼 로드 시 풀어줌. v23 이하로 스키마 75 경기를 읽으면 "="라는 선수가 생김.',
         '📌 기록원 정정 출처 추가: paFlags에 M이 붙은 타석은 paAutoResult → paResult 정정을 따름(안타 → 실책 출루/취소, 아웃 → 안타, 루타 수). M이 없는 자동 판정과 분석기 규칙의 차이(야수선택·낫아웃 삼진)는 분석기 규칙 유지 — WBD 공식 기록과 안타·삼진이 다를 수 있음.',
@@ -36459,12 +37506,14 @@ function activateOnlyMetaScope(category, groupId){
   _applyActiveScope(g=>(!category||(g.category||'local')===category)&&(!groupId||(g.groupId||'local')===groupId), 'only');
 }
 // V10.2: 활성만 조정 (렌더 없음) — 자동 로드 초기 활성화에서도 재사용
-function _setRecentDaysActive(days){
-  const dates=GAMES.map(_getGameDateValue).filter(Boolean);
+function _setRecentDaysActive(days, pool){
+  // V12.7: pool을 주면 그 경기들만 기준으로(팀 링크에서 팀 경기를 뺀 일반 경기 기준으로 최근 기간을 잡을 때)
+  const list=pool||GAMES;
+  const dates=list.map(_getGameDateValue).filter(Boolean);
   if(!dates.length) return false;
   const max=Math.max(...dates), cut=max-days*24*3600*1000;
   activeGameIds.clear();
-  GAMES.forEach(g=>{const t=_getGameDateValue(g); if(t&&t>=cut)activeGameIds.add(g.id);});
+  list.forEach(g=>{const t=_getGameDateValue(g); if(t&&t>=cut)activeGameIds.add(g.id);});
   return true;
 }
 function activateRecentDays(days){
